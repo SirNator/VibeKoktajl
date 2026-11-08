@@ -1,4 +1,4 @@
-# Plan testu — prototyp „Barek”
+# Plan testu — prototyp „VibeKoktajl”
 
 ## Założenia i kryteria
 | Założenie | Scenariusz / ekran | Potwierdzone, gdy |

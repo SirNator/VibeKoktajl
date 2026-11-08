@@ -1,4 +1,4 @@
-# DESIGN.md — Barek
+# DESIGN.md — VibeKoktajl
 
 Wersja 1 — kierunek przyjęty na etapie prototypu, do dalszego rozwijania.
 
