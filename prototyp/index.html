@@ -138,6 +138,24 @@ const DATA = {
     "Średni":"ok. 11–20% alkoholu. Zwykle jedna porcja mocnego alkoholu (gin, rum, tequila) uzupełniona sokiem lub tonikiem (np. Mojito, Gin & Tonic, Margarita).",
     "Mocny":"powyżej 20% alkoholu. Prawie sam destylat, np. whisky lub koniak, z niewielkim dodatkiem syropu i bittersów (np. Old Fashioned)."
   },
+  // zamienniki składników: alt = z alkoholem, na = bezalkoholowy o podobnym smaku
+  subs: {
+    "Angostura (bittersy)":{alt:"Orange bitters lub kilka kropli gorzkiego likieru ziołowego (np. Campari).",na:"Kilka kropli mocnego naparu z goździków, cynamonu i skórki pomarańczy albo bezalkoholowe bittersy."},
+    "Likier pomarańczowy (Triple Sec)":{alt:"Curaçao albo Cointreau (droższy, mocniejszy); w razie braku odrobina brandy i syropu pomarańczowego.",na:"Sok pomarańczowy zredukowany na patelni z łyżeczką cukru lub bezalkoholowy likier pomarańczowy; dodaj skórkę pomarańczy."},
+    "Aperol":{alt:"Campari rozcieńczone z odrobiną syropu (będzie bardziej gorzkie).",na:"Sok pomarańczowy z tonikiem i kroplą soku z grejpfruta."},
+    "Prosecco":{alt:"Cava, kremant albo inne wytrawne wino musujące.",na:"Gazowany sok jabłkowy lub bezalkoholowe wino musujące."},
+    "Wino czerwone":{alt:"Inne wytrawne, owocowe wino czerwone; do grzańca też tańsze wino stołowe.",na:"Sok z czerwonych winogron lub wiśni z odrobiną octu winnego dla cierpkości."},
+    "Whisky":{alt:"Bourbon (słodszy) lub rum leżakowany (inny aromat).",na:"Mocna, schłodzona herbata czarna z kroplą dymu lub wanilii."},
+    "Tequila":{alt:"Mezcal (dymny) lub biały rum (łagodniej).",na:"Sok z grejpfruta z odrobiną soku z limonki i szczyptą soli."},
+    "Gin":{alt:"Wódka z kilkoma jagodami jałowca lub plasterkiem ogórka.",na:"Tonik z ogórkiem, rozmarynem i skórką cytryny."},
+    "Biały rum":{alt:"Wódka (neutralniej) lub rum ciemny (więcej karmelu).",na:"Woda gazowana z odrobiną soku z limonki i syropu."},
+    "Wódka czysta":{alt:"Biały rum lub gin (zmieni aromat).",na:"Dodatkowa porcja ginger beer z plasterkiem imbiru."},
+    "Piwo imbirowe (ginger beer)":{alt:"Ginger ale z plasterkami świeżego imbiru.",na:"Bezalkoholowy ginger beer; domowo: woda gazowana, syrop imbirowy i sok z limonki."},
+    "Sok z limonki":{alt:"Sok z cytryny (nieco łagodniejszy).",na:"Sok z cytryny z kilkoma kroplami octu jabłkowego, jeśli drink ma być bardziej kwaśny."},
+    "Syrop cukrowy":{alt:"Miód rozpuszczony w wodzie lub syrop klonowy.",na:"Cukier trzcinowy rozpuszczony w ciepłej wodzie (1:1)."},
+    "Tonik":{alt:"Woda gazowana z odrobiną soku z cytryny (mniej gorzki).",na:"Woda gazowana z plasterkiem grejpfruta."},
+    "Mięta":{alt:"Bazylia (inny, ale świeży aromat).",na:"Bazylia lub melisa."}
+  },
   // możliwa baza drinka (główny alkohol) i przypisanie drinków do bazy
   bases: ["Wódka czysta","Biały rum","Gin","Tequila","Whisky","Prosecco","Wino czerwone"],
   baseOf: {mojito:"Biały rum",cuba:"Biały rum",mule:"Wódka czysta",gintonic:"Gin",margarita:"Tequila",oldfashioned:"Whisky",aperol:"Prosecco",mulled:"Wino czerwone"},
@@ -217,6 +235,14 @@ const $ = (s,r=document)=>r.querySelector(s);
 const esc = t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
 function stub(name){toast((name||"Ta funkcja")+" nie jest częścią prototypu.")}
+function subsView(d){
+  const rows=d.ing.filter(i=>DATA.subs[i]);
+  let h=`<p class="small muted">Nie masz składnika albo chcesz zrobić drinka bez alkoholu? Zobacz zamienniki. Smak będzie zbliżony, ale nie identyczny.</p>`;
+  h+=rows.map(i=>{const s=DATA.subs[i];return `<div class="card" style="margin-bottom:12px;padding:12px"><strong>${esc(i)}</strong> ${have(i)?`<span class="tag have">✓ masz</span>`:`<span class="tag miss">brakuje</span>`}
+  ${s.alt?`<div class="small" style="margin-top:8px"><span class="muted">Alternatywa z alkoholem:</span> ${s.alt}</div>`:""}
+  ${s.na?`<div class="small" style="margin-top:4px"><span style="color:var(--ok)">Bez alkoholu:</span> ${s.na}</div>`:""}</div>`}).join("");
+  return h+`<div class="banner ok"><strong>Cały drink bez alkoholu: ${d.swap.label}</strong><br>${d.swap.text}</div>`;
+}
 function title(p){return p.cat==="Inne"?p.brand:p.name.replace(/ \(.*\)/,"")+" "+p.brand}
 function have(name){return S.bar.some(p=>p.name===name)}
 function missing(d){return d.ing.filter(i=>!have(i))}
@@ -268,15 +294,15 @@ const screens = {
   },
   drink(id){
     const d=DATA.drinks.find(x=>x.id===id)||S.current; if(!d) return `<div class="card empty"><h3>Nie wybrano drinka</h3><p class="muted">Wybierz drinka z listy propozycji.</p><a class="btn primary" href="#propozycje">Do propozycji</a></div>`;
-    S.current=d; const t=S.tuned[d.id]||(S.tuned[d.id]={sweet:d.sweet,sour:d.sour,abv:d.abv,budget:false});
+    S.current=d; const t=S.tuned[d.id]||(S.tuned[d.id]={sweet:d.sweet,sour:d.sour,abv:d.abv,view:"premium"});
     const m=missing(d);
     const lowAbv=t.abv<d.abv;
     return `<a href="#propozycje" class="btn" style="margin-bottom:12px">← Wróć do propozycji</a>
     <div class="cols"><div>${glass(d)}<h1>${d.name}</h1><p class="muted">${d.desc}</p>
     ${m.length?`<div class="banner"><strong>Brakuje Ci:</strong> ${m.map(esc).join(", ")}</div>`:`<div class="banner ok">Masz wszystkie składniki.</div>`}
     <h3 style="margin-top:16px">Składniki</h3>
-    <div class="row" role="group" aria-label="Wersja składników"><button class="chip" id="vPrem" aria-pressed="${!t.budget}">Wersja premium</button><button class="chip" id="vBud" aria-pressed="${t.budget}">Tańsze substytuty</button></div>
-    <ul>${(t.budget?d.budget:d.premium).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="row" role="group" aria-label="Wersja składników"><button class="chip" id="vPrem" aria-pressed="${t.view==="premium"}">Wersja premium</button><button class="chip" id="vBud" aria-pressed="${t.view==="budget"}">Tańsze substytuty</button><button class="chip" id="vSub" aria-pressed="${t.view==="subs"}">Zamienniki</button></div>
+    ${t.view==="subs"?subsView(d):`<ul>${(t.view==="budget"?d.budget:d.premium).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}</div>
     <div class="stack"><div class="card stack"><h3>Dostosuj do swojego gustu</h3>
     <div><label for="rSour">Kwaśność: ${t.sour}/5</label><input type="range" id="rSour" min="0" max="5" value="${t.sour}"></div>
     <div><label for="rSweet">Słodycz: ${t.sweet}/5</label><input type="range" id="rSweet" min="0" max="5" value="${t.sweet}"></div>
@@ -366,7 +392,7 @@ function bind(key){
     const d=S.current,t=d&&S.tuned[d.id]; if(!d)return;
     const upd=(f,v)=>{t[f]=+v;rerender()};
     $("#rSour").onchange=e=>upd("sour",e.target.value);$("#rSweet").onchange=e=>upd("sweet",e.target.value);$("#rAbv").onchange=e=>upd("abv",e.target.value);
-    $("#vPrem").onclick=()=>{t.budget=false;rerender()};$("#vBud").onclick=()=>{t.budget=true;rerender()};
+    $("#vPrem").onclick=()=>{t.view="premium";rerender()};$("#vBud").onclick=()=>{t.view="budget";rerender()};$("#vSub").onclick=()=>{t.view="subs";rerender()};
     const a=$("#applySwap");if(a)a.onclick=()=>{t.abv=0;toast("Zastosowano: "+d.swap.label);rerender()};
     $("#pickBtn").onclick=()=>{S.chosen=d;location.hash="#koniec"};
   }
