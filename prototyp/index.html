@@ -133,16 +133,24 @@ const DATA = {
   tastes: ["Orzeźwiający","Słodki","Kwaśny","Wytrawny","Gorzkawy"],
   guests: ["2 osoby","4 osoby","8 osób","15+ osób"],
   strengths: ["Lekki","Średni","Mocny"],
+  strengthInfo: {
+    "Lekki":"do ok. 10% alkoholu w drinku. Na bazie wina musującego, aperitifów lub niewielkiej porcji wódki albo rumu z dużą ilością soku, toniku czy coli (np. Aperol Spritz, Cuba Libre).",
+    "Średni":"ok. 11–20% alkoholu. Zwykle jedna porcja mocnego alkoholu (gin, rum, tequila) uzupełniona sokiem lub tonikiem (np. Mojito, Gin & Tonic, Margarita).",
+    "Mocny":"powyżej 20% alkoholu. Prawie sam destylat, np. whisky lub koniak, z niewielkim dodatkiem syropu i bittersów (np. Old Fashioned)."
+  },
+  // możliwa baza drinka (główny alkohol) i przypisanie drinków do bazy
+  bases: ["Wódka czysta","Biały rum","Gin","Tequila","Whisky","Prosecco","Wino czerwone"],
+  baseOf: {mojito:"Biały rum",cuba:"Biały rum",mule:"Wódka czysta",gintonic:"Gin",margarita:"Tequila",oldfashioned:"Whisky",aperol:"Prosecco",mulled:"Wino czerwone"},
   // drinki: ing = składniki premium; sub = tańsze substytuty (klucz = indeks); na 1 porcję
   drinks: [
-    {id:"mojito",name:"Mojito",desc:"Rześki, miętowy klasyk z limonką.",serve:"Wysoka szklanka, dużo lodu, gałązka mięty.",tags:["Letni wieczór","Impreza ze znajomymi","Urodziny","Randka"],taste:["Orzeźwiający","Kwaśny","Słodki"],str:"Lekki",hue:[150,90],
+    {id:"mojito",name:"Mojito",desc:"Rześki, miętowy klasyk z limonką.",serve:"Wysoka szklanka, dużo lodu, gałązka mięty.",tags:["Letni wieczór","Impreza ze znajomymi","Urodziny","Randka"],taste:["Orzeźwiający","Kwaśny","Słodki"],str:"Średni",hue:[150,90],
       ing:["Biały rum","Sok z limonki","Syrop cukrowy","Mięta","Woda gazowana","Lód"],
       premium:["50 ml białego rumu premium","25 ml świeżo wyciśniętego soku z limonki","15 ml syropu cukrowego","8 listków mięty","Woda gazowana do uzupełnienia","Lód"],
       budget:["50 ml zwykłego białego rumu","25 ml soku z limonki z butelki","15 ml syropu cukrowego","8 listków mięty","Woda gazowana do uzupełnienia","Lód"],
       steps:["W szklance delikatnie ugnieć miętę z syropem.","Dodaj sok z limonki i rum.","Wypełnij szklankę lodem i zamieszaj.","Dopełnij wodą gazowaną i udekoruj miętą."],
       sweet:3,sour:3,abv:12,
       swap:{label:"Virgin Mojito",text:"Zamiast rumu: 50 ml wody gazowanej + 10 ml soku z limonki więcej. Zachowuje świeży, kwaskowy profil."}},
-    {id:"mule",name:"Moscow Mule",desc:"Pikantny imbir z limonką i wódką.",serve:"Kubek lub niska szklanka, lód, plasterek limonki.",tags:["Letni wieczór","Impreza ze znajomymi","Wieczór filmowy","Urodziny"],taste:["Orzeźwiający","Kwaśny","Gorzkawy"],str:"Średni",hue:[30,20],
+    {id:"mule",name:"Moscow Mule",desc:"Pikantny imbir z limonką i wódką.",serve:"Kubek lub niska szklanka, lód, plasterek limonki.",tags:["Letni wieczór","Impreza ze znajomymi","Wieczór filmowy","Urodziny"],taste:["Orzeźwiający","Kwaśny","Gorzkawy"],str:"Lekki",hue:[30,20],
       ing:["Wódka czysta","Piwo imbirowe (ginger beer)","Sok z limonki","Lód","Limonki"],
       premium:["50 ml wódki premium","120 ml rzemieślniczego ginger beer","15 ml soku z limonki","Lód","Ćwiartka limonki"],
       budget:["50 ml zwykłej wódki","120 ml ginger ale","15 ml soku z limonki","Lód","Ćwiartka limonki"],
@@ -200,7 +208,7 @@ const DATA = {
 const CAT = DATA.products.map(([id,cat,name,brand,ml,abv,origin,desc,notes])=>({id,cat,name,brand,ml,abv,origin,desc,notes}));
 const S = {
   bar: DATA.bar.map(([id,pct])=>({...CAT.find(p=>p.id===id),pct})),
-  occasion:null, taste:null, guests:null, strength:null, custom:"",
+  base:null, occasion:null, taste:null, guests:null, strength:null, custom:"",
   results:null, current:null, tuned:{}, chosen:null
 };
 
@@ -236,7 +244,10 @@ const screens = {
     <div class="card stack"><div><h3>Okazja</h3><div class="row">${chips(DATA.occasions,"occasion")}</div></div>
     <div class="cols"><div><label for="selTaste">Profil smaku</label><select id="selTaste"><option value="">Dowolny</option>${DATA.tastes.map(t=>`<option ${S.taste===t?"selected":""}>${t}</option>`).join("")}</select></div>
     <div><label for="selGuests">Liczba osób</label><select id="selGuests"><option value="">Nie wiem</option>${DATA.guests.map(t=>`<option ${S.guests===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
-    <div><h3>Moc</h3><div class="row">${chips(DATA.strengths,"strength")}</div></div>
+    <div><h3>Moc drinka</h3><div class="row">${chips(DATA.strengths,"strength")}</div>
+    <ul class="small muted" style="margin:12px 0 0;padding-left:20px">${DATA.strengths.map(s=>`<li style="margin-bottom:6px"><strong style="color:${S.strength===s?"var(--gold)":"var(--text)"}">${s}</strong> — ${DATA.strengthInfo[s]}</li>`).join("")}</ul></div>
+    <div><h3>Baza drinka</h3><label for="selBase">Główny alkohol, do którego dobierzemy resztę składników</label><select id="selBase"><option value="">Dowolna — dobierz za mnie</option>${DATA.bases.map(b=>`<option value="${esc(b)}" ${S.base===b?"selected":""}>${esc(b)}${have(b)?" (masz w barku)":" (nie masz w barku)"}</option>`).join("")}</select>
+    <p class="small muted" style="margin:8px 0 0">${S.base?`Pokażemy drinki oparte na: ${esc(S.base)}. Pozostałe składniki dobierzemy tak, żeby do niej pasowały.`:"Wybierz bazę, jeśli chcesz użyć konkretnego alkoholu."}</p></div>
     <div><h3>Dopasuj do jedzenia</h3><button class="chip off" id="foodBtn">Dopasowanie do jedzenia</button></div></div>
     <div style="height:16px"></div>
     <div class="card stack"><h3>Albo opisz sytuację</h3><div><label for="custom">Własny opis (opcjonalnie)</label><textarea id="custom" placeholder="np. wieczór filmowy ze Star Wars, przystawki: chipsy, popcorn, deska serów">${esc(S.custom)}</textarea></div>
@@ -246,7 +257,7 @@ const screens = {
   propozycje(){
     if(S.loading) return `<div class="loader"><div class="spin"></div>Dobieramy drinki…</div>`;
     if(!S.results) return `<div class="card empty"><h3>Nie wybrano jeszcze okazji</h3><p class="muted">Wybierz okazję, a pokażemy pasujące drinki.</p><a class="btn primary" href="#okazja">Wybierz okazję</a></div>`;
-    const crit=[S.occasion,S.taste,S.strength,S.guests,S.custom&&"opis własny"].filter(Boolean).join(" · ")||"bez filtrów";
+    const crit=[S.occasion,S.base&&"baza: "+S.base,S.taste,S.strength,S.guests,S.custom&&"opis własny"].filter(Boolean).join(" · ")||"bez filtrów";
     let h=`<h1>Propozycje dla Ciebie</h1><p class="muted">Kryteria: ${esc(crit)}</p>`;
     if(!S.results.length) return h+`<div class="card empty"><h3>Brak dokładnych trafień</h3><p class="muted">Spróbuj zmienić okazję lub moc.</p><a class="btn primary" href="#okazja">Zmień kryteria</a></div>`;
     h+=`<div class="grid">`+S.results.map(d=>{const m=missing(d);return `<article class="card">${glass(d)}<h3>${d.name}</h3><p class="muted">${d.desc}</p><p class="small"><strong>Podanie:</strong> ${d.serve}</p>
@@ -319,7 +330,8 @@ function rerender(){const y=scrollY;route();scrollTo(0,y)}
 function match(){
   const text=(S.custom||"").toLowerCase(); let occ=S.occasion;
   if(!occ&&text){for(const k in DATA.keywords){if(text.includes(k)){occ=DATA.keywords[k];break}}}
-  let list=DATA.drinks.filter(d=>(!occ||d.tags.includes(occ))&&(!S.taste||d.taste.includes(S.taste))&&(!S.strength||d.str===S.strength));
+  let list=DATA.drinks.filter(d=>(!occ||d.tags.includes(occ))&&(!S.taste||d.taste.includes(S.taste))&&(!S.strength||d.str===S.strength)&&(!S.base||DATA.baseOf[d.id]===S.base));
+  if(!list.length&&S.base) list=DATA.drinks.filter(d=>DATA.baseOf[d.id]===S.base);
   if(!list.length&&occ) list=DATA.drinks.filter(d=>d.tags.includes(occ));
   list.sort((a,b)=>missing(a).length-missing(b).length);
   return list;
@@ -340,11 +352,12 @@ function bind(key){
   if(key==="okazja"){
     document.querySelectorAll(".chip[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]===b.dataset.v?null:b.dataset.v;rerender()});
     $("#selTaste").onchange=e=>S.taste=e.target.value||null;
+    $("#selBase").onchange=e=>{S.base=e.target.value||null;rerender()};
     $("#selGuests").onchange=e=>S.guests=e.target.value||null;
     $("#custom").oninput=e=>S.custom=e.target.value;
     $("#foodBtn").onclick=()=>stub("Dopasowanie do jedzenia");
     $("#goBtn").onclick=()=>{
-      if(!S.occasion&&!S.custom.trim()&&!S.taste){$("#okErr").textContent="Wybierz okazję lub opisz sytuację własnymi słowami.";return}
+      if(!S.occasion&&!S.custom.trim()&&!S.taste&&!S.base){$("#okErr").textContent="Wybierz okazję, bazę lub opisz sytuację własnymi słowami.";return}
       S.loading=true;S.results=match();location.hash="#propozycje";route();
       setTimeout(()=>{S.loading=false;if((location.hash||"")==="#propozycje")route()},800);
     };
