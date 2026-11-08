@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barek — prototyp</title>
+<style>
+/* ===== STYLE ===== */
+:root{
+  --bg:#0f0e0d;--surface:#1a1816;--surface2:#25221f;--border:#3a3530;
+  --gold:#d4ac56;--gold-h:#e6c176;--on-gold:#1a1306;
+  --text:#f3ede2;--muted:#b8ae9e;--ok:#7fcf9a;--warn:#f0a95b;--err:#ff8a80;
+  --r:10px;--rc:16px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;margin:0 0 8px}
+h1{font-size:34px}h2{font-size:26px}h3{font-size:20px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}.small{font-size:14px}
+#app{max-width:960px;margin:0 auto;padding:16px 16px 72px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0 16px}
+.brand{font-family:var(--serif);font-size:24px;color:var(--gold);text-decoration:none}
+nav.steps{display:flex;gap:8px;flex-wrap:wrap}
+nav.steps a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--border);border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px}
+nav.steps a:hover{border-color:var(--gold);color:var(--text)}
+nav.steps a.on{background:var(--surface2);color:var(--gold);border-color:var(--gold)}
+button,.btn{font:inherit;min-height:44px;min-width:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{background:var(--surface2)}
+button.primary,.btn.primary{background:var(--gold);color:var(--on-gold);font-weight:600}
+button.primary:hover{background:var(--gold-h)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chip{border-radius:999px;border-color:var(--border);color:var(--text);padding:0 16px}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:600}
+.chip.off{opacity:.55;border-style:dashed}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rc);padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stack>*+*{margin-top:16px}
+select,input[type=text],textarea{font:inherit;min-height:44px;width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:var(--r);padding:8px 12px}
+textarea{min-height:96px}
+label{display:block;margin-bottom:4px;color:var(--muted);font-size:14px}
+.field{flex:1;min-width:200px}
+.err{color:var(--err);font-size:14px;margin-top:4px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+.item:first-child{border-top:0}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;width:120px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.bar i.low{background:var(--warn)}
+.photo{height:140px;border-radius:12px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.photo svg{height:120px;width:auto}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;border:1px solid var(--border);margin:2px 4px 2px 0}
+.tag.miss{border-color:var(--warn);color:var(--warn)}
+.tag.have{color:var(--ok);border-color:#3b5d49}
+.tag.alt{border-color:var(--gold);color:var(--gold)}
+.banner{border-left:4px solid var(--warn);background:var(--surface2);padding:12px 16px;border-radius:var(--r)}
+.banner.ok{border-color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--gold);padding:12px 20px;border-radius:var(--r);z-index:20;max-width:90vw}
+.loader{display:flex;align-items:center;gap:12px;padding:32px 0;color:var(--muted)}
+.spin{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--gold)}
+.empty{text-align:center;padding:32px 16px}
+footer.proto{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:var(--muted);background:rgba(15,14,13,.92);padding:8px;border-top:1px solid var(--border)}
+.screen{display:none}.screen.on{display:block}
+@media(min-width:700px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="brand" href="#barek">Barek</a>
+    <nav class="steps" aria-label="Kroki">
+      <a href="#barek" data-n="barek">1 · Barek</a>
+      <a href="#okazja" data-n="okazja">2 · Okazja</a>
+      <a href="#propozycje" data-n="propozycje">3 · Propozycje</a>
+      <a href="#drink" data-n="drink">4 · Drink</a>
+    </nav>
+  </header>
+  <main id="screens"></main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<footer class="proto">Prototyp — dane fikcyjne</footer>
+
+<script>
+/* ===== DANE PRZYKŁADOWE (łatwo podmienić) ===== */
+const DATA = {
+  categories: ["Mocne alkohole","Wino","Piwo","Inne"],
+  // katalog do rozwijanej listy przy dodawaniu produktu
+  catalog: {
+    "Mocne alkohole":["Wódka czysta","Biały rum","Ciemny rum","Gin","Tequila","Whisky","Koniak","Likier pomarańczowy (Triple Sec)","Likier kawowy","Aperol","Campari"],
+    "Wino":["Prosecco","Wino białe wytrawne","Wino czerwone","Wermut wytrawny","Wermut słodki"],
+    "Piwo":["Piwo jasne","Piwo pszeniczne","Piwo imbirowe (ginger beer)"],
+    "Inne":["Sok z limonki","Sok z cytryny","Sok pomarańczowy","Sok żurawinowy","Syrop cukrowy","Woda gazowana","Tonik","Cola","Mięta","Limonki","Cytryny","Lód","Angostura (bittersy)","Likier bezalkoholowy pomarańczowy","Ginger beer bezalkoholowy"]
+  },
+  // fikcyjny barek początkowy: nazwa, kategoria, pojemność (ml), stan (%)
+  bar: [
+    {name:"Wódka czysta",cat:"Mocne alkohole",ml:500,pct:80},
+    {name:"Biały rum",cat:"Mocne alkohole",ml:700,pct:60},
+    {name:"Gin",cat:"Mocne alkohole",ml:700,pct:35},
+    {name:"Whisky",cat:"Mocne alkohole",ml:700,pct:90},
+    {name:"Prosecco",cat:"Wino",ml:750,pct:100},
+    {name:"Wino czerwone",cat:"Wino",ml:750,pct:50},
+    {name:"Piwo imbirowe (ginger beer)",cat:"Piwo",ml:330,pct:100},
+    {name:"Sok z limonki",cat:"Inne",ml:250,pct:70},
+    {name:"Syrop cukrowy",cat:"Inne",ml:500,pct:90},
+    {name:"Woda gazowana",cat:"Inne",ml:1500,pct:100},
+    {name:"Lód",cat:"Inne",ml:0,pct:100},
+    {name:"Mięta",cat:"Inne",ml:0,pct:100}
+  ],
+  occasions: ["Urodziny","Święta","Letni wieczór","Wieczór filmowy","Randka","Impreza ze znajomymi"],
+  tastes: ["Orzeźwiający","Słodki","Kwaśny","Wytrawny","Gorzkawy"],
+  guests: ["2 osoby","4 osoby","8 osób","15+ osób"],
+  strengths: ["Lekki","Średni","Mocny"],
+  // drinki: ing = składniki premium; sub = tańsze substytuty (klucz = indeks); na 1 porcję
+  drinks: [
+    {id:"mojito",name:"Mojito",desc:"Rześki, miętowy klasyk z limonką.",serve:"Wysoka szklanka, dużo lodu, gałązka mięty.",tags:["Letni wieczór","Impreza ze znajomymi","Urodziny","Randka"],taste:["Orzeźwiający","Kwaśny","Słodki"],str:"Lekki",hue:[150,90],
+      ing:["Biały rum","Sok z limonki","Syrop cukrowy","Mięta","Woda gazowana","Lód"],
+      premium:["50 ml białego rumu premium","25 ml świeżo wyciśniętego soku z limonki","15 ml syropu cukrowego","8 listków mięty","Woda gazowana do uzupełnienia","Lód"],
+      budget:["50 ml zwykłego białego rumu","25 ml soku z limonki z butelki","15 ml syropu cukrowego","8 listków mięty","Woda gazowana do uzupełnienia","Lód"],
+      steps:["W szklance delikatnie ugnieć miętę z syropem.","Dodaj sok z limonki i rum.","Wypełnij szklankę lodem i zamieszaj.","Dopełnij wodą gazowaną i udekoruj miętą."],
+      sweet:3,sour:3,abv:12,
+      swap:{label:"Virgin Mojito",text:"Zamiast rumu: 50 ml wody gazowanej + 10 ml soku z limonki więcej. Zachowuje świeży, kwaskowy profil."}},
+    {id:"mule",name:"Moscow Mule",desc:"Pikantny imbir z limonką i wódką.",serve:"Kubek lub niska szklanka, lód, plasterek limonki.",tags:["Letni wieczór","Impreza ze znajomymi","Wieczór filmowy","Urodziny"],taste:["Orzeźwiający","Kwaśny","Gorzkawy"],str:"Średni",hue:[30,20],
+      ing:["Wódka czysta","Piwo imbirowe (ginger beer)","Sok z limonki","Lód","Limonki"],
+      premium:["50 ml wódki premium","120 ml rzemieślniczego ginger beer","15 ml soku z limonki","Lód","Ćwiartka limonki"],
+      budget:["50 ml zwykłej wódki","120 ml ginger ale","15 ml soku z limonki","Lód","Ćwiartka limonki"],
+      steps:["Napełnij kubek lodem.","Wlej wódkę i sok z limonki.","Dopełnij ginger beer i delikatnie zamieszaj.","Udekoruj limonką."],
+      sweet:2,sour:3,abv:10,
+      swap:{label:"Bezalkoholowy Mule",text:"Zamiast wódki: dodatkowe 50 ml bezalkoholowego ginger beer i plasterek świeżego imbiru. Zachowuje pikantny charakter."}},
+    {id:"gintonic",name:"Gin & Tonic",desc:"Prosty, wytrawny, aromatyczny.",serve:"Duży kielich, dużo lodu, skórka cytryny.",tags:["Letni wieczór","Randka","Impreza ze znajomymi","Święta"],taste:["Wytrawny","Gorzkawy","Orzeźwiający"],str:"Średni",hue:[190,160],
+      ing:["Gin","Tonik","Lód","Cytryny"],
+      premium:["50 ml ginu premium","150 ml toniku premium","Lód","Skórka cytryny"],
+      budget:["50 ml zwykłego ginu","150 ml zwykłego toniku","Lód","Skórka cytryny"],
+      steps:["Wypełnij kielich lodem.","Wlej gin.","Dolej tonik i delikatnie zamieszaj.","Dodaj skórkę cytryny."],
+      sweet:1,sour:1,abv:11,
+      swap:{label:"Tonik z ogórkiem",text:"Zamiast ginu: 150 ml toniku, plasterki ogórka i gałązka rozmarynu. Zachowuje wytrawny, ziołowy profil."}},
+    {id:"aperol",name:"Aperol Spritz",desc:"Lekki, gorzkawo-pomarańczowy aperitif.",serve:"Kieliszek do wina, lód, plasterek pomarańczy.",tags:["Letni wieczór","Urodziny","Randka","Impreza ze znajomymi"],taste:["Gorzkawy","Orzeźwiający","Słodki"],str:"Lekki",hue:[20,35],
+      ing:["Prosecco","Aperol","Woda gazowana","Lód","Pomarańcze"],
+      premium:["90 ml prosecco DOC","60 ml Aperol","30 ml wody gazowanej","Lód","Plasterek pomarańczy"],
+      budget:["90 ml taniego musującego wina","60 ml aperitifu pomarańczowego","30 ml wody gazowanej","Lód","Plasterek pomarańczy"],
+      steps:["Wypełnij kieliszek lodem.","Wlej prosecco, potem Aperol.","Dodaj wodę gazowaną i zamieszaj.","Udekoruj pomarańczą."],
+      sweet:3,sour:1,abv:8,
+      swap:{label:"Bezalkoholowy Spritz",text:"Zamiast prosecco i Aperolu: 60 ml bezalkoholowego aperitifu + 90 ml toniku. Zachowuje gorzkawo-pomarańczowy smak."}},
+    {id:"oldfashioned",name:"Old Fashioned",desc:"Mocny, głęboki, bursztynowy klasyk.",serve:"Niska szklanka, duża kostka lodu, skórka pomarańczy.",tags:["Święta","Randka","Wieczór filmowy"],taste:["Wytrawny","Gorzkawy"],str:"Mocny",hue:[35,15],
+      ing:["Whisky","Syrop cukrowy","Angostura (bittersy)","Lód","Pomarańcze"],
+      premium:["60 ml bourbonu premium","1 łyżeczka syropu cukrowego","2 krople angostury","Duża kostka lodu","Skórka pomarańczy"],
+      budget:["60 ml zwykłej whisky","1 łyżeczka syropu cukrowego","2 krople angostury","Lód","Skórka pomarańczy"],
+      steps:["Wymieszaj syrop z angosturą w szklance.","Dodaj lód i whisky.","Mieszaj 20–30 sekund.","Wyciśnij olejki ze skórki pomarańczy."],
+      sweet:2,sour:0,abv:28,
+      swap:{label:"Bezalkoholowy Old Fashioned",text:"Zamiast whisky: 60 ml mocnej herbaty czarnej (schłodzonej) z kroplą dymu/wanilii. Zachowuje głębię i garbnikowość."}},
+    {id:"margarita",name:"Margarita",desc:"Kwaśna, słona, wyrazista.",serve:"Kieliszek z solnym rantem, plasterek limonki.",tags:["Impreza ze znajomymi","Urodziny","Letni wieczór"],taste:["Kwaśny","Wytrawny"],str:"Średni",hue:[75,100],
+      ing:["Tequila","Likier pomarańczowy (Triple Sec)","Sok z limonki","Lód"],
+      premium:["50 ml tequili 100% agawy","25 ml Cointreau","25 ml soku z limonki","Lód, sól na rant"],
+      budget:["50 ml zwykłej tequili","25 ml tańszego Triple Sec","25 ml soku z limonki","Lód, sól na rant"],
+      steps:["Zwilż brzeg kieliszka limonką i obtocz w soli.","Wstrząśnij tequilę, likier i sok z lodem.","Przecedź do kieliszka.","Dodaj plasterek limonki."],
+      sweet:2,sour:4,abv:18,
+      swap:{label:"Bezalkoholowa Margarita",text:"Zamiast tequili i likieru: 50 ml bezalkoholowego likieru pomarańczowego + 20 ml soku z grejpfruta. Zachowuje kwaśno-słony profil."}},
+    {id:"cuba",name:"Cuba Libre",desc:"Rum z colą i limonką – prosto i skutecznie.",serve:"Wysoka szklanka, lód, ćwiartka limonki.",tags:["Wieczór filmowy","Impreza ze znajomymi","Letni wieczór"],taste:["Słodki","Orzeźwiający"],str:"Lekki",hue:[15,10],
+      ing:["Biały rum","Cola","Sok z limonki","Lód"],
+      premium:["50 ml rumu premium","120 ml coli","10 ml soku z limonki","Lód"],
+      budget:["50 ml zwykłego rumu","120 ml coli","10 ml soku z limonki","Lód"],
+      steps:["Napełnij szklankę lodem.","Wlej rum i sok z limonki.","Dopełnij colą.","Delikatnie zamieszaj."],
+      sweet:4,sour:1,abv:9,
+      swap:{label:"Cola z limonką",text:"Zamiast rumu: cola z sokiem z limonki i szczyptą cynamonu. Zachowuje słodko-cytrusowy profil."}},
+    {id:"mulled",name:"Grzaniec świąteczny",desc:"Rozgrzewające wino z korzennymi przyprawami.",serve:"Kubek lub szklanka z uchem, plasterek pomarańczy.",tags:["Święta","Wieczór filmowy","Urodziny"],taste:["Słodki","Wytrawny"],str:"Lekki",hue:[350,330],
+      ing:["Wino czerwone","Sok pomarańczowy","Syrop cukrowy","Pomarańcze"],
+      premium:["150 ml dobrego wina czerwonego","30 ml soku pomarańczowego","10 ml syropu cukrowego","Goździki, cynamon, anyż"],
+      budget:["150 ml tanego wina czerwonego","30 ml soku pomarańczowego","10 ml syropu cukrowego","Goździki, cynamon, anyż"],
+      steps:["Podgrzej wino z sokiem i przyprawami (nie do wrzenia).","Dodaj syrop do smaku.","Trzymaj na małym ogniu 10 minut.","Przelej do kubka i udekoruj."],
+      sweet:3,sour:1,abv:9,
+      swap:{label:"Grzaniec bezalkoholowy",text:"Zamiast wina: sok z czerwonych winogron lub wiśni, ta sama porcja przypraw. Zachowuje korzenny, słodki profil."}}
+  ],
+  // wyrażenia z opisu własnego → okazja/smak (proste dopasowanie słów kluczowych)
+  keywords: {"film":"Wieczór filmowy","star wars":"Wieczór filmowy","chips":"Wieczór filmowy","popcorn":"Wieczór filmowy","urodzin":"Urodziny","świę":"Święta","swiet":"Święta","tarasie":"Letni wieczór","lato":"Letni wieczór","randk":"Randka","impre":"Impreza ze znajomymi"}
+};
+
+/* ===== STAN (tylko w pamięci strony) ===== */
+const S = {
+  bar: JSON.parse(JSON.stringify(DATA.bar)),
+  occasion:null, taste:null, guests:null, strength:null, custom:"",
+  results:null, current:null, tuned:{}, chosen:null
+};
+
+/* ===== POMOCNICZE ===== */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+function stub(name){toast((name||"Ta funkcja")+" nie jest częścią prototypu.")}
+function have(name){return S.bar.some(p=>p.name===name)}
+function missing(d){return d.ing.filter(i=>!have(i))}
+function glass(d){const [a,b]=d.hue;return `<div class="photo" style="background:linear-gradient(160deg,hsl(${a} 55% 28%),hsl(${b} 60% 12%))"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M20 10h60l-8 70a22 22 0 0 1-44 0z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M26 40h48l-4 40a20 20 0 0 1-40 0z" fill="hsl(${a} 70% 55% / .75)"/><rect x="40" y="100" width="20" height="4" fill="rgba(255,255,255,.4)"/></svg></div>`}
+
+/* ===== EKRANY ===== */
+const screens = {
+  barek(){
+    let h=`<h1>Twój barek</h1><p class="muted">Tu widzisz, co masz w domu. Na tej podstawie dobierzemy drinki.</p>
+    <div class="card stack"><div class="row"><div class="field"><label for="selCat">Kategoria</label><select id="selCat"><option value="">Wybierz kategorię…</option>${DATA.categories.map(c=>`<option>${c}</option>`).join("")}</select></div>
+    <div class="field"><label for="selProd">Produkt</label><select id="selProd" disabled><option value="">Najpierw wybierz kategorię</option></select></div>
+    <button id="addBtn" style="align-self:flex-end">+ Dodaj do barku</button></div><div id="addErr" class="err" role="alert"></div></div><div style="height:16px"></div>`;
+    if(!S.bar.length) h+=`<div class="card empty"><h3>Nie masz jeszcze produktów</h3><p class="muted">Dodaj pierwszy produkt powyżej, żeby dostać propozycje drinków.</p></div>`;
+    DATA.categories.forEach(c=>{
+      const items=S.bar.map((p,i)=>({p,i})).filter(x=>x.p.cat===c); if(!items.length) return;
+      h+=`<div class="card" style="margin-bottom:16px"><h3>${c}</h3>`+items.map(({p,i})=>`<div class="item"><div><strong>${esc(p.name)}</strong><div class="muted small">${p.ml?p.ml+" ml":"sztuka / porcja"}</div></div>
+      <div class="row"><div class="bar" title="Stan: ${p.pct}%"><i class="${p.pct<40?"low":""}" style="width:${p.pct}%"></i></div><span class="small muted" style="width:44px">${p.pct}%</span><button data-rm="${i}" aria-label="Usuń ${esc(p.name)}">✕</button></div></div>`).join("")+`</div>`;
+    });
+    h+=`<div class="row" style="justify-content:flex-end"><a class="btn primary" href="#okazja">Dalej: wybierz okazję →</a></div>`;
+    return h;
+  },
+  okazja(){
+    const chips=(arr,key)=>arr.map(x=>`<button class="chip" data-k="${key}" data-v="${esc(x)}" aria-pressed="${S[key]===x}">${esc(x)}</button>`).join("");
+    return `<h1>Na jaką okazję?</h1><p class="muted">Wybierz okazję i doprecyzuj. Możesz też opisać sytuację własnymi słowami.</p>
+    <div class="card stack"><div><h3>Okazja</h3><div class="row">${chips(DATA.occasions,"occasion")}</div></div>
+    <div class="cols"><div><label for="selTaste">Profil smaku</label><select id="selTaste"><option value="">Dowolny</option>${DATA.tastes.map(t=>`<option ${S.taste===t?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div><label for="selGuests">Liczba osób</label><select id="selGuests"><option value="">Nie wiem</option>${DATA.guests.map(t=>`<option ${S.guests===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
+    <div><h3>Moc</h3><div class="row">${chips(DATA.strengths,"strength")}</div></div>
+    <div><h3>Dopasuj do jedzenia</h3><button class="chip off" id="foodBtn">Dopasowanie do jedzenia</button></div></div>
+    <div style="height:16px"></div>
+    <div class="card stack"><h3>Albo opisz sytuację</h3><div><label for="custom">Własny opis (opcjonalnie)</label><textarea id="custom" placeholder="np. wieczór filmowy ze Star Wars, przystawki: chipsy, popcorn, deska serów">${esc(S.custom)}</textarea></div>
+    <div id="okErr" class="err" role="alert"></div></div>
+    <div class="row" style="justify-content:space-between;margin-top:16px"><a class="btn" href="#barek">← Wróć do barku</a><button class="primary" id="goBtn">Pokaż propozycje drinków</button></div>`;
+  },
+  propozycje(){
+    if(S.loading) return `<div class="loader"><div class="spin"></div>Dobieramy drinki…</div>`;
+    if(!S.results) return `<div class="card empty"><h3>Nie wybrano jeszcze okazji</h3><p class="muted">Wybierz okazję, a pokażemy pasujące drinki.</p><a class="btn primary" href="#okazja">Wybierz okazję</a></div>`;
+    const crit=[S.occasion,S.taste,S.strength,S.guests,S.custom&&"opis własny"].filter(Boolean).join(" · ")||"bez filtrów";
+    let h=`<h1>Propozycje dla Ciebie</h1><p class="muted">Kryteria: ${esc(crit)}</p>`;
+    if(!S.results.length) return h+`<div class="card empty"><h3>Brak dokładnych trafień</h3><p class="muted">Spróbuj zmienić okazję lub moc.</p><a class="btn primary" href="#okazja">Zmień kryteria</a></div>`;
+    h+=`<div class="grid">`+S.results.map(d=>{const m=missing(d);return `<article class="card">${glass(d)}<h3>${d.name}</h3><p class="muted">${d.desc}</p><p class="small"><strong>Podanie:</strong> ${d.serve}</p>
+    <div>${d.ing.map(i=>`<span class="tag ${have(i)?"have":"miss"}">${have(i)?"✓":"brakuje:"} ${esc(i)}</span>`).join("")}</div>
+    <p class="small" style="margin-top:8px;color:${m.length?"var(--warn)":"var(--ok)"}">${m.length?`Brakuje Ci ${m.length} ${m.length==1?"składnika":"składników"}`:"Masz wszystko, co potrzeba"}</p>
+    <a class="btn primary" style="width:100%" href="#drink/${d.id}">Zobacz szczegóły</a></article>`}).join("")+`</div>`;
+    return h+`<div class="row" style="margin-top:16px"><a class="btn" href="#okazja">← Zmień okazję</a></div>`;
+  },
+  drink(id){
+    const d=DATA.drinks.find(x=>x.id===id)||S.current; if(!d) return `<div class="card empty"><h3>Nie wybrano drinka</h3><p class="muted">Wybierz drinka z listy propozycji.</p><a class="btn primary" href="#propozycje">Do propozycji</a></div>`;
+    S.current=d; const t=S.tuned[d.id]||(S.tuned[d.id]={sweet:d.sweet,sour:d.sour,abv:d.abv,budget:false});
+    const m=missing(d);
+    const lowAbv=t.abv<d.abv;
+    return `<a href="#propozycje" class="btn" style="margin-bottom:12px">← Wróć do propozycji</a>
+    <div class="cols"><div>${glass(d)}<h1>${d.name}</h1><p class="muted">${d.desc}</p>
+    ${m.length?`<div class="banner"><strong>Brakuje Ci:</strong> ${m.map(esc).join(", ")}</div>`:`<div class="banner ok">Masz wszystkie składniki.</div>`}
+    <h3 style="margin-top:16px">Składniki</h3>
+    <div class="row" role="group" aria-label="Wersja składników"><button class="chip" id="vPrem" aria-pressed="${!t.budget}">Wersja premium</button><button class="chip" id="vBud" aria-pressed="${t.budget}">Tańsze substytuty</button></div>
+    <ul>${(t.budget?d.budget:d.premium).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="stack"><div class="card stack"><h3>Dostosuj do swojego gustu</h3>
+    <div><label for="rSour">Kwaśność: ${t.sour}/5</label><input type="range" id="rSour" min="0" max="5" value="${t.sour}"></div>
+    <div><label for="rSweet">Słodycz: ${t.sweet}/5</label><input type="range" id="rSweet" min="0" max="5" value="${t.sweet}"></div>
+    <div><label for="rAbv">Moc: ok. ${t.abv}% obj.</label><input type="range" id="rAbv" min="0" max="${d.abv+10}" value="${t.abv}"></div>
+    ${lowAbv?`<div class="banner ok"><strong>Propozycja: ${d.swap.label}</strong><br>${d.swap.text}<div style="margin-top:8px"><button id="applySwap">Użyj zamiennika</button></div></div>`:""}
+    <p class="small muted">Zmiany zapamiętujemy do końca tej sesji.</p></div>
+    <div class="card"><h3>Przygotowanie</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+    <button class="primary" id="pickBtn" style="width:100%">Wybieram ten drink</button></div></div>`;
+  },
+  koniec(){
+    const d=S.chosen; if(!d) return `<div class="card empty"><h3>Nie wybrano jeszcze drinka</h3><a class="btn primary" href="#propozycje">Do propozycji</a></div>`;
+    const m=missing(d);
+    return `<div class="card empty stack"><h1>Wybrano: ${d.name}</h1><p>Świetnie! W pełnej wersji aplikacji odjęlibyśmy teraz zużyte ilości z Twojego barku.</p>
+    ${m.length?`<div class="banner">Do kupienia przed imprezą: <strong>${m.map(esc).join(", ")}</strong></div>`:""}
+    <div class="row" style="justify-content:center"><a class="btn primary" href="#propozycje">Wróć do propozycji</a><a class="btn" href="#barek">Do barku</a></div></div>`;
+  },
+  mapa(){
+    return `<h1>Mapa prototypu</h1><p class="muted">Ekran dla twórcy i moderatora — nie ma go w nawigacji aplikacji.</p>
+    <div class="card"><h3>Ekrany</h3><ul><li><a href="#barek">#barek</a> – wirtualny barek</li><li><a href="#okazja">#okazja</a> – wybór okazji/nastroju</li><li><a href="#propozycje">#propozycje</a> – lista propozycji</li><li><a href="#drink/mojito">#drink/mojito</a> – szczegóły drinka</li><li><a href="#koniec">#koniec</a> – potwierdzenie wyboru</li><li><a href="#mapa">#mapa</a> – ta strona</li></ul></div>
+    <div style="height:16px"></div><div class="card"><h3>Scenariusze</h3><ol>
+    <li>Dodaj do barku brakujący produkt (np. tonik) i sprawdź, że lista drinków to uwzględnia.</li>
+    <li>Wybierz okazję „Letni wieczór”, przejdź do propozycji i wybierz drinka (<a href="#barek">start</a>).</li>
+    <li>Opisz własną sytuację („wieczór filmowy ze Star Wars…”) i obejrzyj propozycje.</li>
+    <li>W szczegółach zmniejsz kwaśność i moc, obejrzyj zamiennik, kliknij „Wybieram ten drink”.</li></ol></div>`;
+  }
+};
+
+/* ===== LOGIKA NAWIGACJI ===== */
+const root=$("#screens");
+function route(){
+  const [name,arg]=(location.hash||"#barek").slice(1).split("/");
+  const fn=screens[name]||screens.barek;
+  const key=screens[name]?name:"barek";
+  root.innerHTML=fn(arg); bind(key);
+  document.querySelectorAll("nav.steps a").forEach(a=>a.classList.toggle("on",a.dataset.n===(key==="koniec"?"drink":key)));
+  window.scrollTo(0,0);
+}
+function rerender(){const y=scrollY;route();scrollTo(0,y)}
+function match(){
+  const text=(S.custom||"").toLowerCase(); let occ=S.occasion;
+  if(!occ&&text){for(const k in DATA.keywords){if(text.includes(k)){occ=DATA.keywords[k];break}}}
+  let list=DATA.drinks.filter(d=>(!occ||d.tags.includes(occ))&&(!S.taste||d.taste.includes(S.taste))&&(!S.strength||d.str===S.strength));
+  if(!list.length&&occ) list=DATA.drinks.filter(d=>d.tags.includes(occ));
+  list.sort((a,b)=>missing(a).length-missing(b).length);
+  return list;
+}
+function bind(key){
+  if(key==="barek"){
+    const c=$("#selCat"),p=$("#selProd");
+    c.onchange=()=>{p.disabled=!c.value;p.innerHTML=c.value?`<option value="">Wybierz produkt…</option>`+DATA.catalog[c.value].map(x=>`<option>${esc(x)}</option>`).join(""):`<option value="">Najpierw wybierz kategorię</option>`;$("#addErr").textContent=""};
+    $("#addBtn").onclick=()=>{
+      if(!c.value||!p.value){$("#addErr").textContent="Wybierz kategorię i produkt z listy.";return}
+      if(have(p.value)){$("#addErr").textContent="Ten produkt już masz w barku.";return}
+      S.bar.push({name:p.value,cat:c.value,ml:/Mięta|Lód|Limonki|Cytryny/.test(p.value)?0:700,pct:100});
+      toast("Dodano: "+p.value); rerender();
+    };
+    document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const x=S.bar.splice(+b.dataset.rm,1)[0];toast("Usunięto: "+x.name);rerender()});
+  }
+  if(key==="okazja"){
+    document.querySelectorAll(".chip[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]===b.dataset.v?null:b.dataset.v;rerender()});
+    $("#selTaste").onchange=e=>S.taste=e.target.value||null;
+    $("#selGuests").onchange=e=>S.guests=e.target.value||null;
+    $("#custom").oninput=e=>S.custom=e.target.value;
+    $("#foodBtn").onclick=()=>stub("Dopasowanie do jedzenia");
+    $("#goBtn").onclick=()=>{
+      if(!S.occasion&&!S.custom.trim()&&!S.taste){$("#okErr").textContent="Wybierz okazję lub opisz sytuację własnymi słowami.";return}
+      S.loading=true;S.results=match();location.hash="#propozycje";route();
+      setTimeout(()=>{S.loading=false;if((location.hash||"")==="#propozycje")route()},800);
+    };
+  }
+  if(key==="drink"){
+    const d=S.current,t=d&&S.tuned[d.id]; if(!d)return;
+    const upd=(f,v)=>{t[f]=+v;rerender()};
+    $("#rSour").onchange=e=>upd("sour",e.target.value);$("#rSweet").onchange=e=>upd("sweet",e.target.value);$("#rAbv").onchange=e=>upd("abv",e.target.value);
+    $("#vPrem").onclick=()=>{t.budget=false;rerender()};$("#vBud").onclick=()=>{t.budget=true;rerender()};
+    const a=$("#applySwap");if(a)a.onclick=()=>{t.abv=0;toast("Zastosowano: "+d.swap.label);rerender()};
+    $("#pickBtn").onclick=()=>{S.chosen=d;location.hash="#koniec"};
+  }
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
