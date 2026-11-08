@@ -89,28 +89,46 @@ footer.proto{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:
 /* ===== DANE PRZYKŁADOWE (łatwo podmienić) ===== */
 const DATA = {
   categories: ["Mocne alkohole","Wino","Piwo","Inne"],
-  // katalog do rozwijanej listy przy dodawaniu produktu
-  catalog: {
-    "Mocne alkohole":["Wódka czysta","Biały rum","Ciemny rum","Gin","Tequila","Whisky","Koniak","Likier pomarańczowy (Triple Sec)","Likier kawowy","Aperol","Campari"],
-    "Wino":["Prosecco","Wino białe wytrawne","Wino czerwone","Wermut wytrawny","Wermut słodki"],
-    "Piwo":["Piwo jasne","Piwo pszeniczne","Piwo imbirowe (ginger beer)"],
-    "Inne":["Sok z limonki","Sok z cytryny","Sok pomarańczowy","Sok żurawinowy","Syrop cukrowy","Woda gazowana","Tonik","Cola","Mięta","Limonki","Cytryny","Lód","Angostura (bittersy)","Likier bezalkoholowy pomarańczowy","Ginger beer bezalkoholowy"]
-  },
-  // fikcyjny barek początkowy: nazwa, kategoria, pojemność (ml), stan (%)
-  bar: [
-    {name:"Wódka czysta",cat:"Mocne alkohole",ml:500,pct:80},
-    {name:"Biały rum",cat:"Mocne alkohole",ml:700,pct:60},
-    {name:"Gin",cat:"Mocne alkohole",ml:700,pct:35},
-    {name:"Whisky",cat:"Mocne alkohole",ml:700,pct:90},
-    {name:"Prosecco",cat:"Wino",ml:750,pct:100},
-    {name:"Wino czerwone",cat:"Wino",ml:750,pct:50},
-    {name:"Piwo imbirowe (ginger beer)",cat:"Piwo",ml:330,pct:100},
-    {name:"Sok z limonki",cat:"Inne",ml:250,pct:70},
-    {name:"Syrop cukrowy",cat:"Inne",ml:500,pct:90},
-    {name:"Woda gazowana",cat:"Inne",ml:1500,pct:100},
-    {name:"Lód",cat:"Inne",ml:0,pct:100},
-    {name:"Mięta",cat:"Inne",ml:0,pct:100}
+  // katalog produktów (lista rozwijana + szczegóły): id, kategoria, rodzaj, marka (fikcyjna), pojemność ml, moc % obj., pochodzenie, opis, cechy smaku
+  products: [
+    ["wodka1","Mocne alkohole","Wódka czysta","Szafirowa",500,40,"Polska","Klasyczna wódka ziemniaczana, bardzo czysta i gładka. Dobra baza do koktajli, bo nie dominuje smaku.",["Neutralna","Gładka","Lekko zbożowa"]],
+    ["rum1","Mocne alkohole","Biały rum","Złota Wyspa",700,38,"Karaiby (fikcyjna marka)","Lekki, filtrowany rum z nutą trzciny cukrowej. Podstawa mojito i cuba libre.",["Lekko słodki","Trzcina cukrowa","Wanilia"]],
+    ["rum2","Mocne alkohole","Ciemny rum","Kapitan Sztorm",700,40,"Karaiby (fikcyjna marka)","Rum leżakowany w beczkach, pełniejszy i słodszy niż biały.",["Karmel","Przyprawy korzenne","Beczka dębowa"]],
+    ["gin1","Mocne alkohole","Gin","Lubuski",700,43,"Polska","Gin z dominującą nutą jałowca i cytrusów. Wytrawny, aromatyczny, świetny w drinkach z tonikiem.",["Jałowiec","Cytrusy","Wytrawny","Ziołowy"]],
+    ["gin2","Mocne alkohole","Gin","Nadmorski",700,40,"Polska","Łagodniejszy gin z nutą kolendry i morskiej bryzy.",["Kolendra","Łagodny","Świeży"]],
+    ["tequila1","Mocne alkohole","Tequila","Agawa Blanco",700,38,"Meksyk (fikcyjna marka)","Młoda tequila blanco z wyraźną nutą agawy i pieprzu.",["Agawa","Pieprzna","Cytrusowa"]],
+    ["whisky1","Mocne alkohole","Whisky","Szkocka Jesień",700,40,"Szkocja (fikcyjna marka)","Dojrzewająca whisky o pełnym smaku, z nutą dymu i dębu. Dobra solo i w Old Fashioned.",["Dym","Dąb","Karmel","Wytrawna"]],
+    ["koniak1","Mocne alkohole","Koniak","Stara Winnica",700,40,"Francja (fikcyjna marka)","Destylat winny leżakowany w beczkach, bogaty i owocowy.",["Suszone owoce","Wanilia","Dąb"]],
+    ["triple1","Mocne alkohole","Likier pomarańczowy (Triple Sec)","Reserve",500,30,"Francja (fikcyjna marka)","Słodki likier z skórki gorzkiej i słodkiej pomarańczy. Podstawa margarity.",["Słodki","Pomarańcza","Lekko gorzkawy"]],
+    ["likier1","Mocne alkohole","Likier kawowy","Czarna Kawa",500,20,"Meksyk (fikcyjna marka)","Słodki likier o intensywnym aromacie palonej kawy.",["Kawa","Słodki","Wanilia"]],
+    ["aperol1","Mocne alkohole","Aperol","Aperitivo Rosso",700,11,"Włochy (fikcyjna marka)","Lekki, gorzkawo-pomarańczowy aperitif o niskiej mocy.",["Gorzkawy","Pomarańcza","Ziołowy"]],
+    ["campari1","Mocne alkohole","Campari","Amaro Rubino",700,25,"Włochy (fikcyjna marka)","Intensywnie gorzki likier ziołowy w kolorze rubinu.",["Bardzo gorzki","Zioła","Skórka pomarańczy"]],
+    ["prosecco1","Wino","Prosecco","Perła Doliny",750,11,"Włochy (fikcyjna marka)","Lekkie wino musujące, suche, z nutą zielonego jabłka.",["Musujące","Wytrawne","Zielone jabłko","Kwiaty"]],
+    ["winob1","Wino","Wino białe wytrawne","Słoneczna Dolina",750,12,"Polska","Świeże, wytrawne wino białe z wyraźną kwasowością.",["Wytrawne","Cytrusowe","Świeże"]],
+    ["winoc1","Wino","Wino czerwone","Ciemna Róża",750,13,"Hiszpania (fikcyjna marka)","Wino czerwone średnio pełne, z nutą ciemnych owoców. Dobre też do grzańca.",["Wiśnia","Śliwka","Lekkie taniny"]],
+    ["wermutw1","Wino","Wermut wytrawny","Biały Dąb",750,18,"Włochy (fikcyjna marka)","Aromatyzowane wino ziołowe, suche i kwiatowe.",["Ziołowy","Wytrawny","Kwiatowy"]],
+    ["wermuts1","Wino","Wermut słodki","Czerwony Dąb",750,16,"Włochy (fikcyjna marka)","Słodkie, korzenne wino aromatyzowane, składnik wielu klasyków.",["Słodki","Korzenny","Wanilia"]],
+    ["piwoj1","Piwo","Piwo jasne","Złoty Browar",500,5,"Polska","Lekkie piwo jasne dolnej fermentacji, lekko chmielowe.",["Chmielowe","Lekkie","Zbożowe"]],
+    ["piwop1","Piwo","Piwo pszeniczne","Biała Chmura",500,5,"Niemcy (fikcyjna marka)","Mętne piwo pszeniczne z nutą banana i goździków.",["Banan","Goździk","Kremowe"]],
+    ["gb1","Piwo","Piwo imbirowe (ginger beer)","Rudy",330,0,"Polska","Gazowany napój imbirowy, pikantny i wyraźnie imbirowy. Podstawa Moscow Mule.",["Pikantny","Imbirowy","Lekko słodki"]],
+    ["limonka1","Inne","Sok z limonki","Zielona Limonka",250,0,"Polska","Sok z limonki w butelce; kwaśny, świeży. Do drinków świeży sok jest lepszy.",["Kwaśny","Cytrusowy","Świeży"]],
+    ["cytryna1","Inne","Sok z cytryny","Słoneczna Cytryna",250,0,"Polska","Sok z cytryny; kwaśny, rześki.",["Kwaśny","Cytrusowy"]],
+    ["pomsok1","Inne","Sok pomarańczowy","Pomarańcza 100%",1000,0,"Polska","Sok pomarańczowy, słodki i lekko kwaskowy.",["Słodki","Owocowy"]],
+    ["zurawina1","Inne","Sok żurawinowy","Czerwona Żurawina",1000,0,"Polska","Cierpki sok z żurawiny, lekko słodzony.",["Cierpki","Owocowy"]],
+    ["syrop1","Inne","Syrop cukrowy","Domowy Syrop",500,0,"Polska","Prosty syrop z cukru i wody do słodzenia drinków.",["Słodki","Neutralny"]],
+    ["woda1","Inne","Woda gazowana","Bąbelek",1500,0,"Polska","Woda gazowana do dopełniania drinków.",["Neutralna","Bąbelkowa"]],
+    ["tonik1","Inne","Tonik","Tonic Premium",200,0,"Polska","Tonik z chininą; wytrawny, lekko gorzki, idealny do ginu.",["Gorzkawy","Wytrawny","Bąbelkowy"]],
+    ["cola1","Inne","Cola","Cola Classic",1000,0,"Polska","Napój typu cola; słodki, korzenny.",["Słodki","Korzenny"]],
+    ["mieta1","Inne","Mięta","Świeża mięta",0,0,"Własny ogródek","Pęczek świeżej mięty do mojito. Aromatyczny, chłodzący.",["Chłodząca","Świeża","Ziołowa"]],
+    ["limonki1","Inne","Limonki","Limonki świeże",0,0,"Import","Świeże limonki do wyciskania i dekoracji.",["Kwaśne","Cytrusowe"]],
+    ["cytryny1","Inne","Cytryny","Cytryny świeże",0,0,"Import","Świeże cytryny, do skórki i soku.",["Kwaśne","Cytrusowe"]],
+    ["lod1","Inne","Lód","Kostki lodu",0,0,"Zamrażarka","Kostki lodu do schładzania i rozcieńczania drinków.",["Chłodny","Neutralny"]],
+    ["angostura1","Inne","Angostura (bittersy)","Aromatic Bitters",200,45,"Karaiby (fikcyjna marka)","Gorzkie krople ziołowo-korzenne; używane kroplami.",["Gorzkie","Korzenne","Ziołowe"]],
+    ["likbez1","Inne","Likier bezalkoholowy pomarańczowy","Pomarańcza 0%",500,0,"Polska","Bezalkoholowy odpowiednik likieru pomarańczowego.",["Pomarańcza","Słodki"]],
+    ["gbbez1","Inne","Ginger beer bezalkoholowy","Imbir 0%",330,0,"Polska","Bezalkoholowy ginger beer o łagodniejszym smaku.",["Imbirowy","Łagodny"]]
   ],
+  // fikcyjny barek początkowy: id produktu z katalogu + stan (%)
+  bar: [["wodka1",80],["rum1",60],["gin1",35],["whisky1",90],["prosecco1",100],["winoc1",50],["gb1",100],["limonka1",70],["syrop1",90],["woda1",100],["lod1",100],["mieta1",100]],
   occasions: ["Urodziny","Święta","Letni wieczór","Wieczór filmowy","Randka","Impreza ze znajomymi"],
   tastes: ["Orzeźwiający","Słodki","Kwaśny","Wytrawny","Gorzkawy"],
   guests: ["2 osoby","4 osoby","8 osób","15+ osób"],
@@ -179,8 +197,9 @@ const DATA = {
 };
 
 /* ===== STAN (tylko w pamięci strony) ===== */
+const CAT = DATA.products.map(([id,cat,name,brand,ml,abv,origin,desc,notes])=>({id,cat,name,brand,ml,abv,origin,desc,notes}));
 const S = {
-  bar: JSON.parse(JSON.stringify(DATA.bar)),
+  bar: DATA.bar.map(([id,pct])=>({...CAT.find(p=>p.id===id),pct})),
   occasion:null, taste:null, guests:null, strength:null, custom:"",
   results:null, current:null, tuned:{}, chosen:null
 };
@@ -190,6 +209,7 @@ const $ = (s,r=document)=>r.querySelector(s);
 const esc = t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
 function stub(name){toast((name||"Ta funkcja")+" nie jest częścią prototypu.")}
+function title(p){return p.cat==="Inne"?p.brand:p.name.replace(/ \(.*\)/,"")+" "+p.brand}
 function have(name){return S.bar.some(p=>p.name===name)}
 function missing(d){return d.ing.filter(i=>!have(i))}
 function glass(d){const [a,b]=d.hue;return `<div class="photo" style="background:linear-gradient(160deg,hsl(${a} 55% 28%),hsl(${b} 60% 12%))"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M20 10h60l-8 70a22 22 0 0 1-44 0z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M26 40h48l-4 40a20 20 0 0 1-40 0z" fill="hsl(${a} 70% 55% / .75)"/><rect x="40" y="100" width="20" height="4" fill="rgba(255,255,255,.4)"/></svg></div>`}
@@ -204,8 +224,8 @@ const screens = {
     if(!S.bar.length) h+=`<div class="card empty"><h3>Nie masz jeszcze produktów</h3><p class="muted">Dodaj pierwszy produkt powyżej, żeby dostać propozycje drinków.</p></div>`;
     DATA.categories.forEach(c=>{
       const items=S.bar.map((p,i)=>({p,i})).filter(x=>x.p.cat===c); if(!items.length) return;
-      h+=`<div class="card" style="margin-bottom:16px"><h3>${c}</h3>`+items.map(({p,i})=>`<div class="item"><div><strong>${esc(p.name)}</strong><div class="muted small">${p.ml?p.ml+" ml":"sztuka / porcja"}</div></div>
-      <div class="row"><div class="bar" title="Stan: ${p.pct}%"><i class="${p.pct<40?"low":""}" style="width:${p.pct}%"></i></div><span class="small muted" style="width:44px">${p.pct}%</span><button data-rm="${i}" aria-label="Usuń ${esc(p.name)}">✕</button></div></div>`).join("")+`</div>`;
+      h+=`<div class="card" style="margin-bottom:16px"><h3>${c}</h3>`+items.map(({p,i})=>`<div class="item"><a href="#produkt/${p.id}" style="color:inherit;text-decoration:none;flex:1;min-height:44px;display:block"><strong>${esc(title(p))}</strong><div class="muted small">${esc(p.name)} · ${p.ml?p.ml+" ml":"sztuka / porcja"} · <span style="color:var(--gold)">Szczegóły →</span></div></a>
+      <div class="row"><div class="bar" title="Stan: ${p.pct}%"><i class="${p.pct<40?"low":""}" style="width:${p.pct}%"></i></div><span class="small muted" style="width:44px">${p.pct}%</span><button data-rm="${i}" aria-label="Usuń ${esc(title(p))}">✕</button></div></div>`).join("")+`</div>`;
     });
     h+=`<div class="row" style="justify-content:flex-end"><a class="btn primary" href="#okazja">Dalej: wybierz okazję →</a></div>`;
     return h;
@@ -255,6 +275,18 @@ const screens = {
     <div class="card"><h3>Przygotowanie</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
     <button class="primary" id="pickBtn" style="width:100%">Wybieram ten drink</button></div></div>`;
   },
+  produkt(id){
+    const p=CAT.find(x=>x.id===id); if(!p) return `<div class="card empty"><h3>Nie znaleziono produktu</h3><a class="btn primary" href="#barek">Wróć do barku</a></div>`;
+    const mine=S.bar.find(x=>x.id===id);
+    const used=DATA.drinks.filter(d=>d.ing.includes(p.name));
+    return `<a href="#barek" class="btn" style="margin-bottom:12px">← Wróć do barku</a>
+    <div class="card stack"><div><span class="tag">${esc(p.cat)}</span><h1>${esc(title(p))}</h1><p class="muted">${esc(p.name)}</p></div>
+    <p>${esc(p.desc)}</p>
+    <div><h3>Cechy smaku</h3>${p.notes.map(n=>`<span class="tag alt">${esc(n)}</span>`).join("")}</div>
+    <div class="cols"><div><label>Pojemność</label>${p.ml?p.ml+" ml":"—"}</div><div><label>Moc</label>${p.abv?p.abv+"% obj.":"bezalkoholowy"}</div><div><label>Pochodzenie</label>${esc(p.origin)}</div><div><label>Stan w Twoim barku</label>${mine?mine.pct+"%":"nie masz tego produktu"}</div></div>
+    <div><h3>Pasuje do drinków</h3>${used.length?used.map(d=>`<a class="tag alt" style="text-decoration:none" href="#drink/${d.id}">${d.name}</a>`).join(""):`<span class="muted">Brak w tych propozycjach.</span>`}</div>
+    ${mine?"":`<button class="primary" id="addThis">+ Dodaj do barku</button>`}</div>`;
+  },
   koniec(){
     const d=S.chosen; if(!d) return `<div class="card empty"><h3>Nie wybrano jeszcze drinka</h3><a class="btn primary" href="#propozycje">Do propozycji</a></div>`;
     const m=missing(d);
@@ -264,7 +296,7 @@ const screens = {
   },
   mapa(){
     return `<h1>Mapa prototypu</h1><p class="muted">Ekran dla twórcy i moderatora — nie ma go w nawigacji aplikacji.</p>
-    <div class="card"><h3>Ekrany</h3><ul><li><a href="#barek">#barek</a> – wirtualny barek</li><li><a href="#okazja">#okazja</a> – wybór okazji/nastroju</li><li><a href="#propozycje">#propozycje</a> – lista propozycji</li><li><a href="#drink/mojito">#drink/mojito</a> – szczegóły drinka</li><li><a href="#koniec">#koniec</a> – potwierdzenie wyboru</li><li><a href="#mapa">#mapa</a> – ta strona</li></ul></div>
+    <div class="card"><h3>Ekrany</h3><ul><li><a href="#barek">#barek</a> – wirtualny barek</li><li><a href="#okazja">#okazja</a> – wybór okazji/nastroju</li><li><a href="#produkt/gin1">#produkt/gin1</a> – szczegóły produktu</li><li><a href="#propozycje">#propozycje</a> – lista propozycji</li><li><a href="#drink/mojito">#drink/mojito</a> – szczegóły drinka</li><li><a href="#koniec">#koniec</a> – potwierdzenie wyboru</li><li><a href="#mapa">#mapa</a> – ta strona</li></ul></div>
     <div style="height:16px"></div><div class="card"><h3>Scenariusze</h3><ol>
     <li>Dodaj do barku brakujący produkt (np. tonik) i sprawdź, że lista drinków to uwzględnia.</li>
     <li>Wybierz okazję „Letni wieczór”, przejdź do propozycji i wybierz drinka (<a href="#barek">start</a>).</li>
@@ -280,7 +312,7 @@ function route(){
   const fn=screens[name]||screens.barek;
   const key=screens[name]?name:"barek";
   root.innerHTML=fn(arg); bind(key);
-  document.querySelectorAll("nav.steps a").forEach(a=>a.classList.toggle("on",a.dataset.n===(key==="koniec"?"drink":key)));
+  document.querySelectorAll("nav.steps a").forEach(a=>a.classList.toggle("on",a.dataset.n===(key==="koniec"?"drink":key==="produkt"?"barek":key)));
   window.scrollTo(0,0);
 }
 function rerender(){const y=scrollY;route();scrollTo(0,y)}
@@ -295,15 +327,16 @@ function match(){
 function bind(key){
   if(key==="barek"){
     const c=$("#selCat"),p=$("#selProd");
-    c.onchange=()=>{p.disabled=!c.value;p.innerHTML=c.value?`<option value="">Wybierz produkt…</option>`+DATA.catalog[c.value].map(x=>`<option>${esc(x)}</option>`).join(""):`<option value="">Najpierw wybierz kategorię</option>`;$("#addErr").textContent=""};
+    c.onchange=()=>{p.disabled=!c.value;p.innerHTML=c.value?`<option value="">Wybierz produkt…</option>`+CAT.filter(x=>x.cat===c.value).map(x=>`<option value="${x.id}">${esc(title(x))}</option>`).join(""):`<option value="">Najpierw wybierz kategorię</option>`;$("#addErr").textContent=""};
     $("#addBtn").onclick=()=>{
       if(!c.value||!p.value){$("#addErr").textContent="Wybierz kategorię i produkt z listy.";return}
-      if(have(p.value)){$("#addErr").textContent="Ten produkt już masz w barku.";return}
-      S.bar.push({name:p.value,cat:c.value,ml:/Mięta|Lód|Limonki|Cytryny/.test(p.value)?0:700,pct:100});
-      toast("Dodano: "+p.value); rerender();
+      if(S.bar.some(x=>x.id===p.value)){$("#addErr").textContent="Ten produkt już masz w barku.";return}
+      const np={...CAT.find(x=>x.id===p.value),pct:100};S.bar.push(np);
+      toast("Dodano: "+title(np)); rerender();
     };
-    document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const x=S.bar.splice(+b.dataset.rm,1)[0];toast("Usunięto: "+x.name);rerender()});
+    document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const x=S.bar.splice(+b.dataset.rm,1)[0];toast("Usunięto: "+title(x));rerender()});
   }
+  if(key==="produkt"){const b=$("#addThis");if(b)b.onclick=()=>{const id=location.hash.split("/")[1];S.bar.push({...CAT.find(x=>x.id===id),pct:100});toast("Dodano do barku");rerender()}}
   if(key==="okazja"){
     document.querySelectorAll(".chip[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]===b.dataset.v?null:b.dataset.v;rerender()});
     $("#selTaste").onchange=e=>S.taste=e.target.value||null;
