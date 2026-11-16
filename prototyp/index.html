@@ -143,6 +143,11 @@ const DATA = {
   occasions: ["Urodziny","Święta","Letni wieczór","Wieczór filmowy","Randka","Impreza ze znajomymi"],
   tastes: ["Orzeźwiający","Słodki","Kwaśny","Wytrawny","Gorzkawy"],
   guestsMax: 10,
+  // pojemności do wyboru przy dodawaniu produktu (ml), wg kategorii
+  sizes: {"Mocne alkohole":[200,500,700,1000],"Wino":[375,750,1500],"Piwo":[330,500],"Inne":[200,250,330,500,1000,1500]},
+  // produkty liczone w sztukach (pojemność 0 w katalogu): jednostka [1, 2–4, 5+]; domyślnie „szt.”
+  units: {mieta1:["pęczek","pęczki","pęczków"],lod1:["worek","worki","worków"]},
+  countMax: 20,
   strengths: ["Lekki","Średni","Mocny"],
   strengthInfo: {
     "Lekki":"do ok. 10% alkoholu w drinku. Na bazie wina musującego, aperitifów lub niewielkiej porcji wódki albo rumu z dużą ilością soku, toniku czy coli (np. Aperol Spritz, Cuba Libre).",
@@ -253,8 +258,8 @@ const DATA = {
 const CAT = DATA.products.map(([id,cat,name,brand,ml,abv,origin,desc,notes])=>({id,cat,name,brand,ml,abv,origin,desc,notes}));
 const S = {
   user:"", editName:false,
-  bar: DATA.bar.map(([id,pct])=>({...CAT.find(p=>p.id===id),pct})),
-  addOpen:false, addCat:"", addProd:"", justAdded:null,
+  bar: DATA.bar.map(([id,pct])=>({...CAT.find(p=>p.id===id),pct,qty:1})),
+  addOpen:false, addCat:"", addProd:"", addAmt:null, justAdded:null,
   occasion:null, custom:"", guests:1, taste:null, strength:null, base:null,
   results:null, relaxed:"", current:null, tuned:{}, chosen:null
 };
@@ -271,6 +276,11 @@ const drinki=n=>n+" "+pl(n,"drink","drinki","drinków");
 const skladniki=n=>n+" "+pl(n,"składnik","składniki","składników");
 function fmtMl(v){return v>=1000?(Math.round(v/100)/10).toLocaleString("pl-PL")+" l":Math.round(v)+" ml"}
 function title(p){return p.cat==="Inne"?p.brand:p.name.replace(/ \(.*\)/,"")+" "+p.brand}
+// produkt liczony w sztukach (np. limonki, mięta) albo w ml
+function unitOf(p,n){return pl(n,...(DATA.units[p.id]||["szt.","szt.","szt."]))}
+function amount(p,qty){return p.ml?fmtMl(p.ml):(qty||1)+" "+unitOf(p,qty||1)}
+function sizesFor(p){return [...new Set([...(DATA.sizes[p.cat]||[]),p.ml])].sort((a,b)=>a-b)}
+function newItem(p,amt){return p.ml?{...p,ml:amt||p.ml,pct:100,qty:1}:{...p,pct:100,qty:amt||1}}
 function isAlcohol(p){return p.abv>0&&p.cat!=="Inne"}
 function have(name){return S.bar.some(p=>p.name===name)}
 // ile ml danego rodzaju produktu jest w barku (Infinity = produkt bez pojemności, np. lód, mięta)
@@ -308,7 +318,7 @@ const screens = {
     return `<div class="card stack" style="max-width:520px;margin:24px auto;text-align:center;padding:32px 24px">
     <div>${ICON}</div>
     <h1 style="color:var(--gold);font-size:40px;margin:0">VibeKoktajl</h1>
-    <p class="muted">Dobierz drinki na każdą okazję z tego, co masz w barku, i od razu sprawdź, czego trzeba dokupić.</p>
+    <p class="muted">Dobierz drinki na każdą okazję z tego, co masz w barku, i sprawdź, czego Ci brakuje.</p>
     ${form?`<form id="nameForm" novalidate style="text-align:left"><label for="userName">Jak masz na imię?</label>
       <input type="text" id="userName" maxlength="30" autocomplete="given-name" value="${esc(S.user)}" placeholder="np. Ania">
       <div id="nameErr" class="err" role="alert"></div>
@@ -324,7 +334,10 @@ const screens = {
       const opts=S.addCat?`<option value="">Wybierz produkt…</option>`+CAT.filter(x=>x.cat===S.addCat).map(x=>{const own=S.bar.some(b=>b.id===x.id);return `<option value="${x.id}" ${own?"disabled":""} ${S.addProd===x.id?"selected":""}>${esc(title(x))}${own?" (już w barku)":""}</option>`}).join(""):`<option value="">Najpierw wybierz kategorię</option>`;
       h+=`<div class="card stack" style="border-color:var(--gold)"><h3>Dodaj produkt do barku</h3><div class="row">
       <div class="field"><label for="selCat">Kategoria</label><select id="selCat"><option value="">Wybierz kategorię…</option>${DATA.categories.map(c=>`<option ${S.addCat===c?"selected":""}>${c}</option>`).join("")}</select></div>
-      <div class="field"><label for="selProd">Produkt</label><select id="selProd" ${S.addCat?"":"disabled"}>${opts}</select></div></div>
+      <div class="field"><label for="selProd">Produkt</label><select id="selProd" ${S.addCat?"":"disabled"}>${opts}</select></div>
+      ${(()=>{const sp=CAT.find(x=>x.id===S.addProd);if(!sp)return `<div class="field"><label for="selAmt">Pojemność / ilość</label><select id="selAmt" disabled><option>Najpierw wybierz produkt</option></select></div>`;
+        if(sp.ml)return `<div class="field"><label for="selAmt">Pojemność</label><select id="selAmt">${sizesFor(sp).map(v=>`<option value="${v}" ${S.addAmt===v?"selected":""}>${fmtMl(v)}</option>`).join("")}</select></div>`;
+        return `<div class="field"><label for="selAmt">Ilość</label><select id="selAmt">${Array.from({length:DATA.countMax},(_,i)=>i+1).map(v=>`<option value="${v}" ${S.addAmt===v?"selected":""}>${v} ${unitOf(sp,v)}</option>`).join("")}</select></div>`})()}</div>
       <div id="addErr" class="err" role="alert"></div>
       <div class="row"><button class="primary" id="addBtn">Dodaj produkt</button><button id="cancelAdd">Anuluj</button></div></div>`;
     } else h+=`<button class="addbig" id="openAdd">+ Dodaj do barku</button>`;
@@ -332,7 +345,7 @@ const screens = {
     if(!S.bar.length) h+=`<div class="card empty"><h3>Nie masz jeszcze produktów</h3><p class="muted">Kliknij „Dodaj do barku”, żeby dodać pierwszy produkt.</p></div>`;
     DATA.categories.forEach(c=>{
       const items=S.bar.map((p,i)=>({p,i})).filter(x=>x.p.cat===c); if(!items.length) return;
-      h+=`<div class="card" style="margin-bottom:16px"><h3>${c}</h3>`+items.map(({p,i})=>`<div class="item ${S.justAdded===p.id?"new":""}"><a href="#produkt/${p.id}" style="color:inherit;text-decoration:none;flex:1;min-height:44px;display:block"><strong>${esc(title(p))}</strong>${S.justAdded===p.id?` <span class="tag alt">nowy</span>`:""}<div class="muted small">${esc(p.name)} · ${p.ml?p.ml+" ml":"sztuka / porcja"} · <span style="color:var(--gold)">Szczegóły →</span></div></a>
+      h+=`<div class="card" style="margin-bottom:16px"><h3>${c}</h3>`+items.map(({p,i})=>`<div class="item ${S.justAdded===p.id?"new":""}"><a href="#produkt/${p.id}" style="color:inherit;text-decoration:none;flex:1;min-height:44px;display:block"><strong>${esc(title(p))}</strong>${S.justAdded===p.id?` <span class="tag alt">nowy</span>`:""}<div class="muted small">${esc(p.name)} · ${amount(p,p.qty)} ·<span style="color:var(--gold)">Szczegóły →</span></div></a>
       <div class="row"><div class="bar" title="Stan: ${p.pct}%"><i class="${p.pct<40?"low":""}" style="width:${p.pct}%"></i></div><span class="small muted" style="width:44px">${p.pct}%</span><button data-rm="${i}" aria-label="Usuń ${esc(title(p))}">✕</button></div></div>`).join("")+`</div>`;
     });
     h+=`<div class="row" style="justify-content:flex-end"><a class="btn ${S.addOpen?"":"primary"}" href="#okazja">Dalej: wybierz okazję →</a></div>`;
@@ -390,7 +403,7 @@ const screens = {
     ${m.length?`<div class="banner"><strong>Do dokupienia na ${osoby(n)}:</strong><ul style="margin:6px 0 0;padding-left:20px">${shopList(d).map(x=>`<li>${x}</li>`).join("")}</ul></div>`:`<div class="banner ok">Masz wszystkie składniki na ${osoby(n)}.</div>`}
     <h3 style="margin-top:16px">Składniki na ${drinki(n)}</h3>
     <p class="small muted">${osoby(n)}, 1 drink na osobę · <a href="#okazja" style="color:var(--gold)">zmień liczbę osób</a></p>
-    <div class="row" role="group" aria-label="Wersja składników"><button class="chip" id="vPrem" aria-pressed="${t.view==="premium"}">Wersja premium</button><button class="chip" id="vBud" aria-pressed="${t.view==="budget"}">Tańsze substytuty</button><button class="chip" id="vSub" aria-pressed="${t.view==="subs"}">Zamienniki</button></div>
+    <div class="row" role="group" aria-label="Wersja składników"><button class="chip" id="vPrem" aria-pressed="${t.view==="premium"}">Produkty Premium</button><button class="chip" id="vBud" aria-pressed="${t.view==="budget"}">Produkty Dyskontowe</button><button class="chip" id="vSub" aria-pressed="${t.view==="subs"}">Zamienniki Produktów</button></div>
     ${t.view==="subs"?subsView(d):`<ul>${(t.view==="budget"?d.budget:d.premium).map(x=>`<li>${esc(scale(x,n))}</li>`).join("")}</ul>`}</div>
     <div class="stack"><div class="card stack"><h3>Dostosuj do swojego gustu</h3>
     <div><label for="rSour">Kwaśność: ${t.sour}/5</label><input type="range" id="rSour" min="0" max="5" value="${t.sour}"></div>
@@ -409,7 +422,7 @@ const screens = {
     <div class="card stack"><div><span class="tag">${esc(p.cat)}</span><h1>${esc(title(p))}</h1><p class="muted">${esc(p.name)}</p></div>
     <p>${esc(p.desc)}</p>
     <div><h3>Cechy smaku</h3>${p.notes.map(n=>`<span class="tag alt">${esc(n)}</span>`).join("")}</div>
-    <div class="cols"><div><label>Pojemność</label>${p.ml?p.ml+" ml":"—"}</div><div><label>Moc</label>${p.abv?p.abv+"% obj.":"bezalkoholowy"}</div><div><label>Pochodzenie</label>${esc(p.origin)}</div><div><label>Stan w Twoim barku</label>${mine?mine.pct+"%":"nie masz tego produktu"}</div></div>
+    <div class="cols"><div><label>${p.ml?"Pojemność":"Ilość"}</label>${mine?amount(mine,mine.qty):(p.ml?p.ml+" ml (standardowa butelka)":"—")}</div><div><label>Moc</label>${p.abv?p.abv+"% obj.":"bezalkoholowy"}</div><div><label>Pochodzenie</label>${esc(p.origin)}</div><div><label>Stan w Twoim barku</label>${mine?mine.pct+"%":"nie masz tego produktu"}</div></div>
     <div><h3>Pasuje do drinków</h3>${used.length?used.map(d=>`<a class="tag alt" style="text-decoration:none" href="#drink/${d.id}">${d.name}</a>`).join(""):`<span class="muted">Brak w tych propozycjach.</span>`}</div>
     ${mine?"":`<button class="primary" id="addThis">+ Dodaj do barku</button>`}</div>`;
   },
@@ -470,19 +483,20 @@ function bind(key){
     const o=$("#openAdd");if(o)o.onclick=()=>{S.addOpen=true;S.addCat="";S.addProd="";rerender();$("#selCat").focus()};
     const c=$("#selCat"),p=$("#selProd");
     if(c){
-      c.onchange=()=>{S.addCat=c.value;S.addProd="";rerender();$("#selProd").focus()};
-      p.onchange=()=>{S.addProd=p.value;$("#addErr").textContent=""};
+      c.onchange=()=>{S.addCat=c.value;S.addProd="";S.addAmt=null;rerender();$("#selProd").focus()};
+      p.onchange=()=>{S.addProd=p.value;const sp=CAT.find(x=>x.id===p.value);S.addAmt=sp?(sp.ml||1):null;rerender();const a=$("#selAmt");if(a&&!a.disabled)a.focus()};
+      const sa=$("#selAmt");if(sa)sa.onchange=()=>{S.addAmt=+sa.value};
       $("#cancelAdd").onclick=()=>{S.addOpen=false;rerender()};
       $("#addBtn").onclick=()=>{
         if(!S.addCat||!S.addProd){$("#addErr").textContent="Wybierz kategorię i produkt z listy.";return}
         if(S.bar.some(x=>x.id===S.addProd)){$("#addErr").textContent="Ten produkt już masz w barku.";return}
-        const np={...CAT.find(x=>x.id===S.addProd),pct:100};S.bar.push(np);
-        S.justAdded=np.id;S.addOpen=false;toast("Dodano: "+title(np));rerender();
+        const np=newItem(CAT.find(x=>x.id===S.addProd),S.addAmt);S.bar.push(np);
+        S.justAdded=np.id;S.addOpen=false;toast("Dodano: "+title(np)+" ("+amount(np,np.qty)+")");rerender();
       };
     }
     document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const x=S.bar.splice(+b.dataset.rm,1)[0];toast("Usunięto: "+title(x));rerender()});
   }
-  if(key==="produkt"){const b=$("#addThis");if(b)b.onclick=()=>{const id=location.hash.split("/")[1];S.bar.push({...CAT.find(x=>x.id===id),pct:100});toast("Dodano do barku");rerender()}}
+  if(key==="produkt"){const b=$("#addThis");if(b)b.onclick=()=>{const id=location.hash.split("/")[1];S.bar.push(newItem(CAT.find(x=>x.id===id)));toast("Dodano do barku");rerender()}}
   if(key==="okazja"){
     document.querySelectorAll(".chip[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]===b.dataset.v?null:b.dataset.v;rerender()});
     $("#custom").oninput=e=>S.custom=e.target.value;
