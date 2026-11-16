@@ -19,7 +19,8 @@ Użytkownik szybko i pewnie dobiera drink i składniki do konkretnej sytuacji, b
 ## 4. Platforma
 - Aplikacja webowa działająca na komputerze i telefonie, instalowalna na telefonie jako PWA (ikona na ekranie głównym, wygląd i ładowanie dopasowane do telefonu). Nie jest natywną aplikacją mobilną.
 - Działa głównie online, z dostępem do internetu.
-- Dane użytkownika (barek, imię) są zapisywane w bazie danych i zostają po zamknięciu aplikacji; ten sam barek jest dostępny na komputerze i telefonie.
+- Dane użytkownika (barek, imię, ustawienia drinków) są zapisywane w bazie danych (Supabase) i zostają po zamknięciu aplikacji; ten sam barek jest dostępny na komputerze i telefonie.
+- Żeby rozpoznać użytkownika na obu urządzeniach, aplikacja ma najprostsze logowanie: nick i hasło, bez adresu e-mail.
 - Aplikacja nie wymaga weryfikacji wieku.
 
 ## 5. Zakres pierwszej wersji (MVP)
@@ -36,20 +37,20 @@ Główna ścieżka: osoba planująca spotkanie → przedstawia się → sprawdza
 2. Szczegóły — liczba osób od 1 do 10 (ilości składników są przeliczane na liczbę drinków), profil smaku oraz moc drinka z krótkim opisem każdego poziomu (lekki, średni, mocny: na bazie jakich alkoholi i ile procent alkoholu w drinku).
 3. Baza drinka — pole wyraźnie oznaczone jako opcjonalne: wybór głównego alkoholu spośród alkoholi, które użytkownik ma w barku; pozostałe składniki są dobierane do tej bazy.
 
-**Lista propozycji:** karty drinków dopasowanych do wybranych parametrów, każda ze zdjęciem, nazwą, krótkim opisem i propozycją podania. Na każdej karcie wyraźnie wyróżnione są składniki, których użytkownikowi brakuje w barku albo których jest za mało na podaną liczbę osób.
+**Lista propozycji:** co najmniej 5 kart drinków dopasowanych do wybranych parametrów, każda ze zdjęciem, nazwą, krótkim opisem i propozycją podania. Na każdej karcie wyraźnie wyróżnione są składniki, których użytkownikowi brakuje w barku albo których jest za mało na podaną liczbę osób.
 
 **Szczegóły drinka:** składniki z ilościami na podaną liczbę osób, w trzech zakładkach:
 - „Produkty Premium” — konkretne produkty rekomendowane w wersji premium;
 - „Produkty Dyskontowe” — konkretne tańsze odpowiedniki, z informacją, gdzie je kupić;
 - „Zamienniki Produktów” — alternatywy dla rzadkich składników (np. angostury, likieru Triple Sec), z alkoholem i bez alkoholu, o podobnym smaku.
 
-Do tego instrukcja wykonania krok po kroku. Użytkownik może dostosować drinka do swojego gustu: zmienić proporcje smakowe (np. mniej kwaśny) i moc alkoholową — przy zmniejszeniu mocy aplikacja proponuje zamiennik zachowujący profil smakowy (np. bezalkoholowy odpowiednik likieru). Zmiany są zapamiętane w ramach jednej wizyty w aplikacji.
+Do tego instrukcja wykonania krok po kroku. Użytkownik może dostosować drinka do swojego gustu: zmienić proporcje smakowe (np. mniej kwaśny) i moc alkoholową — przy zmniejszeniu mocy aplikacja proponuje zamiennik zachowujący profil smakowy (np. bezalkoholowy odpowiednik likieru). Zmiany są zapisywane i zostają przy kolejnych wizytach.
 
-**Wybór drinka:** przycisk „Wybieram ten drink” kończy ścieżkę i pokazuje listę rzeczy do kupienia przed spotkaniem, z ilościami na podaną liczbę osób.
+**Wybór drinka:** użytkownik wybiera jeden drink do przygotowania. Przycisk „Wybieram ten drink” pokazuje listę rzeczy do kupienia przed spotkaniem, z ilościami na podaną liczbę osób. Aplikacja odejmuje zużyte ilości produktów z wirtualnego barku.
 
 **Styl wizualny:** zgodny z `DESIGN.md` (wersja 2): monochromatyczny, ciemny, „luksusowy”; zdjęcia produktów i drinków; wybór przez przyciski i listy rozwijane, nie przez wpisywanie tekstu (wyjątki: imię i własny opis sytuacji).
 
-**Poza pierwszą wersją:** druga ścieżka użytkownika (komponowanie drinka od razu, bez planowania zakupów); historia zużycia produktów; zapamiętywanie spersonalizowanych ustawień drinka między wizytami; „dopasowanie do jedzenia” jako działająca funkcja — może być widoczne jako przycisk, ale nieaktywne.
+**Poza pierwszą wersją:** druga ścieżka użytkownika (komponowanie drinka od razu, bez planowania zakupów); historia zużycia produktów; wybór kilku drinków naraz; „dopasowanie do jedzenia” jako działająca funkcja — może być widoczne jako przycisk, ale nieaktywne.
 
 ## 6. Dane i źródła treści
 **Barek użytkownika:** produkt z katalogu, pojemność albo liczba sztuk, stan. Zapisywany w bazie danych, przypisany do konta użytkownika.
@@ -58,10 +59,13 @@ Do tego instrukcja wykonania krok po kroku. Użytkownik może dostosować drinka
 
 **Przepisy:** drinki z opisem, sposobem podania, okazjami, profilem smaku, mocą, składnikami z ilościami, krokami przygotowania, zdjęciem i zamiennikiem bezalkoholowym; do tego zamienniki rzadkich składników.
 
+**Kto przygotowuje treści:** agent, na podstawie researchu w internecie i pracy z właścicielem, który treści akceptuje. Aplikacja nie ma panelu administratora. Na start: wszystkie popularne drinki oraz drinki na bazie rumu, wermutu (np. Martini), prosecco, ginu i whisky.
+
 **Możliwe źródła (do potwierdzenia w specyfikacji i planie technicznym):**
-- Otwarta baza produktów spożywczych z kodami kreskowymi i zdjęciami (np. Open Food Facts) — źródło danych i zdjęć produktów; warunki licencji i wymagane podanie źródła do sprawdzenia.
+- Otwarta baza produktów spożywczych z kodami kreskowymi i zdjęciami (np. Open Food Facts) — źródło danych i zdjęć produktów; warunki licencji do sprawdzenia.
 - Baza przepisów koktajlowych z API (np. TheCocktailDB) — inspiracja i dane przepisów; warunki użycia w aplikacji publicznej i ewentualne koszty do sprawdzenia.
-- Rekomendacje premium/dyskont, informację „gdzie kupić” i polskie opisy przygotowuje i sprawdza właściciel aplikacji — sieci sklepów nie udostępniają publicznie takich danych.
+- Rekomendacje premium/dyskont, informacja „gdzie kupić” i polskie opisy — z researchu agenta, akceptowane przez właściciela; sieci sklepów nie udostępniają publicznie takich danych.
+- Zdjęcia produktów i drinków są pokazywane bez podpisu ze źródłem.
 
 ## 7. Co testujemy
 Wnioski z testów prototypu: `docs/wnioski-z-testow.md`. Plan kolejnej rundy testów prototypu: `docs/plan-testu.md`.
@@ -79,3 +83,4 @@ Wnioski z testów prototypu: `docs/wnioski-z-testow.md`. Plan kolejnej rundy tes
 - Zapisywanie barku w bazie danych przeniesione z „Poza prototypem” do zakresu MVP; dlatego potrzebne są konta użytkowników.
 - Prawdziwe produkty z markami i zdjęciami zamiast fikcyjnych; rekomendacje premium i dyskontowe; źródła danych (sekcja 6).
 - Styl wizualny według `DESIGN.md` wersja 2.
+- Uzupełnienie z 16.11.2026 (odpowiedzi do specyfikacji): logowanie nickiem i hasłem; ustawienia drinków zapisywane między wizytami; co najmniej 5 propozycji, wybór jednego drinka; odejmowanie zużytych ilości z barku w MVP; treści przygotowuje agent z researchu; zdjęcia bez podpisu ze źródłem.

@@ -1,4 +1,6 @@
 # Szkic specyfikacji MVP: VibeKoktajl
+> **Zastąpiony przez `docs/specyfikacja.md` (wersja 1, 16.11.2026).** Zostaje jako zapis drogi do decyzji.
+
 Szkic 2 · 16.11.2026 · Szkielet do akceptacji właściciela — pełna specyfikacja i karty funkcji powstaną po akceptacji.
 Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026.
 
