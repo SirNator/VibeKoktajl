@@ -9,7 +9,7 @@ AGENTS.md · docs/specyfikacja.md: sekcja 6 (Produkt, Pozycja w barku) · DESIGN
 Użytkownik poznaje charakter produktu z barku i widzi, do jakich drinków pasuje.
 
 ## Zachowanie
-1. Z E2 kliknięcie produktu → E3: zdjęcie (bez podpisu, DEC-11; brak zdjęcia → grafika zastępcza), kategoria, nazwa z marką, rodzaj, opis, cechy smaku jako znaczniki, pojemność lub ilość z barku, moc, pochodzenie, stan w barku.
+1. Z E2 kliknięcie produktu → E3: zdjęcie (bez podpisu, DEC-11; brak zdjęcia → grafika zastępcza), kategoria, nazwa z marką, rodzaj, opis, cechy smaku jako znaczniki, pojemność i stan z barku (produkty w ml) albo liczba sztuk (bez procentu, DEC-16), moc, pochodzenie.
 2. „Pasuje do drinków”: przepisy, w których jest rodzaj tego produktu, jako linki do E6.
 3. „← Wróć do barku”.
 

@@ -12,10 +12,10 @@ Użytkownik dodaje produkt z listy, z pojemnością albo liczbą sztuk, bez wpis
 1. „+ Dodaj do barku” rozwija kartę z polami: kategoria → produkt (nazwa z marką) → pojemność (ml, lista wg kategorii) albo ilość (1–20 szt., „pęczek”, „worek” wg produktu).
 2. Pole pojemności/ilości aktywne dopiero po wyborze produktu; domyślnie standardowa pojemność produktu albo 1 szt.
 3. Produkty już w barku — wyszarzone z dopiskiem „(już w barku)”.
-4. „Dodaj produkt” zapisuje (stan 100%), zamyka kartę, podświetla nową pozycję ze znacznikiem „nowy”, komunikat „Dodano: {nazwa} ({pojemność})”. „Anuluj” zamyka bez zapisu.
+4. „Dodaj produkt” zapisuje (dla produktu w ml stan 100%; dla sztuk tylko liczba sztuk, DEC-16), zamyka kartę, podświetla nową pozycję ze znacznikiem „nowy”, komunikat „Dodano: {nazwa} ({pojemność})”. „Anuluj” zamyka bez zapisu.
 
 ## Dane
-Tworzy Pozycję w barku: produkt, pojemność lub liczba sztuk; właściciela i datę nadaje aplikacja z sesji, stan = 100.
+Tworzy Pozycję w barku: produkt, pojemność lub liczba sztuk; właściciela i datę nadaje aplikacja z sesji, stan = 100 dla produktu w ml, przy sztukach bez stanu (DEC-16).
 
 ## Kryteria akceptacji
 - F06-KA1 [test, ręcznie]: Gdy wybiorę „Mocne alkohole” → „Ciemny rum …” → „1 l” i kliknę „Dodaj produkt”, to pozycja jest w barku z „1 l” i stanem 100%.

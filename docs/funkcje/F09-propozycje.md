@@ -22,7 +22,7 @@ Czyta wynik F08, Pozycje w barku, Składniki przepisu. Bez zapisu.
 - F09-KA2 [test]: Gdy potrzeba 200 ml ginu, a w barku jest 700 ml × 35% = 245 ml, to składnik ma „✓”; przy 5 osobach (250 ml) — „za mało”.
 - F09-KA3 [test]: Gdy mam dwa produkty tego samego rodzaju (dwa giny), to dostępne ml to suma obu.
 - F09-KA4 [ręcznie]: Gdy dobór zwrócił 5 wyników, to widzę 5 kart w kolejności z F08, karty „Podobne” na końcu.
-- F09-KA5 [test]: Gdy stan pozycji to 0%, to składnik ma „brakuje”.
+- F09-KA5 [test]: Gdy w barku nie ma pozycji tego rodzaju (np. została zużyta w całości i zniknęła z barku, DEC-16), to składnik ma „brakuje”.
 
 ## Przypadki brzegowe i błędy
 - Składnik „do uzupełnienia”: liczony jak sztuki (jest / brakuje).

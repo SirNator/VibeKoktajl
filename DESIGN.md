@@ -3,6 +3,7 @@
 Wersja 2 — kierunek wybrany po testach designu (wariant 1 z folderu `design testy`).
 Źródło: `design testy/DESIGN-bugatti.md` (kolory, typografia, kształty), z poprawkami czytelności opisanymi niżej.
 Wersja 1 (ciemny ze złotym akcentem) jest w historii gita.
+Poprawki z 16.11.2026 (DEC-22): etykiety, znaczniki i nawigacja mają 14 px zamiast 11–12 px; fonty są serwowane z własnej domeny aplikacji, nie z serwerów Google.
 
 Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
@@ -34,7 +35,7 @@ Trzy rodziny, każda ma swoją rolę i się nie mieszają:
 - **Tekst:** `"EB Garamond", Garamond, "Times New Roman", serif` — zwykła pisownia, bez odstępu liter.
 - **Przyciski, etykiety pól, znaczniki, nawigacja, stopka:** `"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace` — WERSALIKI, odstęp liter 2–2,5 px.
 
-Fonty ładowane z Google Fonts; bez internetu działa font zastępczy z listy.
+Fonty (Saira Condensed, EB Garamond, JetBrains Mono; licencja SIL Open Font License) są serwowane z własnej domeny aplikacji, a przeglądarka użytkownika nie łączy się z serwerami Google; gdy font się nie wczyta, działa font zastępczy z listy.
 
 | Rola | Rozmiar | Odstęp liter |
 |---|---|---|
@@ -46,8 +47,8 @@ Fonty ładowane z Google Fonts; bez internetu działa font zastępczy z listy.
 | Tekst | 18 px | 0 |
 | Tekst mały | 16 px | 0 |
 | Przyciski | 14 px | 2,5 px |
-| Nawigacja | 12 px | 2 px |
-| Etykiety pól, znaczniki | 11 px | 2 px |
+| Nawigacja | 14 px | 2 px |
+| Etykiety pól, znaczniki | 14 px | 2 px |
 
 Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersaliki, odstęp liter i kolor (biały zamiast `#cccccc`).
 
@@ -63,7 +64,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Chip (wybór):** pigułka z obrysem; zaznaczony — białe tło, czarny tekst.
 - **Pola formularza i listy rozwijane:** bez ramki, tylko linia na dole (`--border-strong`); przy fokusie linia biała.
 - **Karta:** `--surface`, obramowanie 1 px `--border`, 0 px zaokrąglenia.
-- **Znaczniki składników:** sam tekst (mono, wersaliki, 11 px), bez tła i ramki; kolor wg stanu: `--ok`, `--warn` lub biały.
+- **Znaczniki składników:** sam tekst (mono, wersaliki, 14 px), bez tła i ramki; kolor wg stanu: `--ok`, `--warn` lub biały.
 - **Komunikat (banner):** przezroczysty, ramka `--border`, lewa krawędź 2 px w kolorze stanu.
 - **Licznik osób:** okrągłe przyciski „−” / „+” 44 px i wartość w foncie nagłówków 20 px.
 - **Nawigacja:** zakładki-pigułki z obrysem; aktywna ma biały obrys i tekst. Ukryta na ekranie powitalnym; po podaniu imienia w nagłówku „CZEŚĆ, {IMIĘ}!”.
@@ -76,6 +77,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - Przycisk główny wypełniony bielą — źródło każe zostawić go przezroczystym, ale wtedy nie odróżniał się od drugorzędnego.
 - Wybrany chip wypełniony bielą — inaczej zaznaczenie byłoby niewidoczne.
 - Kolor błędu `#ff8a80` — źródło nie ma koloru błędu.
+- Etykiety, znaczniki i nawigacja 14 px zamiast 11–12 px — czytelność dla użytkowników 30–50 lat i zgodność ze specyfikacją §9 (DEC-22).
 
 ## Ton komunikatów
 Uprzejmy, rzeczowy, po polsku, na „Ty”. Krótko. Przykład: „Brakuje Ci 2 składników”.

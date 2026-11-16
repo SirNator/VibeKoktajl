@@ -1,5 +1,5 @@
 # Specyfikacja MVP: VibeKoktajl
-Wersja 3 · 16.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
+Wersja 4 · 16.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3), DEC-16–DEC-22 po Fazie A: sztuki bez %, zużyte produkty znikają z barku, grafika zastępcza, TheCocktailDB wyłączona, F15 w porcjach, Faza C, pola techniczne, rozmiary tekstu (v4) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
 
 ## 1. Cel i użytkownicy
 VibeKoktajl jest dla osób w wieku ok. 30–50 lat, które planują spotkanie i chcą przygotować drinka dopasowanego do okazji. Znają podstawowe drinki, szukają inspiracji i niestandardowych smaków. Dziś muszą same szukać przepisów i proporcji, sprawdzać, co mają w domu, i zgadywać, jaki tańszy produkt zastąpi drogi. Aplikacja dobiera co najmniej 5 propozycji na podstawie wirtualnego barku, przelicza składniki na liczbę gości, podaje konkretne produkty premium i dyskontowe oraz listę zakupów do sklepu. Barek i ustawienia są zapisane i dostępne na komputerze i telefonie.
@@ -84,6 +84,7 @@ Rodzaj produktu używany w przepisach (np. „Biały rum”). Należy do właśc
 | kategoria | grupa w barku | wybór: mocne alkohole, wino, piwo, inne | tak | mocne alkohole | zwykłe | właściciel treści | wszyscy |
 | jednostka | jak liczyć w barku | wybór: ml, szt. | tak | ml | zwykłe | właściciel treści | wszyscy |
 | alkohol | czy może być bazą drinka | tak/nie | tak | tak | zwykłe | właściciel treści | wszyscy |
+| rodzina bazy | do liczenia przepisów na każdą bazę (F15, DEC-21) | wybór: rum, wermut, prosecco, gin, whisky; puste, jeśli rodzaj nie należy do żadnej | nie | rum | zwykłe | właściciel treści | wszyscy |
 | produkt premium | rekomendacja premium | odwołanie do Produktu | tak, jeśli rodzaj jest w przepisie | Bacardi Carta Blanca 0,7 l | zwykłe | właściciel treści | wszyscy |
 | produkt dyskontowy | tańszy odpowiednik | odwołanie do Produktu | nie | rum marki własnej sieci dyskontów | zwykłe | właściciel treści | wszyscy |
 | zamiennik z alkoholem | alternatywa | tekst do 300 znaków | nie | „Biały rum z łyżeczką syropu…” | zwykłe | właściciel treści | wszyscy |
@@ -95,7 +96,7 @@ Konkretny produkt z marką, z katalogu. Należy do właściciela treści.
 | Pole | Znaczenie | Typ | Wymagane | Przykład | Kategoria | Kto ustawia | Kto widzi |
 |---|---|---|---|---|---|---|---|
 | nazwa | nazwa handlowa | tekst do 120 znaków | tak | Carta Blanca | zwykłe | import / właściciel treści | wszyscy |
-| marka | producent lub marka | tekst do 60 znaków | tak | Bacardi | zwykłe | import / właściciel treści | wszyscy |
+| marka | producent lub marka („bez marki” dla artykułów bez marki, np. lód, DEC-21) | tekst do 60 znaków | tak | Bacardi | zwykłe | import / właściciel treści | wszyscy |
 | rodzaj składnika | czym jest | odwołanie do Rodzaju składnika | tak | Biały rum | zwykłe | właściciel treści | wszyscy |
 | pojemność standardowa | typowa butelka | liczba ml; 0 dla produktów na sztuki | tak | 700 | zwykłe | import / właściciel treści | wszyscy |
 | moc | zawartość alkoholu | liczba 0–100 (% obj.) | tak | 37,5 | zwykłe | import / właściciel treści | wszyscy |
@@ -108,6 +109,8 @@ Konkretny produkt z marką, z katalogu. Należy do właściciela treści.
 | sieć sklepów | gdzie kupić | tekst do 60 znaków | nie (tak przy dyskontowym) | Lidl | zwykłe | właściciel treści | wszyscy |
 | poziom | rola w rekomendacjach | wybór: premium, dyskont, standard | tak | premium | zwykłe | właściciel treści | wszyscy |
 | poprawiony ręcznie | chroni przed nadpisaniem przy imporcie | tak/nie | tak | nie | zwykłe | aplikacja (import) / właściciel treści | tylko właściciel treści |
+| wycofany | produkt usunięty z katalogu, który jest w czyimś barku (A20, DEC-21) | tak/nie, domyślnie nie | tak | nie | zwykłe | właściciel treści | wszyscy |
+| źródło informacji | skąd pochodzą dane (F15-KA4, DEC-21) | tekst: adresy i daty odczytu | tak | … | zwykłe | import / właściciel treści | tylko właściciel treści |
 
 ### Pozycja w barku
 Produkt, który użytkownik ma w domu. Należy do użytkownika.
@@ -118,7 +121,7 @@ Produkt, który użytkownik ma w domu. Należy do użytkownika.
 | produkt | co ma | odwołanie do Produktu | tak | Gin Lubuski | zwykłe | użytkownik | tylko właściciel |
 | pojemność | wielkość butelki | liczba ml z listy dla kategorii (A18); puste przy sztukach | tak dla ml | 700 | zwykłe | użytkownik | tylko właściciel |
 | liczba sztuk | ile sztuk | liczba całkowita 1–20; puste przy ml | tak dla szt. | 6 | zwykłe | użytkownik | tylko właściciel |
-| stan | ile zostało | liczba 0–100 (%) | tak | 100 | zwykłe | aplikacja (100 przy dodaniu, zmniejsza F16) | tylko właściciel |
+| stan | ile zostało (tylko produkty w ml; przy sztukach pokazujemy samą liczbę sztuk, DEC-16) | liczba 1–100 (%); puste przy sztukach | tak dla ml | 100 | zwykłe | aplikacja (100 przy dodaniu, zmniejsza F16) | tylko właściciel |
 | dodano | kiedy | data i godzina | tak | 16.11.2026, 20:10 | zwykłe | aplikacja | tylko właściciel |
 
 ### Przepis
@@ -135,6 +138,7 @@ Drink z instrukcją. Należy do właściciela treści.
 | moc % | szacowana moc drinka | liczba 0–40 | tak | 24 | zwykłe | właściciel treści | wszyscy |
 | kroki | przygotowanie | lista tekstów, 2–8 kroków | tak | … | zwykłe | właściciel treści | wszyscy |
 | zdjęcie | zdjęcie drinka | plik obrazu | nie | — | zwykłe | import | wszyscy |
+| licencja zdjęcia | warunki użycia i źródło (DEC-21) | tekst | tak, jeśli jest zdjęcie | „Unsplash License, adres zdjęcia” | zwykłe | import | tylko właściciel treści |
 | zamiennik bezalkoholowy | nazwa i opis | tekst do 300 znaków | tak | Bezalkoholowe Negroni: … | zwykłe | właściciel treści | wszyscy |
 | popularny | czy klasyk | tak/nie | tak | tak | zwykłe | właściciel treści | wszyscy |
 
@@ -179,9 +183,11 @@ Ostatni wybrany drink użytkownika, do listy zakupów i odejmowania z barku. Jed
 
 **Powiązania:** konto ma jeden profil, wiele pozycji barku, wiele ustawień drinków i jeden aktualny wybór. Produkt należy do jednego rodzaju składnika; rodzaj wskazuje produkt premium i opcjonalnie dyskontowy. Przepis ma wiele składników przepisu i wiele okazji.
 
-**Usuwanie:** pozycję barku użytkownik usuwa trwale. Usunięcie konta trwale usuwa konto, profil, pozycje barku, ustawienia drinków i wybór (N4). Treści (produkty, przepisy) usuwa tylko właściciel treści; produkt z barku jakiegoś użytkownika nie może zostać usunięty z katalogu, dopóki jest w barku — zamiast tego dostaje oznaczenie „wycofany” (A20).
+**Usuwanie:** pozycję barku użytkownik usuwa trwale; pozycję zużytą w całości po „Przygotowałem — odejmij z barku” (F16) aplikacja usuwa automatycznie — w barku nie zostaje produkt z ilością 0 ani ze stanem „Skończył się” (DEC-16). Usunięcie konta trwale usuwa konto, profil, pozycje barku, ustawienia drinków i wybór (N4). Treści (produkty, przepisy) usuwa tylko właściciel treści; produkt z barku jakiegoś użytkownika nie może zostać usunięty z katalogu, dopóki jest w barku — zamiast tego dostaje oznaczenie „wycofany” (A20).
 
 **Duplikaty:** jeden produkt najwyżej raz w barku danego użytkownika (formularz wyszarza produkt, baza odrzuca drugi zapis). Nick jest unikalny bez względu na wielkość liter („Ania_88” = „ania_88”). Ponowny import katalogu nie dubluje produktów — rozpoznaje je po kodzie kreskowym, a bez kodu po marce i nazwie.
+
+**Pola techniczne (DEC-21):** każdy rekord treści (Rodzaj składnika, Produkt, Przepis, Okazja) ma `klucz` — stały, unikalny identyfikator tekstowy z plików treści, po którym import łączy rekordy; nie zmienia zachowania aplikacji. Artykuły bez marki (lód, woda, cytrusy, mięta, cukier) mają markę „bez marki”, sieć sklepów „dowolny sklep”, a jako produkt premium i dyskontowy rodzaju wskazany jest ten sam produkt — zakładka dyskontowa nie pokazuje wtedy „Brak tańszego odpowiednika”.
 
 **Wartości zniekształcane przez narzędzia:** kod kreskowy jest tekstem; moc i ilości mają przecinek w interfejsie, kropkę w plikach importu (format ustala plan).
 
@@ -262,22 +268,22 @@ Ostatni wybrany drink użytkownika, do listy zakupów i odejmowania z barku. Jed
 - framework, struktura projektu, sposób budowy PWA (manifest, ikony, ekran startowy, komunikat o braku sieci);
 - format plików treści (F15) i sposób importu z ochroną ręcznych poprawek (N5);
 - źródła danych i zdjęć produktów: pokrycie polskich alkoholi i marek własnych sieci w Open Food Facts, warunki licencji, czy zdjęcia mogą być pokazywane bez podpisu (DEC-11, R3); źródła zdjęć drinków (Q7);
-- warunki TheCocktailDB (jeśli używana w researchu), limity darmowych planów Supabase i hostingu, region UE;
+- warunki TheCocktailDB (sprawdzone w Fazie A; nie używamy jej — DEC-18), limity darmowych planów Supabase i hostingu, region UE;
 - fonty z `DESIGN.md`: z serwerów Google czy z własnego hostingu;
 - jak zmiany struktury bazy trafią do działającego środowiska (migracje) i jak właściciel uruchamia import na produkcji;
 - sposób obliczania stanu po odejmowaniu (F16) przy pozycjach na sztuki.
 
 ## 9. Wymagania ogólne
 - Wygląd zgodny z `DESIGN.md` v2 (monochromatyczny, ciemny; fonty Saira Condensed / EB Garamond / JetBrains Mono; 0 px zaokrągleń kart, pigułki dla przycisków).
-- Dostępność: kontrast WCAG AA, tekst co najmniej 16 px (w `DESIGN.md` 18 px), elementy klikalne co najmniej 44×44 px, widoczny fokus.
+- Dostępność: kontrast WCAG AA, tekst treści co najmniej 16 px (w `DESIGN.md` 18 px), a etykiety, znaczniki, przyciski i nawigacja co najmniej 14 px (DEC-22), elementy klikalne co najmniej 44×44 px, widoczny fokus.
 - Komunikaty błędów zrozumiałe, po polsku, na „Ty”, bez kodów technicznych.
 - Brak połączenia: komunikat „Brak połączenia z internetem. VibeKoktajl działa online.”; nic nie znika, wpisane dane zostają w formularzu (A10).
 - Każdy zapis do bazy: komunikat sukcesu dopiero po zapisie; podwójne kliknięcie nie tworzy dwóch zapisów.
-- **Propozycje zmian w `DESIGN.md`** (do decyzji właściciela, plik się nie zmienia bez zgody):
+- **Propozycje zmian w `DESIGN.md`** (do decyzji właściciela przy odpowiednich kartach — DEC-22; plik się nie zmienia bez zgody):
   - wygląd ekranu logowania i rejestracji (pola z linią na dole, jak inne pola);
   - ikona aplikacji i ekran startowy PWA (biały kieliszek na czerni);
   - zdjęcia produktów zwykle mają białe tło — propozycja: zdjęcie w jasnym kwadracie z 0 px zaokrągleń albo przyciemnienie, żeby nie „świeciło” na czarnym tle;
-  - stan „Skończył się” (stan 0%) w barku;
+  - grafika zastępcza dla produktu bez zdjęcia (sylwetka butelki wg kategorii, 0 px zaokrągleń; DEC-17);
   - ekran i komunikat „Brak połączenia”.
 
 ## 10. Funkcje
@@ -319,6 +325,13 @@ Kolejność w tabeli to proponowana kolejność budowy.
 - DEC-13 · 16.11.2026: Odejmowanie zużytych ilości z barku w MVP — źródło: właściciel.
 - DEC-14 · 16.11.2026: Czas na pierwszą wersję ok. 2 tygodnie; narzędzie Claude Code — źródło: właściciel.
 - DEC-15 · 16.11.2026: „Martini” w bazach startowych oznacza rodzaj alkoholu — wermut (np. marki Martini), a nie koktajl Martini; wymóg co najmniej 5 przepisów dotyczy drinków z wermutem — odrzucone: koktajl Martini jako osobna baza — źródło: właściciel (odpowiedź na Q8).
+- DEC-16 · 16.11.2026: Produkty liczone w sztukach nie mają stanu w procentach — pokazujemy liczbę sztuk. Produkt zużyty w całości (F16) znika z barku; nie ma stanu 0% ani opisu „Skończył się” (dotyczy produktów w ml i na sztuki) — odrzucone: stan 0% z opisem „Skończył się”, procent liczony od początkowej liczby sztuk — źródło: właściciel (odpowiedź na PA-4 z Fazy A). Zmienia sekcję 6 oraz karty F05, F06, F07, F09, F16.
+- DEC-17 · 16.11.2026: Produkt bez zdjęcia z jasną licencją dostaje grafikę zastępczą; strona „Źródła danych” (A16) jest obowiązkowa dla zdjęć z licencją wymagającą wskazania źródła (np. CC BY-SA z Open Food Facts); zapytania do Open Food Facts mają w nagłówku nazwę aplikacji, bez adresu kontaktowego — źródło: właściciel (odpowiedź na PA-3 z Fazy A).
+- DEC-18 · 16.11.2026: TheCocktailDB nie jest źródłem danych ani zdjęć; przepisy przygotowuje agent własnymi słowami po sprawdzeniu w co najmniej dwóch niezależnych źródłach — źródło: właściciel (odpowiedź na PA-12 z Fazy A).
+- DEC-19 · 16.11.2026: Karta F15 jest realizowana w kilku sesjach (porcjach): lista przepisów, rodzaje i produkty, przepisy, okazje i zamienniki; każda porcja kończy się akceptacją właściciela, wpisem w `tresci/akceptacja.md` i osobnym commitem; F03 startuje po zaakceptowanych produktach, F04 po przepisach. Wyjątek od zasady „jedna karta, jedna sesja” — źródło: właściciel („wybierz najlepszą decyzję”, PA-10); wariant wybrany przez agenta.
+- DEC-20 · 16.11.2026: Faza C (weryfikacja w osobnej sesji) jest obowiązkowa po kartach F00, F01, F02, F03, F05, F14 i F16, a dla pozostałych kart zbiorcza po każdym kamieniu; przed publikacją weryfikacja całego MVP — odrzucone: Faza C po każdej karcie, Faza C tylko na końcu — źródło: właściciel („wybierz najoptymalniejszą opcję”, PA-11); wariant wybrany przez agenta. Zmienia sekcję 13.
+- DEC-21 · 16.11.2026: Model danych dostaje pola techniczne: `klucz` (Rodzaj składnika, Produkt, Przepis, Okazja), `wycofany` i `źródło informacji` (Produkt), `rodzina bazy` (Rodzaj składnika), `licencja zdjęcia` (Przepis); artykuły bez marki (lód, woda, cytrusy, mięta, cukier) mają markę „bez marki” i ten sam produkt jako premium i dyskontowy — źródło: właściciel (akceptacja propozycji PA-5 z Fazy A). Zmienia sekcję 6 i F15-KA1.
+- DEC-22 · 16.11.2026: Tekst treści ma co najmniej 16 px (w `DESIGN.md` 18 px), a etykiety, znaczniki, przyciski i nawigacja co najmniej 14 px; fonty serwowane z własnej domeny aplikacji, nie z serwerów Google; pozostałe propozycje zmian `DESIGN.md` z sekcji 9 właściciel rozstrzyga przy odpowiednich kartach — odrzucone: etykiety 11–12 px, wszystko dokładnie 16 px — źródło: właściciel (akceptacja propozycji PA-6 z Fazy A). Zmienia sekcję 9 i `DESIGN.md`.
 - A2: Imię 1–30 znaków, bez spacji na początku i końcu — zaakceptowane: 16.11.2026.
 - A3: 1 drink na osobę; liczba osób 1–10 — zaakceptowane: 16.11.2026.
 - A6: Własny opis okazji dopasowany regułą słów kluczowych, bez AI — zaakceptowane: 16.11.2026.
@@ -339,9 +352,9 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 12. Pytania otwarte i ryzyka
 - Q6: Liczba i przebieg testów prototypu — blokuje: nic (sekcja 2 zostaje z oznaczeniem) — termin: przed testami aplikacji — kto: właściciel.
-- Q7: Skąd zdjęcia drinków (Open Food Facts ich nie ma; TheCocktailDB — warunki do sprawdzenia; własne grafiki jak w prototypie) — blokuje: F04 (zdjęcia przepisów), F15 — termin: przed F15 — kto: Faza A + właściciel.
+- Q7: Skąd zdjęcia drinków (Open Food Facts ich nie ma; TheCocktailDB wyłączona — DEC-18; do wyboru: własne grafiki jak w prototypie albo zdjęcia z Unsplash/Pexels) — blokuje: F04 (zdjęcia przepisów), F15 — termin: przed F15 — kto: Faza A + właściciel.
 - Q8: rozstrzygnięte 16.11.2026 → DEC-15.
-- Q9: Hosting Vercel (propozycja) — potwierdzenie — blokuje: F00 — termin: przed Fazą A — kto: właściciel.
+- Q9: Hosting Vercel (propozycja) — potwierdzenie — blokuje: pierwsze wdrożenie (blokada przesunięta z F00 za zgodą właściciela, 16.11.2026; F00 działa lokalnie) — termin: przed pierwszym wdrożeniem — kto: właściciel. Uwaga z Fazy A: Vercel Hobby jest tylko do użytku niekomercyjnego, a przed prawdziwymi użytkownikami potrzebna jest decyzja o planie (`docs/plan.md`, PA-1).
 - R1: Ścieżka sprawdzona tylko na prototypie, bez zapisanych liczb z testów — skutek: niezauważone problemy z obsługą — test aplikacji z 3–5 osobami w wieku 30–50 lat przed publikacją.
 - R2: Treści z researchu mogą zawierać błędy (ceny, dostępność w sieciach, moc, pojemność) — skutek: zła rekomendacja — każda pozycja ma źródło, właściciel przegląda i akceptuje treści (F15).
 - R3: Zdjęcia i nazwy marek bez podpisu źródła (DEC-11) mogą naruszać licencję zdjęć lub prawa do znaków — skutek: konieczność usunięcia treści — tylko źródła z jasną licencją, sprawdzenie w Fazie A, A16, konsultacja z prawnikiem przed publikacją. Przyjęte ryzyko jest decyzją właściciela.
@@ -351,7 +364,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 13. Jak budować z tą specyfikacją
 **Zadania właściciela poza kodem:**
-1. Odpowiedzi na Q7 i Q9 — przed F00 i F15 (A12–A20 zaakceptowane, Q8 rozstrzygnięte 16.11.2026).
+1. Odpowiedź na Q7 — przed F15; na Q9 — przed pierwszym wdrożeniem (przesunięte z F00 za zgodą właściciela, 16.11.2026) (A12–A20 zaakceptowane, Q8 rozstrzygnięte 16.11.2026).
 2. Prywatne repozytorium na GitHub (konto właściciel już ma); przegląd, czy w historii nie ma kluczy i prawdziwych danych — przed pierwszym wysłaniem kodu.
 3. Projekt deweloperski w Supabase z regionem w UE — przed F00 (późniejsza zmiana regionu jest kosztowna).
 4. Wpisanie kluczy deweloperskich do `.env` (agent podaje nazwy w `.env.example`) — przed F00.
@@ -363,11 +376,11 @@ Trail-code nie jest zainstalowany; wnioski z sesji trafiają do sekcji „Wniosk
 
 **Fazy:**
 - **Faza A — plan techniczny** (nowa sesja, poziom Najwyższy, raz): przegląd specyfikacji (PASS / WARNING / FAIL), sprawdzenie usług i licencji w aktualnej dokumentacji, `docs/plan.md`. Bez kodu.
-- **Faza B — budowa** (jedna karta na sesję, poziom z karty), w kolejności z sekcji 10. Kamienie:
+- **Faza B — budowa** (jedna karta na sesję, poziom z karty; wyjątek: F15 w porcjach — DEC-19), w kolejności z sekcji 10. Kamienie:
   - Kamień 1 (ok. dni 1–5): F00, F15, F01, F02, F03, F05, F06 — logowanie na dwóch urządzeniach i ten sam barek z prawdziwymi produktami;
   - Kamień 2 (ok. dni 6–9): F04, F08, F09, F10, F12 — cała ścieżka od okazji do listy zakupów;
   - Kamień 3 (ok. dni 10–14): F16, F11, F07, F13, F14 — odejmowanie z barku, dopasowanie smaku, szczegóły produktu, instalacja na telefonie, usunięcie konta.
-- **Faza C — weryfikacja** (nowa sesja, poziom Najwyższy) po każdej karcie; raport w `docs/weryfikacja/F…md`. Przed testami z ludźmi i publikacją — weryfikacja całego MVP (`docs/weryfikacja/MVP.md`) i bramka prawdziwych danych.
+- **Faza C — weryfikacja** (nowa sesja, poziom Najwyższy) obowiązkowo po kartach F00, F01, F02, F03, F05, F14 i F16 (dane użytkownika, klucze i reguły dostępu; DEC-20), a dla pozostałych kart zbiorczo po każdym kamieniu (K1, K2, K3); raport w `docs/weryfikacja/F…md` i `docs/weryfikacja/K1.md` (K2, K3). Przed testami z ludźmi i publikacją — weryfikacja całego MVP (`docs/weryfikacja/MVP.md`) i bramka prawdziwych danych.
 
 **Polecenia:**
 ```
@@ -394,11 +407,11 @@ Zweryfikuj funkcję F03. Przeczytaj AGENTS.md, docs/funkcje/F03-katalog-produkto
 | Treści startowe | według `docs/plan.md` (F15) | F15 | każda pozycja ma źródło; zaakceptowane przez właściciela |
 | Zasady dla agentów | `AGENTS.md`, `CLAUDE.md` | specyfikacja | zasady ochrony danych i niezmienniki |
 | Plan techniczny | `docs/plan.md` | Faza A | statusy kart; sekcje „Później”, „Następny krok”, „Wnioski” |
-| Raporty weryfikacji | `docs/weryfikacja/F00.md`… | Faza C | raport z werdyktem dla każdej zrobionej karty |
+| Raporty weryfikacji | `docs/weryfikacja/F00.md`…, `K1.md`… | Faza C | raport z werdyktem dla kart z DEC-20 i zbiorczy dla każdego kamienia |
 | Testy aplikacji z ludźmi | `docs/wnioski-z-testow-aplikacji.md` | po zbudowaniu MVP | obserwacje oddzielone od interpretacji |
 | Weryfikacja całego MVP | `docs/weryfikacja/MVP.md` | przed publikacją | werdykt; bramka prawdziwych danych z datą |
 | Kod i testy | według `docs/plan.md` | Faza B | testy jednym poleceniem przechodzą |
 | Konfiguracja | `.env.example`, `.gitignore`, `.claude/settings.json` | F00 | `.env.example` bez wartości; `.gitignore` z `.env`, `.env.*`, `!.env.example` |
-| Historia zmian | git | Faza B | osobny commit dla każdej karty („F03: …”) |
+| Historia zmian | git | Faza B | osobny commit dla każdej karty („F03: …”); F15 — dla każdej porcji („F15: porcja 2 …”) |
 
 Czego w repozytorium nie ma, także w historii: pliku `.env`, kluczy, haseł, eksportów bazy produkcyjnej i danych prawdziwych użytkowników.

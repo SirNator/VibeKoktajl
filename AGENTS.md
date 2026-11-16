@@ -2,7 +2,7 @@
 
 ## Gdzie co jest
 - docs/specyfikacja.md — cel, zakres MVP, model danych (sekcja 6), ochrona danych (sekcja 7), decyzje (sekcja 11)
-- docs/funkcje/ — karty funkcji; jedna karta to jedna sesja pracy
+- docs/funkcje/ — karty funkcji; jedna karta to jedna sesja pracy (wyjątek: F15 w porcjach, DEC-19)
 - docs/plan.md — plan techniczny, statusy funkcji, „Później”, „Następny krok”, „Wnioski” (powstaje w Fazie A)
 - DESIGN.md — wygląd aplikacji (wersja 2)
 - prototyp/index.html — wzór przepływu i wyglądu, nie baza kodu; „design testy/” — porzucone warianty, nie używać
