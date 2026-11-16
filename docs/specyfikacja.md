@@ -1,5 +1,5 @@
 # Specyfikacja MVP: VibeKoktajl
-Wersja 1 · 16.11.2026 · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
+Wersja 2 · 16.11.2026 · Zmiany: akceptacja A12–A20 · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
 
 ## 1. Cel i użytkownicy
 VibeKoktajl jest dla osób w wieku ok. 30–50 lat, które planują spotkanie i chcą przygotować drinka dopasowanego do okazji. Znają podstawowe drinki, szukają inspiracji i niestandardowych smaków. Dziś muszą same szukać przepisów i proporcji, sprawdzać, co mają w domu, i zgadywać, jaki tańszy produkt zastąpi drogi. Aplikacja dobiera co najmniej 5 propozycji na podstawie wirtualnego barku, przelicza składniki na liczbę gości, podaje konkretne produkty premium i dyskontowe oraz listę zakupów do sklepu. Barek i ustawienia są zapisane i dostępne na komputerze i telefonie.
@@ -325,15 +325,15 @@ Kolejność w tabeli to proponowana kolejność budowy.
 - A8: Suwak kwaśności i słodyczy zmienia ilość składników z daną rolą smakową o 25% na stopień (−2…+2); suwak mocy zmienia ilość składników z rolą „baza” o 25% na stopień, a „bez alkoholu” pokazuje zamiennik bezalkoholowy — zaakceptowane: 16.11.2026.
 - A10: Bez internetu komunikat o braku połączenia, dane w formularzu zostają — zaakceptowane: 16.11.2026.
 - A11: Usunięcie produktu z barku bez potwierdzenia — zaakceptowane: 16.11.2026.
-- A12: Na start ok. 40 przepisów: popularne klasyki oraz co najmniej 5 przepisów dla każdej bazy: rum, wermut (np. Martini), prosecco, gin, whisky; każda okazja ma co najmniej 5 przepisów — **do akceptacji**.
-- A13: Gdy dokładnych trafień jest mniej niż 5, lista uzupełnia się drinkami najbliższymi kryteriom, oznaczonymi „Podobne”; wybrana baza zawsze obowiązuje, a gdy baza ma mniej niż 5 przepisów, pokazujemy wszystkie dla tej bazy z informacją — **do akceptacji**.
-- A14: Odejmowanie z barku następuje po osobnym kliknięciu „Przygotowałem — odejmij z barku” na ekranie E7, a nie w chwili wyboru — bo wybór zwykle następuje przed zakupami i spotkaniem — **do akceptacji**.
-- A15: W MVP brak samodzielnego resetu hasła; właściciel zmienia hasło w panelu usługi na prośbę użytkownika — **do akceptacji**.
-- A16: Źródła zdjęć i danych wymienione w jednym miejscu (ekran E8, sekcja „Źródła danych”), jeśli licencja tego wymaga — bez podpisów przy zdjęciach (DEC-11) — **do akceptacji**.
-- A17: Nick 3–20 znaków (litery bez polskich znaków, cyfry, „_”), unikalny bez względu na wielkość liter; hasło min. 8 znaków; po 5 nieudanych próbach logowania komunikat i chwilowa blokada według możliwości usługi — **do akceptacji**.
-- A18: Pojemności do wyboru jak w prototypie: mocne alkohole 200/500/700/1000 ml, wino 375/750/1500 ml, piwo 330/500 ml, inne 200–1500 ml; sztuki 1–20 — **do akceptacji**.
-- A19: Pamiętany jest tylko ostatni wybór drinka; nowy wybór zastępuje poprzedni — **do akceptacji**.
-- A20: Produkt usunięty z katalogu, który jest w czyimś barku, zostaje w barku z oznaczeniem „wycofany” — **do akceptacji**.
+- A12: Na start ok. 40 przepisów: popularne klasyki oraz co najmniej 5 przepisów dla każdej bazy: rum, wermut (np. Martini), prosecco, gin, whisky; każda okazja ma co najmniej 5 przepisów — zaakceptowane: 16.11.2026.
+- A13: Gdy dokładnych trafień jest mniej niż 5, lista uzupełnia się drinkami najbliższymi kryteriom, oznaczonymi „Podobne”; wybrana baza zawsze obowiązuje, a gdy baza ma mniej niż 5 przepisów, pokazujemy wszystkie dla tej bazy z informacją — zaakceptowane: 16.11.2026.
+- A14: Odejmowanie z barku następuje po osobnym kliknięciu „Przygotowałem — odejmij z barku” na ekranie E7, a nie w chwili wyboru — bo wybór zwykle następuje przed zakupami i spotkaniem — zaakceptowane: 16.11.2026.
+- A15: W MVP brak samodzielnego resetu hasła; właściciel zmienia hasło w panelu usługi na prośbę użytkownika — zaakceptowane: 16.11.2026.
+- A16: Źródła zdjęć i danych wymienione w jednym miejscu (ekran E8, sekcja „Źródła danych”), jeśli licencja tego wymaga — bez podpisów przy zdjęciach (DEC-11) — zaakceptowane: 16.11.2026.
+- A17: Nick 3–20 znaków (litery bez polskich znaków, cyfry, „_”), unikalny bez względu na wielkość liter; hasło min. 8 znaków; po 5 nieudanych próbach logowania komunikat i chwilowa blokada według możliwości usługi — zaakceptowane: 16.11.2026.
+- A18: Pojemności do wyboru jak w prototypie: mocne alkohole 200/500/700/1000 ml, wino 375/750/1500 ml, piwo 330/500 ml, inne 200–1500 ml; sztuki 1–20 — zaakceptowane: 16.11.2026.
+- A19: Pamiętany jest tylko ostatni wybór drinka; nowy wybór zastępuje poprzedni — zaakceptowane: 16.11.2026.
+- A20: Produkt usunięty z katalogu, który jest w czyimś barku, zostaje w barku z oznaczeniem „wycofany” — zaakceptowane: 16.11.2026.
 - A1, A4, A5, A9 ze szkicu 2 zastąpione przez DEC-7, DEC-9, DEC-10, DEC-11.
 
 ## 12. Pytania otwarte i ryzyka
@@ -350,7 +350,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 13. Jak budować z tą specyfikacją
 **Zadania właściciela poza kodem:**
-1. Akceptacja A12–A20 i odpowiedzi na Q7–Q9 — przed Fazą A.
+1. Odpowiedzi na Q7–Q9 — przed Fazą A (A12–A20 zaakceptowane 16.11.2026).
 2. Konto GitHub i prywatne repozytorium; przegląd, czy w historii nie ma kluczy i prawdziwych danych — przed pierwszym wysłaniem kodu.
 3. Projekt deweloperski w Supabase z regionem w UE — przed F00 (późniejsza zmiana regionu jest kosztowna).
 4. Wpisanie kluczy deweloperskich do `.env` (agent podaje nazwy w `.env.example`) — przed F00.
