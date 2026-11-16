@@ -1,5 +1,5 @@
 # Specyfikacja MVP: VibeKoktajl
-Wersja 2 · 16.11.2026 · Zmiany: akceptacja A12–A20 · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
+Wersja 3 · 16.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
 
 ## 1. Cel i użytkownicy
 VibeKoktajl jest dla osób w wieku ok. 30–50 lat, które planują spotkanie i chcą przygotować drinka dopasowanego do okazji. Znają podstawowe drinki, szukają inspiracji i niestandardowych smaków. Dziś muszą same szukać przepisów i proporcji, sprawdzać, co mają w domu, i zgadywać, jaki tańszy produkt zastąpi drogi. Aplikacja dobiera co najmniej 5 propozycji na podstawie wirtualnego barku, przelicza składniki na liczbę gości, podaje konkretne produkty premium i dyskontowe oraz listę zakupów do sklepu. Barek i ustawienia są zapisane i dostępne na komputerze i telefonie.
@@ -318,6 +318,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 - DEC-12 · 16.11.2026: Użytkownik wybiera jeden drink; lista propozycji ma co najmniej 5 pozycji — źródło: właściciel.
 - DEC-13 · 16.11.2026: Odejmowanie zużytych ilości z barku w MVP — źródło: właściciel.
 - DEC-14 · 16.11.2026: Czas na pierwszą wersję ok. 2 tygodnie; narzędzie Claude Code — źródło: właściciel.
+- DEC-15 · 16.11.2026: „Martini” w bazach startowych oznacza rodzaj alkoholu — wermut (np. marki Martini), a nie koktajl Martini; wymóg co najmniej 5 przepisów dotyczy drinków z wermutem — odrzucone: koktajl Martini jako osobna baza — źródło: właściciel (odpowiedź na Q8).
 - A2: Imię 1–30 znaków, bez spacji na początku i końcu — zaakceptowane: 16.11.2026.
 - A3: 1 drink na osobę; liczba osób 1–10 — zaakceptowane: 16.11.2026.
 - A6: Własny opis okazji dopasowany regułą słów kluczowych, bez AI — zaakceptowane: 16.11.2026.
@@ -339,7 +340,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 ## 12. Pytania otwarte i ryzyka
 - Q6: Liczba i przebieg testów prototypu — blokuje: nic (sekcja 2 zostaje z oznaczeniem) — termin: przed testami aplikacji — kto: właściciel.
 - Q7: Skąd zdjęcia drinków (Open Food Facts ich nie ma; TheCocktailDB — warunki do sprawdzenia; własne grafiki jak w prototypie) — blokuje: F04 (zdjęcia przepisów), F15 — termin: przed F15 — kto: Faza A + właściciel.
-- Q8: „Martini” jako baza — przyjmuję wermut (marka Martini to wermut); czy chodzi też o koktajl Martini (gin + wermut)? — blokuje: F15 — termin: przed F15 — kto: właściciel.
+- Q8: rozstrzygnięte 16.11.2026 → DEC-15.
 - Q9: Hosting Vercel (propozycja) — potwierdzenie — blokuje: F00 — termin: przed Fazą A — kto: właściciel.
 - R1: Ścieżka sprawdzona tylko na prototypie, bez zapisanych liczb z testów — skutek: niezauważone problemy z obsługą — test aplikacji z 3–5 osobami w wieku 30–50 lat przed publikacją.
 - R2: Treści z researchu mogą zawierać błędy (ceny, dostępność w sieciach, moc, pojemność) — skutek: zła rekomendacja — każda pozycja ma źródło, właściciel przegląda i akceptuje treści (F15).
@@ -350,8 +351,8 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 13. Jak budować z tą specyfikacją
 **Zadania właściciela poza kodem:**
-1. Odpowiedzi na Q7–Q9 — przed Fazą A (A12–A20 zaakceptowane 16.11.2026).
-2. Konto GitHub i prywatne repozytorium; przegląd, czy w historii nie ma kluczy i prawdziwych danych — przed pierwszym wysłaniem kodu.
+1. Odpowiedzi na Q7 i Q9 — przed F00 i F15 (A12–A20 zaakceptowane, Q8 rozstrzygnięte 16.11.2026).
+2. Prywatne repozytorium na GitHub (konto właściciel już ma); przegląd, czy w historii nie ma kluczy i prawdziwych danych — przed pierwszym wysłaniem kodu.
 3. Projekt deweloperski w Supabase z regionem w UE — przed F00 (późniejsza zmiana regionu jest kosztowna).
 4. Wpisanie kluczy deweloperskich do `.env` (agent podaje nazwy w `.env.example`) — przed F00.
 5. Konto w usłudze hostingu (np. Vercel) — przed publikacją.

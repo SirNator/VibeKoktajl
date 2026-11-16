@@ -3,7 +3,7 @@
 **Zależy od:** F00 (format plików z `docs/plan.md`) · **Źródło:** DEC-5, DEC-9, A12, brief §6
 
 ## Do przeczytania
-AGENTS.md · docs/specyfikacja.md: sekcja 6 (Rodzaj składnika, Produkt, Przepis, Składnik przepisu, Okazja), sekcja 11 (A8, A12, A13), sekcja 12 (Q7, Q8, R2, R3) · docs/brief.md §6 · prototyp: obiekt `DATA` w `prototyp/index.html` jako wzór kształtu (treści prototypu są fikcyjne — nie przenosić marek)
+AGENTS.md · docs/specyfikacja.md: sekcja 6 (Rodzaj składnika, Produkt, Przepis, Składnik przepisu, Okazja), sekcja 11 (A8, A12, A13), sekcja 11 (DEC-15: „martini” = wermut), sekcja 12 (Q7, R2, R3) · docs/brief.md §6 · prototyp: obiekt `DATA` w `prototyp/index.html` jako wzór kształtu (treści prototypu są fikcyjne — nie przenosić marek)
 
 ## Cel
 Agent z właścicielem przygotowuje prawdziwe treści na start: rodzaje składników, produkty z markami (premium i dyskontowe z siecią sklepów), przepisy, okazje i zamienniki, każde ze źródłem. To nie jest kod aplikacji, tylko pliki danych wgrywane przez F03 i F04.
