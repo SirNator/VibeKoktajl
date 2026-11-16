@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeKoktajl — prototyp</title>
+<!-- Fonty wg DESIGN.md (Google Fonts); bez internetu działa font systemowy z listy zastępczej -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=JetBrains+Mono&family=Saira+Condensed&display=swap">
 <style>
 /* ===== STYLE ===== */
 :root{
@@ -77,7 +79,71 @@ footer.proto{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:
 .opt{font-family:var(--sans);font-size:13px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:8px}
 h2.sec{font-size:22px;margin-bottom:4px}
 @media(min-width:700px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
-</style>
+
+/* ===== WARSTWA DESIGNU wg DESIGN.md v2 (nadpisuje style bazowe powyżej) ===== */
+:root{
+  --bg:#000000;--surface:#141414;--surface2:#1f1f1f;--border:#262626;--border-strong:#3a3a3a;
+  --gold:#ffffff;--gold-h:#e6e6e6;--on-gold:#000000;
+  --text:#ffffff;--body:#cccccc;--body-strong:#e6e6e6;--muted:#999999;--link:#c3d9f3;
+  --ok:#5fa657;--warn:#d4a017;--err:#ff8a80;
+  --r:0px;--rc:0px;--pill:9999px;
+  --serif:"Saira Condensed",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --sans:"Cormorant Garamond","EB Garamond",Garamond,"Times New Roman",serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,"SF Mono","Cascadia Mono",monospace;
+}
+body{color:var(--body);font-family:var(--sans);font-size:16px}
+body *{font-weight:400!important}
+#app{max-width:1040px}
+h1,h2,h3{color:var(--text);font-family:var(--serif);text-transform:uppercase}
+h1{font-size:32px;letter-spacing:2px;line-height:1.2}
+h2,h2.sec{font-size:24px;letter-spacing:1.5px;line-height:1.3}
+h3{font-size:20px;letter-spacing:1px;line-height:1.3}
+#screens .card>h1[style]{font-size:48px!important;letter-spacing:3px;line-height:1.15;color:var(--text)!important}
+strong{color:var(--text)}
+.brand{font-family:var(--serif);font-size:14px;letter-spacing:6px;text-transform:uppercase;color:var(--text)}
+.hello{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+nav.steps a{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;border-radius:var(--pill);border-color:var(--border);color:var(--muted)}
+nav.steps a.on{background:transparent;color:var(--text);border-color:var(--text)}
+button,.btn{font-family:var(--mono);font-size:14px;letter-spacing:2.5px;text-transform:uppercase;border-radius:var(--pill);padding:0 32px;background:transparent;color:var(--muted);border:1px solid var(--border-strong)}
+button:hover,.btn:hover{background:transparent;color:var(--text);border-color:var(--text)}
+button.primary,.btn.primary{background:transparent;color:var(--text);border:1px solid var(--text)}
+button.primary:hover,.btn.primary:hover{background:var(--surface2)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--text);outline-offset:3px}
+.addbig{border:1px solid var(--text);color:var(--text);background:transparent;font-size:14px}
+.chip{font-size:12px;letter-spacing:2px;padding:0 18px;color:var(--body);border-color:var(--border-strong)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--on-gold);border-color:var(--text)}
+.chip.off{border-style:solid;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:0;box-shadow:none;padding:24px}
+.stack>*+*{margin-top:24px}
+.grid{gap:40px}
+select,input[type=text],textarea{background:transparent;border:0;border-bottom:1px solid var(--border-strong);border-radius:0;padding:12px 0;color:var(--text);font-family:var(--sans);font-size:16px}
+select option{background:#000000;color:#ffffff}
+select:focus,input[type=text]:focus,textarea:focus{border-bottom-color:var(--text)}
+label{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.small{font-size:14px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:0;padding:2px 0;margin:2px 14px 2px 0;color:var(--muted)}
+.tag.have{color:var(--ok);border:0}.tag.miss{color:var(--warn);border:0}.tag.alt{color:var(--text);border:0}
+.opt{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:0}
+.photo{border-radius:0}
+.bar{border-radius:0;background:var(--surface2)}.bar i{background:var(--text)}.bar i.low{background:var(--warn)}
+.banner{border-radius:0;background:transparent;border:1px solid var(--border);border-left:2px solid var(--warn)}
+.banner.ok{border-left-color:var(--ok)}
+.item{padding:20px 0;border-top-color:var(--border)}
+.item.new{background:var(--surface2);border-radius:0}
+.stepper button{border-radius:var(--pill);padding:0;width:44px;letter-spacing:0}
+.stepper output{font-family:var(--serif);font-size:20px;letter-spacing:1px}
+input[type=range]{accent-color:var(--text)}
+.toast{border-radius:0;background:var(--surface);border-color:var(--text);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+footer.proto{background:rgba(0,0,0,.92);border-top-color:var(--border);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+[style*="color:var(--gold)"]{color:var(--link)!important}
+/* ===== POPRAWKI CZYTELNOŚCI (część DESIGN.md v2) ===== */
+:root{--sans:"EB Garamond",Garamond,"Times New Roman",serif}
+body{font-size:18px}
+.small{font-size:16px}
+select,input[type=text],textarea{font-size:18px}
+button.primary,.btn.primary{background:var(--text);color:var(--on-gold);border-color:var(--text)}
+button.primary:hover,.btn.primary:hover{background:var(--body-strong);color:var(--on-gold)}
+.addbig{background:transparent}</style>
 </head>
 <body>
 <div id="app">
@@ -309,7 +375,7 @@ function subsView(d){
   return h+`<div class="banner ok"><strong>Cały drink bez alkoholu: ${d.swap.label}</strong><br>${d.swap.text}</div>`;
 }
 function glass(d){const [a,b]=d.hue;return `<div class="photo" style="background:linear-gradient(160deg,hsl(${a} 55% 28%),hsl(${b} 60% 12%))"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M20 10h60l-8 70a22 22 0 0 1-44 0z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M26 40h48l-4 40a20 20 0 0 1-40 0z" fill="hsl(${a} 70% 55% / .75)"/><rect x="40" y="100" width="20" height="4" fill="rgba(255,255,255,.4)"/></svg></div>`}
-const ICON=`<svg viewBox="0 0 100 120" width="72" height="86" aria-hidden="true"><path d="M15 12h70L50 58z" fill="rgba(212,172,86,.25)" stroke="#d4ac56" stroke-width="3" stroke-linejoin="round"/><path d="M50 58v42M30 104h40" stroke="#d4ac56" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="22" r="7" fill="#7fcf9a"/></svg>`;
+const ICON=`<svg viewBox="0 0 100 120" width="72" height="86" aria-hidden="true"><path d="M15 12h70L50 58z" fill="rgba(255,255,255,.08)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><path d="M50 58v42M30 104h40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="22" r="7" fill="#5fa657"/></svg>`;
 
 /* ===== EKRANY ===== */
 const screens = {

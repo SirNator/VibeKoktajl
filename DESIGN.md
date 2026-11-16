@@ -1,49 +1,81 @@
 # DESIGN.md — VibeKoktajl
 
-Wersja 1 — kierunek przyjęty na etapie prototypu, do dalszego rozwijania.
+Wersja 2 — kierunek wybrany po testach designu (wariant 1 z folderu `design testy`).
+Źródło: `design testy/DESIGN-bugatti.md` (kolory, typografia, kształty), z poprawkami czytelności opisanymi niżej.
+Wersja 1 (ciemny ze złotym akcentem) jest w historii gita.
 
-Charakter: ciemny, elegancki, „luksusowy bar hotelowy”. Spokojne, ciepłe złoto na głębokiej czerni. Dużo oddechu, mało ozdób.
+Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
 ## Kolory
-| Rola | Wartość |
-|---|---|
-| Tło | `#0f0e0d` |
-| Powierzchnia (karty) | `#1a1816` |
-| Powierzchnia podniesiona | `#25221f` |
-| Obramowanie | `#3a3530` |
-| Główny / akcent (złoto) | `#d4ac56` |
-| Akcent – hover | `#e6c176` |
-| Tekst na akcencie | `#1a1306` |
-| Tekst podstawowy | `#f3ede2` |
-| Tekst pomocniczy | `#b8ae9e` |
-| Sukces | `#7fcf9a` |
-| Ostrzeżenie (brakuje składnika) | `#f0a95b` |
-| Błąd | `#ff8a80` |
+| Rola | Token | Wartość |
+|---|---|---|
+| Tło strony | `--bg` | `#000000` |
+| Powierzchnia (karty) | `--surface` | `#141414` |
+| Powierzchnia podniesiona | `--surface2` | `#1f1f1f` |
+| Linia podziału | `--border` | `#262626` |
+| Linia mocniejsza (pola, przyciski drugorzędne) | `--border-strong` | `#3a3a3a` |
+| Główny (przyciski, nagłówki) | `--gold`* / `--text` | `#ffffff` |
+| Tekst na białym | `--on-gold` | `#000000` |
+| Tekst podstawowy | `--body` | `#cccccc` |
+| Tekst wzmocniony | `--body-strong` | `#e6e6e6` |
+| Tekst pomocniczy | `--muted` | `#999999` |
+| Link w tekście | `--link` | `#c3d9f3` |
+| Sukces („masz”) | `--ok` | `#5fa657` |
+| Ostrzeżenie („brakuje”, „za mało”) | `--warn` | `#d4a017` |
+| Błąd walidacji | `--err` | `#ff8a80` (dopowiedziany — brak w źródle) |
 
-Kontrasty: tekst podstawowy i pomocniczy na tle/kartach ≥ 7:1 / ≥ 4.5:1 (AA).
+\* Nazwa zmiennej `--gold` została z wersji 1; w tym designie oznacza kolor główny (biel).
+
+Kontrast: tekst podstawowy `#cccccc` i pomocniczy `#999999` na `#141414` spełniają WCAG AA.
 
 ## Typografia
-- Nagłówki: `Georgia, "Times New Roman", serif`.
-- Tekst: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
-- Rozmiary: tekst 16 px; mały 14 px; H3 20 px; H2 26 px; H1 34 px. Interlinia 1.5.
+Trzy rodziny, każda ma swoją rolę i się nie mieszają:
+- **Nagłówki i nazwa aplikacji:** `"Saira Condensed", -apple-system, "Segoe UI", Roboto, sans-serif` — WERSALIKI, odstęp liter 1–6 px.
+- **Tekst:** `"EB Garamond", Garamond, "Times New Roman", serif` — zwykła pisownia, bez odstępu liter.
+- **Przyciski, etykiety pól, znaczniki, nawigacja, stopka:** `"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace` — WERSALIKI, odstęp liter 2–2,5 px.
+
+Fonty ładowane z Google Fonts; bez internetu działa font zastępczy z listy.
+
+| Rola | Rozmiar | Odstęp liter |
+|---|---|---|
+| Nazwa aplikacji na ekranie powitalnym | 48 px | 3 px |
+| H1 | 32 px | 2 px |
+| H2 (sekcje formularza) | 24 px | 1,5 px |
+| H3 | 20 px | 1 px |
+| Nazwa w nagłówku strony | 14 px | 6 px |
+| Tekst | 18 px | 0 |
+| Tekst mały | 16 px | 0 |
+| Przyciski | 14 px | 2,5 px |
+| Nawigacja | 12 px | 2 px |
+| Etykiety pól, znaczniki | 11 px | 2 px |
+
+Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersaliki, odstęp liter i kolor (biały zamiast `#cccccc`).
 
 ## Odstępy i kształt
-- Skala odstępów: 4, 8, 12, 16, 24, 32, 48 px.
-- Promienie: 10 px (pola, przyciski), 16 px (karty), 999 px (chipy).
-- Cienie: `0 8px 24px rgba(0,0,0,.45)` na kartach.
+- Skala odstępów: 4, 8, 12, 16, 24, 40, 64 px. Wnętrze kart 24 px, odstęp między elementami w karcie 24 px, między kartami w siatce 40 px.
+- Zaokrąglenia: **0 px** dla kart, pól, „zdjęć”, pasków stanu i komunikatów. **Pigułka (9999 px)** tylko dla przycisków, chipów i zakładek nawigacji.
+- Bez cieni i gradientów w interfejsie. Głębia tylko przez `--surface` / `--surface2` i linie `--border`.
 
 ## Komponenty
-- **Przycisk główny:** złote tło, ciemny tekst, min. 44×44 px, jedna akcja główna na ekranie. **Drugorzędny:** obrys złoty, przezroczyste tło.
-- **Chip (wybór):** obrys, po wyborze złote tło. Min. 44 px wysokości.
-- **Pola / listy rozwijane:** powierzchnia podniesiona, obramowanie, focus = złoty obrys 2 px.
-- **Karta drinka:** „zdjęcie” (gradient + sylwetka szklanki), nazwa, opis, podanie, znaczniki składników (brakujące w kolorze ostrzeżenia).
-- **Nawigacja:** pasek kroków (Barek → Okazja → Propozycje → Drink); ukryty na ekranie powitalnym. Po podaniu imienia w nagłówku widać „Cześć, {imię}!”.
-- **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka, nazwa aplikacji złotym serifem 40 px, jedno zdanie o aplikacji, pole imienia i przycisk główny.
-- **Duży przycisk dodawania:** pełna szerokość, min. 64 px wysokości, złoty obrys 2 px, tekst 18 px; rozwija formularz w karcie ze złotym obramowaniem. Nowo dodany produkt jest na chwilę podświetlony złotym tłem i znacznikiem „nowy”.
-- **Licznik (stepper):** przyciski „−” i „+” 48×44 px oraz wartość pośrodku (18 px, pogrubiona); na granicach zakresu przycisk jest wyłączony.
-- **Znacznik „opcjonalnie”:** mały obrysowany chip przy nagłówku sekcji, kolor tekstu pomocniczego.
-- **Sekcje formularza:** numerowane nagłówki H2 22 px („1. Okazja”, „2. Szczegóły”, „3. Baza drinka”).
-- **Stany:** hover jaśniejszy, focus widoczny obrys, disabled przygaszony z `not-allowed`.
+- **Przycisk główny:** białe tło, czarny tekst, kształt pigułki, min. 44 px wysokości. Jeden na ekranie.
+- **Przycisk drugorzędny:** przezroczysty, obrys `--border-strong`, tekst `--muted`; po najechaniu biały obrys i tekst.
+- **Duży przycisk „Dodaj do barku”:** pełna szerokość, min. 64 px, przezroczysty z białym obrysem.
+- **Chip (wybór):** pigułka z obrysem; zaznaczony — białe tło, czarny tekst.
+- **Pola formularza i listy rozwijane:** bez ramki, tylko linia na dole (`--border-strong`); przy fokusie linia biała.
+- **Karta:** `--surface`, obramowanie 1 px `--border`, 0 px zaokrąglenia.
+- **Znaczniki składników:** sam tekst (mono, wersaliki, 11 px), bez tła i ramki; kolor wg stanu: `--ok`, `--warn` lub biały.
+- **Komunikat (banner):** przezroczysty, ramka `--border`, lewa krawędź 2 px w kolorze stanu.
+- **Licznik osób:** okrągłe przyciski „−” / „+” 44 px i wartość w foncie nagłówków 20 px.
+- **Nawigacja:** zakładki-pigułki z obrysem; aktywna ma biały obrys i tekst. Ukryta na ekranie powitalnym; po podaniu imienia w nagłówku „CZEŚĆ, {IMIĘ}!”.
+- **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px, jedno zdanie, pole imienia i przycisk główny.
+- **„Zdjęcia” drinków:** gradient w kolorach drinka z sylwetką szklanki, 0 px zaokrąglenia — jedyny element z kolorem.
+- **Stopka „Prototyp — dane fikcyjne”:** mono 11 px, wersaliki, na czarnym tle.
+
+## Odstępstwa od źródła (świadome)
+- Tekst 18 px i EB Garamond zamiast Cormorant Garamond 16 px — czytelność list składników.
+- Przycisk główny wypełniony bielą — źródło każe zostawić go przezroczystym, ale wtedy nie odróżniał się od drugorzędnego.
+- Wybrany chip wypełniony bielą — inaczej zaznaczenie byłoby niewidoczne.
+- Kolor błędu `#ff8a80` — źródło nie ma koloru błędu.
 
 ## Ton komunikatów
 Uprzejmy, rzeczowy, po polsku, na „Ty”. Krótko. Przykład: „Brakuje Ci 2 składników”.
