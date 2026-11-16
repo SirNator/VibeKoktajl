@@ -1,243 +1,273 @@
 # Szkic specyfikacji MVP: VibeKoktajl
-Szkic 1 · 16.11.2026 · Do akceptacji właściciela — to nie jest jeszcze specyfikacja.
-Źródła: `docs/brief.md`, `prototyp/index.html` (v8), `docs/plan-testu.md`, `docs/wnioski-z-testow.md`, `DESIGN.md` (v2), historia zmian prototypu w git.
+Szkic 2 · 16.11.2026 · Szkielet do akceptacji właściciela — pełna specyfikacja i karty funkcji powstaną po akceptacji.
+Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026.
 
-Oznaczenia:
-- **DO WERYFIKACJI** — luka: brak informacji w materiałach albo moje założenie, które musisz potwierdzić.
-- **[PROPOZYCJA]** — funkcja spoza briefu, zaproponowana przeze mnie; nie wchodzi do MVP bez Twojej decyzji.
-- Źródło przy funkcji: **brief**, **prototyp vN** (zmiana, którą zleciłeś w prototypie), **W1…** (wniosek z testów).
+Oznaczenia: **DO WERYFIKACJI** — luka do potwierdzenia · **[PROPOZYCJA]** — mój pomysł spoza briefu, poza MVP · **DEC** — Twoja decyzja · **A** — moje założenie do akceptacji · **N** — reguła, która zawsze musi być prawdziwa · **Q** — pytanie otwarte.
 
 ---
 
 ## 1. Aplikacja w jednym zdaniu
-VibeKoktajl pomaga osobie, która planuje spotkanie, dobrać drinki do okazji na podstawie tego, co ma w domowym barku, przeliczyć składniki na liczbę gości i od razu zobaczyć, co i ile trzeba dokupić.
+VibeKoktajl pomaga osobie, która planuje spotkanie, dobrać drinki do okazji na podstawie tego, co ma w domowym barku, przeliczyć składniki na liczbę gości i od razu zobaczyć, jakie konkretne produkty — premium albo tańsze dyskontowe — i w jakiej ilości trzeba dokupić.
 
 ---
 
 ## 2. Użytkownik
-**Główny użytkownik (brief §2):** osoba, która planuje menu drinków z wyprzedzeniem (np. na imprezę) i sprawdza, co może przygotować z tego, co ma, a czego musi dokupić.
+**Rola w MVP:** jedna — **użytkownik** (właściciel swojego barku).
+- Wiek ok. 30–50 lat (DEC-4).
+- Zna podstawowe drinki, szuka inspiracji i niestandardowych smaków.
+- Na spotkanie przygotowuje zwykle 1–2 rodzaje drinków; więcej, jeśli mają tę samą bazę i różnią się dodatkami.
+- Brakujące produkty kupuje osobiście w sklepie.
+- Korzysta z komputera i telefonu, z dostępem do internetu.
 
-**Co wiemy:**
-- Chce szybko i pewnie dobrać drinka do konkretnej okazji, bez szukania przepisów w internecie (brief §3).
-- Chce wiedzieć, jakich tańszych zamienników może użyć zamiast drogich produktów (brief §3).
-- Chce dopasować drinka do swojego gustu: mniej kwaśny, słabszy, bezalkoholowy (brief §3).
-- Korzysta z komputera, czasem z telefonu (brief §4).
-- Woli wybierać z przycisków i list niż wpisywać tekst (brief §4).
+**Rola techniczna poza aplikacją:** **właściciel treści** (Ty) — przygotowuje katalog produktów, rekomendacje premium/dyskont i przepisy w panelu bazy danych. Aplikacja nie ma ekranu administratora (A4).
 
-**Czego nie wiemy — DO WERYFIKACJI:**
-- wiek użytkowników i czy aplikacja ma być tylko dla pełnoletnich;
-- na ilu urządzeniach korzysta (jedno czy telefon i komputer) — od tego zależy, czy potrzebne jest konto i logowanie;
-- poziom znajomości drinków (początkujący czy znający klasyki);
-- ile drinków przygotowuje na jedno spotkanie (jeden czy całe menu);
-- co robi z listą brakujących składników (zakupy w sklepie, przez internet, przekazanie komuś).
+**Poza MVP:** drugi typ użytkownika — osoba komponująca drink od razu (brief §2).
 
-**Drugi typ użytkownika (brief §2):** osoba komponująca drinka od razu, z tego, co ma pod ręką — **poza zakresem MVP** (brief §4, „Poza prototypem”).
-
-**Testy:** wnioski w `docs/wnioski-z-testow.md` zawierają zmiany zlecone po testach, ale bez liczby testerów i przebiegu. Nie wiem, ilu testerów przeszło ścieżkę ani czy byli z grupy docelowej — **DO WERYFIKACJI**. Do tego czasu każde założenie z briefu traktuję jako niepotwierdzone.
+**Testy:** liczba testerów prototypu i przebieg testów nie są zapisane — **DO WERYFIKACJI** (Q6). Wpływ: założenia z briefu traktuję jako niepotwierdzone (R1).
 
 ---
 
 ## 3. Ograniczenia
 | Ograniczenie | Źródło | Status |
 |---|---|---|
-| Wybór głównie przyciskami i listami rozwijanymi, nie wpisywaniem tekstu (wyjątki: imię, własny opis okazji) | brief §4, prototyp v6 | potwierdzone |
-| Wygląd zgodny z `DESIGN.md` v2 (monochromatyczny, ciemny, styl „luksusowy”) | prototyp v8 | potwierdzone |
-| Język interfejsu: polski | prototyp | potwierdzone |
-| Działa na komputerze i w przeglądarce telefonu | brief §4 | potwierdzone |
-| Czas na pierwszą działającą wersję | — | **DO WERYFIKACJI** |
-| Narzędzie agenta programującego (Claude Code / Codex) | — | **DO WERYFIKACJI** |
-| Stos technologiczny i hosting | — | **DO WERYFIKACJI** (propozycja w sekcji 7) |
-| Treści o alkoholu: czy potrzebne jest potwierdzenie pełnoletności i informacja o odpowiedzialnym piciu | — | **DO WERYFIKACJI** — do sprawdzenia z prawnikiem; nie udzielam porad prawnych |
-| Źródło przepisów, katalogu produktów i opisów smaku (w prototypie wymyślone przeze mnie, marki fikcyjne) | prototyp | **DO WERYFIKACJI** — kto przygotuje i sprawdzi treści |
-| Zdjęcia drinków („estetyczne zdjęcia”, brief §4) — w prototypie zastąpione grafiką | brief §4 | **DO WERYFIKACJI** — skąd zdjęcia i na jakiej licencji |
-| Fonty z Google Fonts — bez internetu włączają się fonty zastępcze | DESIGN.md v2 | potwierdzone; sposób ładowania fontów rozstrzygnie plan techniczny |
-| Poziom ochrony danych | — | **DO WERYFIKACJI**: P0, jeśli dane zostają na urządzeniu bez kont; P1, jeśli są konta (imię, e-mail, zawartość barku) |
+| Komputer i telefon; PWA (ikona na ekranie głównym telefonu), nie natywna aplikacja | DEC-3 | potwierdzone |
+| Działa online; bez trybu offline | DEC-6 | potwierdzone |
+| Barek i imię zapisywane w bazie danych, dostępne na wszystkich urządzeniach użytkownika → potrzebne konta | DEC-2 | potwierdzone |
+| Bez weryfikacji wieku | DEC-4 | potwierdzone |
+| Prawdziwe produkty z markami i zdjęciami; rekomendacje premium i dyskontowe | DEC-5 | potwierdzone; źródła danych do sprawdzenia w Fazie A |
+| Wybór przyciskami i listami (wyjątki: imię, własny opis, dane logowania) | brief §5 | potwierdzone |
+| Wygląd według `DESIGN.md` v2; język polski | brief §5 | potwierdzone |
+| Poziom ochrony danych **P1**: konta, e-mail, imię, zawartość barku | sekcja 7 | do akceptacji |
+| Czas na pierwszą wersję | — | **DO WERYFIKACJI** (Q1) — zakres jest duży, patrz sekcja 7 |
+| Narzędzie agenta programującego | — | **DO WERYFIKACJI** (Q2) |
+| Warunki licencji zdjęć i danych z zewnętrznych baz; użycie nazw i zdjęć marek | DEC-5 | **DO WERYFIKACJI** — do sprawdzenia w aktualnych warunkach usług; przy wątpliwościach konsultacja z prawnikiem (R3) |
+| Darmowe plany usług (baza, hosting, API przepisów) i ich limity | — | **DO WERYFIKACJI** w Fazie A |
 
 ---
 
 ## 4. Zakres
-Kolumny czytaj niezależnie (wiersze nie są ze sobą powiązane).
-Funkcje oznaczone „prototyp vN” nie ma w briefie, ale dodałeś je sam podczas pracy nad prototypem — traktuję je jako Twoje decyzje, nie moje propozycje. Jeśli wolisz, przeniosę je do kolumny „Poza zakresem”.
-
 | W zakresie MVP | Poza zakresem | Propozycje agenta (do Twojej decyzji) |
 |---|---|---|
-| Ekran powitalny z imieniem użytkownika (prototyp v6) | Druga ścieżka: drink „od razu”, bez planowania zakupów (brief) | **Zapisywanie barku między wizytami** — bez tego po zamknięciu strony barek znika, a prawdziwy użytkownik musiałby go wpisywać od nowa. Brief wyłączał to tylko z prototypu. Rekomenduję: MVP. **DO WERYFIKACJI** |
-| Wirtualny barek: lista produktów w kategoriach (mocne alkohole, wino, piwo, inne), pojemność, stan (brief) | „Dopasowanie do jedzenia” jako działająca funkcja — przycisk widoczny, nieaktywny (brief) | **Zapamiętanie ustawień drinka** (smak, moc) między wizytami — brief wyłączał to z prototypu. Rekomenduję: Później. **DO WERYFIKACJI** |
-| Dodawanie produktu z list: kategoria → produkt → pojemność lub liczba sztuk (brief, prototyp v6–v7) | Historia zużycia produktów (brief) | **Odejmowanie zużytych ilości z barku po „Wybieram ten drink”** — brief przypisuje to „wersji docelowej”. Rekomenduję: MVP-2. **DO WERYFIKACJI** |
-| Usuwanie produktu z barku (prototyp v1) | Logowanie — wyłączone w briefie z prototypu; czy wraca w MVP, zależy od odpowiedzi o urządzeniach. **DO WERYFIKACJI** | **Logowanie i konto** — potrzebne tylko, jeśli użytkownik korzysta z kilku urządzeń. **DO WERYFIKACJI** |
-| Szczegóły produktu: marka, opis, cechy smaku, pasujące drinki (prototyp v2) | [PROPOZYCJA] Menu na spotkanie: kilka drinków naraz i wspólna lista zakupów | **Treści startowe** (przepisy, katalog) jako stały zestaw przygotowany przed startem, bez panelu administratora. Rekomenduję: MVP. **DO WERYFIKACJI** |
-| Wybór okazji: gotowe okazje albo własny opis sytuacji (brief, prototyp v6) | [PROPOZYCJA] Lista zakupów do skopiowania, wydruku lub wysłania na telefon | **Dopasowanie własnego opisu sytuacji** — prostą regułą słów kluczowych (jak w prototypie), a nie modelem AI: taniej i łatwiej sprawdzić. Rekomenduję: reguła w MVP, AI Później. **DO WERYFIKACJI** |
-| Szczegóły: liczba osób 1–10, profil smaku, moc z opisami (prototyp v3, v6) | [PROPOZYCJA] Więcej niż jeden drink na osobę | **Potwierdzenie pełnoletności** przy pierwszym wejściu. **DO WERYFIKACJI** z prawnikiem |
-| Baza drinka (opcjonalna) wybierana spośród alkoholi z barku (prototyp v3, W1) | [PROPOZYCJA] Sprawdzanie, czy wystarczy sztuk (limonek, pomarańczy) | |
-| Lista propozycji z oznaczeniem brakujących składników i „za mało” na podaną liczbę osób (brief, prototyp v6) | [PROPOZYCJA] Dodawanie własnego produktu spoza katalogu | |
-| Szczegóły drinka: Produkty Premium, Produkty Dyskontowe, Zamienniki Produktów; przygotowanie krok po kroku (brief, prototyp v4, v7) | [PROPOZYCJA] Ceny produktów i koszt drinka | |
-| Dostosowanie smaku (kwaśność, słodycz) i mocy; propozycja zamiennika bezalkoholowego (brief) | [PROPOZYCJA] Ulubione drinki | |
-| „Wybieram ten drink” kończy ścieżkę i pokazuje listę rzeczy do kupienia (brief, prototyp v6) | [PROPOZYCJA] Skanowanie kodów kreskowych przy dodawaniu do barku | |
-| Zapamiętanie zmian smaku i mocy w ramach jednej wizyty (brief) | [PROPOZYCJA] Przypomnienie o kończącym się produkcie | |
-| | Panel administratora do edycji przepisów i katalogu | |
+| Konto: rejestracja, logowanie, wylogowanie (DEC-2) | Druga ścieżka: drink „od razu” (brief) | **Wybór 1–2 drinków na jedno spotkanie i wspólna lista zakupów** — wynika z Twojej odpowiedzi o 1–2 rodzajach. **DO WERYFIKACJI** (Q4) |
+| Powitanie z imieniem zapisanym w profilu (brief §5) | Historia zużycia produktów (brief) | **Odejmowanie zużytych ilości z barku po „Wybieram ten drink”** — brief wymienia to jako cel wersji docelowej. **DO WERYFIKACJI** (Q5) |
+| Barek zapisany w bazie: lista w kategoriach, marka, pojemność/sztuki, stan (brief, DEC-2) | Zapamiętywanie ustawień drinka między wizytami (brief) | Usunięcie konta i danych — wymagane przy kontach (P1); rekomenduję MVP-2 |
+| „Dodaj do barku” rozwijający formularz: kategoria → produkt → pojemność/sztuki (brief) | „Dopasowanie do jedzenia” jako działająca funkcja; przycisk widoczny, nieaktywny (brief) | Własny opis okazji dopasowany regułą słów kluczowych, bez modelu AI — taniej i łatwiej sprawdzić (A6) |
+| Usuwanie produktu z barku (brief) | Tryb offline (DEC-6) | |
+| Szczegóły produktu: zdjęcie, marka, opis, cechy smaku, pasujące drinki (brief) | Ekran administratora w aplikacji (A4) | |
+| Katalog prawdziwych produktów ze zdjęciami z zewnętrznej bazy (DEC-5) | [PROPOZYCJA] Lista zakupów do wysłania na telefon lub wydruku | |
+| Rekomendacje premium i dyskontowe dla każdego rodzaju składnika, z siecią sklepów (DEC-5) | [PROPOZYCJA] Ceny produktów i koszt drinka | |
+| Okazja: gotowe okazje i własny opis (brief) | [PROPOZYCJA] Sprawdzanie, czy wystarczy sztuk (limonek) | |
+| Liczba osób 1–10 z przeliczaniem ilości (brief) | [PROPOZYCJA] Dodawanie własnego produktu spoza katalogu | |
+| Profil smaku; moc z opisami poziomów (brief) | [PROPOZYCJA] Ulubione drinki | |
+| Baza drinka opcjonalna, z alkoholi w barku (brief, W1) | [PROPOZYCJA] Skanowanie kodów kreskowych przy dodawaniu | |
+| Propozycje z oznaczeniem „brakuje” i „za mało” (brief) | [PROPOZYCJA] Przypomnienie o kończącym się produkcie | |
+| Szczegóły drinka: Produkty Premium, Produkty Dyskontowe, Zamienniki Produktów, przygotowanie (brief) | [PROPOZYCJA] Generowanie przepisów przez model AI | |
+| Dopasowanie smaku i mocy, zamiennik bezalkoholowy; pamiętane w ramach wizyty (brief) | | |
+| „Wybieram ten drink” i lista rzeczy do kupienia (brief) | | |
+| Instalacja na telefonie jako PWA (DEC-3) | | |
 
 ---
 
 ## 5. Ekrany w kolejności głównej ścieżki
-**Główna ścieżka:** osoba planująca spotkanie → przedstawia się → sprawdza i uzupełnia barek → wybiera okazję, liczbę osób i preferencje → przegląda propozycje → otwiera szczegóły drinka i dopasowuje go → wybiera drinka i dostaje listę rzeczy do kupienia.
+**Główna ścieżka:** użytkownik → loguje się → przedstawia się (pierwsze wejście) → sprawdza i uzupełnia barek → wybiera okazję, liczbę osób i preferencje → przegląda propozycje → dopasowuje drinka → wybiera go i dostaje listę zakupów z konkretnymi produktami.
 
-| Kolejność | ID | Ekran | Z prototypu | Rola w ścieżce |
+| Kolejność | ID | Ekran | Z prototypu | Funkcje |
 |---|---|---|---|---|
-| 1 | E1 | Powitanie | `#start`, bez zmian | podanie imienia, wejście do aplikacji |
-| — | E0 | Logowanie / pełnoletność | nowy | **DO WERYFIKACJI** — tylko jeśli MVP ma konta albo potwierdzenie wieku |
-| 2 | E2 | Barek (z formularzem „Dodaj do barku”) | `#barek`, bez zmian | przegląd i uzupełnienie produktów |
-| 2a | E3 | Szczegóły produktu | `#produkt/…`, bez zmian | boczna ścieżka z barku: opis i cechy smaku |
-| 3 | E4 | Okazja | `#okazja`, bez zmian | okazja lub opis, liczba osób, smak, moc, baza |
-| 4 | E5 | Propozycje | `#propozycje`, bez zmian | karty drinków z brakami |
-| 5 | E6 | Szczegóły drinka | `#drink/…`, bez zmian | składniki (3 zakładki), przygotowanie, dopasowanie |
-| 6 | E7 | Wybrano drink | `#koniec`, bez zmian | potwierdzenie i lista rzeczy do kupienia |
-
-Ekran `#mapa` z prototypu służy tylko do testów — nie przechodzi do aplikacji.
+| 1 | E0 | Logowanie i rejestracja | nowy (DEC-2) | F01 |
+| 2 | E1 | Powitanie (imię przy pierwszym wejściu, potem „Cześć, …!”) | zmieniony: imię zapisane w profilu | F02 |
+| 3 | E2 | Barek z formularzem „Dodaj do barku” | bez zmian | F05, F06 |
+| 3a | E3 | Szczegóły produktu (ze zdjęciem) | zmieniony: prawdziwe produkty | F07 |
+| 4 | E4 | Okazja | bez zmian | F08 |
+| 5 | E5 | Propozycje | bez zmian | F09 |
+| 6 | E6 | Szczegóły drinka | zmieniony: konkretne produkty w zakładkach | F10, F11 |
+| 7 | E7 | Wybrano drink i lista zakupów | zmieniony: konkretne produkty i sieć sklepów | F12 |
+| — | E8 | Konto: wylogowanie, usunięcie konta | nowy (P1) | F01, F14 |
 
 ---
 
 ## 6. Historyjki użytkownika
-Każda historyjka ma kryteria akceptacji w formie „Gdy…, to…” i linię **Sprawdzam** — co właściciel sprawdza ręcznie w przeglądarce.
+Kryteria w formie „Gdy…, to…”; linia **Sprawdzam** to krok ręcznego sprawdzenia. Pełne kryteria z wartościami granicznymi i błędami trafią do kart funkcji.
 
-### HU1 · Powitanie (E1)
-Jako osoba planująca spotkanie chcę się przedstawić, żeby aplikacja zwracała się do mnie po imieniu.
-- Gdy wpiszę „Ania” i kliknę „Zaczynamy”, to widzę „Cześć, Ania!”, a w nagłówku kolejnych ekranów „Cześć, Ania!”.
-- Gdy kliknę „Zaczynamy” z pustym polem albo samymi spacjami, to widzę komunikat błędu przy polu i zostaję na ekranie.
-- Gdy wpiszę imię dłuższe niż 30 znaków, to pole nie przyjmuje 31. znaku.
-- Gdy wrócę do aplikacji następnego dnia, to [**DO WERYFIKACJI**: imię jest zapamiętane / trzeba je podać ponownie].
+**HU0 · Konto (E0, E8)** — Jako użytkownik chcę mieć konto, żeby mój barek był na komputerze i telefonie.
+- Gdy zarejestruję się e-mailem i hasłem (A1), to trafiam na ekran powitania.
+- Gdy zaloguję się na drugim urządzeniu, to widzę ten sam barek.
+- Gdy zaloguje się inna osoba, to nie widzi mojego barku ani imienia (N1).
+- **Sprawdzam:** zakładam konto A na komputerze, dodaję produkt, loguję się na telefonie — produkt jest; konto B go nie widzi.
 
-**Sprawdzam:** wpisuję puste imię, potem „Ania”, przechodzę do barku i widzę powitanie w nagłówku.
+**HU1 · Powitanie (E1)** — Jako użytkownik chcę, żeby aplikacja zwracała się do mnie po imieniu.
+- Gdy przy pierwszym wejściu wpiszę „Ania”, to widzę „Cześć, Ania!”, a imię jest w nagłówku.
+- Gdy zostawię pole puste, to widzę komunikat błędu i zostaję na ekranie; imię ma najwyżej 30 znaków (A2).
+- Gdy wrócę następnego dnia, to aplikacja pamięta imię.
+- **Sprawdzam:** podaję imię, wylogowuję się, loguję ponownie — imię jest.
 
-### HU2 · Przegląd barku (E2)
-Jako użytkownik chcę zobaczyć, co mam w domu, pogrupowane w kategorie, żeby wiedzieć, z czego mogę robić drinki.
-- Gdy otworzę barek, to produkty są w czterech kategoriach (mocne alkohole, wino, piwo, inne), a przy każdym widzę nazwę z marką, pojemność (np. „700 ml”) lub liczbę sztuk (np. „6 szt.”) oraz stan w procentach.
-- Gdy produkt ma stan poniżej 40%, to pasek stanu ma kolor ostrzeżenia.
-- Gdy barek jest pusty, to widzę komunikat „Nie masz jeszcze produktów” z instrukcją, jak dodać pierwszy.
+**HU2 · Barek (E2)** — Jako użytkownik chcę widzieć, co mam, pogrupowane w kategorie.
+- Gdy otworzę barek, to przy każdym produkcie widzę nazwę z marką, pojemność (np. „700 ml”) lub sztuki (np. „6 szt.”) i stan.
+- Gdy zamknę aplikację i otworzę ją ponownie, to barek jest taki sam (DEC-2).
+- Gdy barek jest pusty, to widzę komunikat z instrukcją, jak dodać produkt.
+- **Sprawdzam:** dodaję produkt, zamykam przeglądarkę, otwieram — produkt jest.
 
-**Sprawdzam:** otwieram barek, usuwam wszystkie produkty i widzę stan pusty.
+**HU3 · Dodanie produktu (E2)** — Jako użytkownik chcę dodać produkt z listy, bez wpisywania.
+- Gdy kliknę „Dodaj do barku”, to pojawiają się pola: kategoria, produkt, pojemność lub ilość.
+- Gdy wybiorę produkt, to lista pokazuje prawdziwe produkty z marką; produkty, które już mam, są wyszarzone.
+- Gdy nie wybiorę produktu, to widzę „Wybierz kategorię i produkt z listy”.
+- Gdy zapis się nie uda (brak sieci), to widzę „Nie udało się dodać produktu. Spróbuj ponownie”, a wybór zostaje w formularzu.
+- **Sprawdzam:** dodaję ciemny rum 1 l i 6 limonek.
 
-### HU3 · Dodanie produktu (E2)
-Jako użytkownik chcę dodać produkt z list, bez wpisywania, żeby szybko uzupełnić barek.
-- Gdy kliknę „Dodaj do barku”, to dopiero wtedy pojawiają się pola: kategoria, produkt, pojemność lub ilość.
-- Gdy wybiorę alkohol, to pole „Pojemność” proponuje wartości dla kategorii (dla mocnych alkoholi: 200 ml, 500 ml, 700 ml, 1 l), a dla limonek pole „Ilość” od 1 do 20 szt.
-- Gdy kliknę „Dodaj produkt” bez wybrania kategorii lub produktu, to widzę komunikat „Wybierz kategorię i produkt z listy”.
-- Gdy produkt już jest w barku, to na liście jest wyszarzony z dopiskiem „(już w barku)”.
-- Gdy dodam produkt, to formularz się zamyka, a produkt jest na liście oznaczony jako „nowy”.
-- Gdy zapis się nie uda, to [**DO WERYFIKACJI** — zależy od sposobu zapisu: komunikat i wybór zostaje w formularzu].
+**HU4 · Usunięcie produktu (E2)** — Jako użytkownik chcę usunąć produkt, którego już nie mam.
+- Gdy kliknę „✕”, to produkt znika z barku na wszystkich urządzeniach.
+- Gdy usunę alkohol wybrany jako baza, to wybór bazy wraca do „Bez bazy”.
+- **Sprawdzam:** usuwam gin na komputerze, odświeżam telefon — ginu nie ma.
 
-**Sprawdzam:** dodaję ciemny rum 1 l i 6 limonek; oba są na liście z właściwą pojemnością i ilością.
+**HU5 · Szczegóły produktu (E3)** — Jako użytkownik chcę poznać charakter produktu.
+- Gdy kliknę produkt, to widzę zdjęcie, nazwę z marką, opis, cechy smaku, pojemność, moc, pochodzenie, stan i pasujące drinki.
+- Gdy produkt nie ma zdjęcia w źródle, to widzę grafikę zastępczą (A9).
+- Przy zdjęciu z zewnętrznej bazy widać podpis ze źródłem (A9).
+- **Sprawdzam:** otwieram produkt z barku i przechodzę do pasującego drinka.
 
-### HU4 · Usunięcie produktu (E2)
-Jako użytkownik chcę usunąć produkt, którego już nie mam.
-- Gdy kliknę „✕” przy produkcie, to produkt znika z listy i widzę komunikat „Usunięto: …”.
-- Gdy usunę alkohol wybrany wcześniej jako baza drinka, to wybór bazy wraca do „Bez bazy”.
-- Gdy kliknę „✕” przez pomyłkę, to [**DO WERYFIKACJI**: usunięcie bez pytania jak w prototypie / potwierdzenie / „Cofnij”].
+**HU6 · Okazja (E4)** — Jako użytkownik chcę wybrać okazję albo opisać ją po swojemu.
+- Gdy kliknę „Letni wieczór”, to przycisk jest zaznaczony; drugie kliknięcie odznacza.
+- Gdy wpiszę „wieczór filmowy ze Star Wars” bez wyboru okazji, to dostaję propozycje na wieczór filmowy (A6).
+- Gdy opis nie pasuje do żadnej okazji, to widzę wszystkie drinki z informacją, że nie rozpoznano okazji (A7).
+- Gdy nie wybiorę niczego, to widzę komunikat nad przyciskiem „Pokaż propozycje drinków”.
+- **Sprawdzam:** opisuję wieczór filmowy i dostaję pasujące drinki.
 
-**Sprawdzam:** usuwam gin, wchodzę na ekran Okazja i gina nie ma na liście baz.
+**HU7 · Liczba osób (E4–E7)** — Jako osoba planująca spotkanie chcę wiedzieć, ile czego potrzebuję.
+- Gdy ustawię 1 osobę, to „−” jest nieaktywny; przy 10 osobach nieaktywny jest „+”.
+- Gdy ustawię 6 osób, to ilości są na 6 drinków (1 drink na osobę, A3).
+- Gdy mam 330 ml, a potrzeba 600 ml, to składnik jest oznaczony „za mało: potrzebujesz 600 ml, masz ok. 330 ml”.
+- **Sprawdzam:** 6 osób, drink z ginger beer — widzę ilości na 6 drinków i ostrzeżenie.
 
-### HU5 · Szczegóły produktu (E3)
-Jako użytkownik chcę poznać charakter produktu, żeby wiedzieć, do czego pasuje.
-- Gdy kliknę produkt w barku, to widzę: kategorię, nazwę z marką, opis, cechy smaku, pojemność lub ilość, moc, pochodzenie, stan i listę pasujących drinków.
-- Gdy kliknę pasujący drink, to otwierają się jego szczegóły (E6).
-- Gdy otworzę adres nieistniejącego produktu, to widzę „Nie znaleziono produktu” i przycisk powrotu do barku.
+**HU8 · Baza drinka (E4)** — Jako użytkownik chcę opcjonalnie wskazać alkohol z barku jako bazę.
+- Gdy otworzę pole, to widzę znacznik „opcjonalnie” i tylko alkohole z mojego barku, z liczbą pasujących drinków.
+- Gdy dodam do barku nowy alkohol, to od razu mogę go wybrać jako bazę (W1).
+- Gdy dla bazy nie ma przepisów, to widzę „Nie mamy jeszcze przepisów na bazie: …”.
+- **Sprawdzam:** dodaję ciemny rum, wybieram go jako bazę i widzę drinki z ciemnym rumem.
 
-**Sprawdzam:** otwieram „Gin Lubuski”, widzę cechy smaku i przechodzę do Gin & Tonic.
+**HU9 · Propozycje (E5)** — Jako użytkownik chcę zobaczyć pasujące drinki i to, czego mi brakuje.
+- Gdy otworzę propozycje, to każda karta ma zdjęcie, nazwę, opis, sposób podania i składniki oznaczone „✓”, „za mało” albo „brakuje”.
+- Wyżej są drinki, do których brakuje mniej składników.
+- **Sprawdzam:** „Letni wieczór” — drink z pełnym zestawem jest wyżej niż drink z brakami.
 
-### HU6 · Wybór okazji (E4)
-Jako użytkownik chcę wybrać gotową okazję albo opisać ją po swojemu, żeby dostać pasujące drinki.
-- Gdy kliknę okazję „Letni wieczór”, to przycisk jest zaznaczony; drugie kliknięcie odznacza go.
-- Gdy wpiszę „wieczór filmowy ze Star Wars, popcorn” bez wybrania okazji, to propozycje odpowiadają okazji „Wieczór filmowy”.
-- Gdy nie wybiorę okazji, opisu, smaku ani bazy i kliknę „Pokaż propozycje drinków”, to widzę komunikat „Wybierz okazję albo opisz sytuację własnymi słowami” nad przyciskiem.
-- Gdy własny opis nie pasuje do żadnej okazji, to [**DO WERYFIKACJI**: pokazujemy wszystkie drinki z informacją / prosimy o wybór okazji].
-- Przycisk „Dopasowanie do jedzenia” po kliknięciu pokazuje „Ta funkcja nie jest jeszcze dostępna” [**DO WERYFIKACJI**: czy w ogóle ma być widoczny w MVP].
+**HU10 · Szczegóły drinka (E6)** — Jako użytkownik chcę wiedzieć, jakie konkretne produkty kupić.
+- Gdy otworzę „Produkty Premium”, to przy każdym składniku widzę konkretny produkt z marką i zdjęciem.
+- Gdy otworzę „Produkty Dyskontowe”, to widzę tańsze odpowiedniki z siecią sklepów (np. „rum marki własnej — Lidl”).
+- Gdy rodzaj składnika nie ma rekomendacji dyskontowej, to widzę „Brak tańszego odpowiednika”.
+- Gdy otworzę „Zamienniki Produktów”, to przy rzadkim składniku widzę alternatywę z alkoholem i bez.
+- **Sprawdzam:** w drinku z rumem porównuję zakładki premium i dyskontową.
 
-**Sprawdzam:** wpisuję opis o Star Wars i widzę propozycje na wieczór filmowy.
+**HU11 · Dopasowanie smaku i mocy (E6)** — Jako użytkownik chcę zmienić drinka pod siebie.
+- Gdy zmniejszę kwaśność o 1 stopień, to ilość składników kwaśnych spada o 25% (A8).
+- Gdy zmniejszę moc poniżej domyślnej, to widzę propozycję zamiennika bezalkoholowego.
+- Gdy wrócę do drinka w tej samej wizycie, to ustawienia są zachowane; po wylogowaniu wracają domyślne (A5).
+- **Sprawdzam:** zmniejszam kwaśność i widzę mniejszą ilość soku z limonki.
 
-### HU7 · Liczba osób i przeliczenie składników (E4, E5, E6)
-Jako osoba planująca spotkanie chcę podać liczbę gości, żeby wiedzieć, ile czego potrzebuję.
-- Gdy ustawię 1 osobę, to przycisk „−” jest nieaktywny; gdy 10 osób, to nieaktywny jest „+”.
-- Gdy ustawię 6 osób i otworzę Dark ’n’ Stormy, to składniki są podane na 6 drinków (np. „360 ml ciemnego rumu”, „Ćwiartka limonki × 6”).
-- Gdy mam 330 ml ginger beer, a potrzeba 600 ml, to składnik jest oznaczony „za mało” z informacją „potrzebujesz 600 ml, masz ok. 330 ml”.
-- Gdy mam dokładnie tyle, ile potrzeba, to składnik nie jest oznaczony jako brakujący.
-- Przyjęcie: 1 drink na osobę [**DO WERYFIKACJI**].
-
-**Sprawdzam:** ustawiam 6 osób, otwieram Dark ’n’ Stormy i widzę ilości na 6 drinków i ostrzeżenie przy ginger beer.
-
-### HU8 · Baza drinka (E4)
-Jako użytkownik chcę opcjonalnie wskazać alkohol z mojego barku, na którym ma być oparty drink.
-- Gdy otworzę pole „Baza drinka”, to widzę znacznik „opcjonalnie” i tylko alkohole, które są w moim barku, z liczbą pasujących drinków.
-- Gdy dodam do barku ciemny rum, to od razu mogę go wybrać jako bazę (W1).
-- Gdy wybiorę bazę bez pasujących przepisów, to widzę komunikat „Nie mamy jeszcze przepisów na bazie: …”.
-- Gdy baza nie pasuje do pozostałych kryteriów, to widzę wszystkie drinki na tej bazie z wyjaśnieniem.
-
-**Sprawdzam:** dodaję ciemny rum, wybieram go jako bazę i widzę Dark ’n’ Stormy.
-
-### HU9 · Lista propozycji (E5)
-Jako użytkownik chcę zobaczyć pasujące drinki i od razu wiedzieć, czego mi brakuje.
-- Gdy otworzę propozycje, to każda karta ma zdjęcie, nazwę, opis, sposób podania i składniki oznaczone: „✓”, „za mało” albo „brakuje”.
-- Gdy dwa drinki pasują, to wyżej jest ten, do którego brakuje mniej składników.
-- Gdy wejdę na ekran bez wybrania okazji, to widzę zachętę „Wybierz okazję” z przyciskiem.
-- Podczas dobierania widzę stan ładowania krótszy niż 1 sekunda.
-
-**Sprawdzam:** wybieram „Letni wieczór”, Mojito jest wyżej niż drink z brakami.
-
-### HU10 · Szczegóły drinka i wersje składników (E6)
-Jako użytkownik chcę porównać wersję premium, tańszą i zamienniki, żeby nie kupować drogiego produktu na jeden raz.
-- Gdy otworzę drinka, to widzę trzy zakładki: „Produkty Premium”, „Produkty Dyskontowe”, „Zamienniki Produktów”; domyślnie aktywna jest pierwsza.
-- Gdy wybiorę „Zamienniki Produktów” w Margaricie, to przy Triple Sec widzę alternatywę z alkoholem i bez alkoholu.
-- Gdy przejdę do innego drinka i wrócę, to wybrana zakładka zostaje zapamiętana na czas wizyty.
-
-**Sprawdzam:** otwieram Old Fashioned → Zamienniki Produktów i widzę zamiennik dla angostury.
-
-### HU11 · Dopasowanie smaku i mocy (E6)
-Jako użytkownik chcę zmienić drinka pod siebie, np. mniej kwaśny lub słabszy.
-- Gdy przesunę suwak kwaśności z 3 na 1, to etykieta pokazuje „Kwaśność: 1/5”.
-- Gdy zmniejszę moc poniżej domyślnej, to widzę propozycję zamiennika bezalkoholowego z opisem.
-- Gdy kliknę „Użyj zamiennika”, to moc spada do 0%, a ja widzę komunikat z nazwą zamiennika.
-- Gdy wrócę do tego drinka w tej samej wizycie, to moje ustawienia są zachowane (brief).
-- Zmiana suwaka zmienia [**DO WERYFIKACJI**: tylko etykietę, jak w prototypie / także ilości składników].
-
-**Sprawdzam:** w Mojito zmniejszam kwaśność i moc, wracam do listy i z powrotem — ustawienia zostały.
-
-### HU12 · Wybór drinka i lista zakupów (E7)
-Jako osoba planująca spotkanie chcę zakończyć wybór i wiedzieć, co kupić.
-- Gdy kliknę „Wybieram ten drink”, to widzę „Wybrano: [nazwa]” i liczbę osób.
-- Gdy czegoś brakuje, to widzę listę „Do kupienia przed imprezą” z ilościami na podaną liczbę osób.
+**HU12 · Wybór drinka i lista zakupów (E7)** — Jako osoba planująca spotkanie chcę wiedzieć, co kupić w sklepie.
+- Gdy kliknę „Wybieram ten drink”, to widzę listę brakujących składników z ilościami i konkretnym produktem (premium albo dyskontowym — ten, który wybrałem w zakładce).
 - Gdy niczego nie brakuje, to widzę „Masz wszystko, co potrzeba”.
-- Gdy wybiorę drink, to stan barku [**DO WERYFIKACJI**: nie zmienia się / zmniejsza się o zużyte ilości].
+- Stan barku po wyborze: **DO WERYFIKACJI** (Q5).
+- **Sprawdzam:** wybieram drink na 6 osób i widzę listę zakupów z ilościami i sklepem.
 
-**Sprawdzam:** wybieram Dark ’n’ Stormy na 6 osób i widzę ginger beer na liście zakupów z ilością.
+**HU13 · Instalacja na telefonie (PWA)** — Jako użytkownik chcę mieć ikonę aplikacji na telefonie.
+- Gdy otworzę aplikację w przeglądarce telefonu, to mogę dodać ją do ekranu głównego; ikona ma nazwę VibeKoktajl.
+- Gdy uruchomię ją z ikony, to otwiera się bez paska adresu, z ekranem startowym w kolorach z `DESIGN.md`.
+- Gdy nie ma internetu, to widzę „Brak połączenia z internetem. VibeKoktajl działa online.” (A10).
+- **Sprawdzam:** instaluję na Androidzie i iPhonie, uruchamiam z ikony i w trybie samolotowym.
 
-### HU13 · Barek zostaje między wizytami (wszystkie ekrany) — **DO WERYFIKACJI**
-Jako użytkownik chcę, żeby barek był zapisany, gdy wrócę do aplikacji.
-- Gdy dodam produkt, zamknę przeglądarkę i otworzę aplikację ponownie, to produkt nadal jest w barku.
-- Gdy [jeśli będą konta] zaloguję się na drugim urządzeniu, to widzę ten sam barek.
-- Gdy [jeśli będą konta] zaloguje się inna osoba, to nie widzi mojego barku ani imienia.
-
-**Sprawdzam:** dodaję produkt, zamykam przeglądarkę, otwieram ponownie — produkt jest.
+**HU14 · Usunięcie konta (E8)** — Jako użytkownik chcę usunąć konto i swoje dane.
+- Gdy potwierdzę usunięcie, to konto, imię i barek znikają naprawdę, a ja jestem wylogowany (N4).
+- **Sprawdzam:** usuwam konto testowe i nie mogę się na nie zalogować.
 
 ---
 
-## 7. Luki DO WERYFIKACJI i kierunek budowy (wstępnie)
-### Luki
-| ID | Luka | Co blokuje | Kto odpowie |
-|---|---|---|---|
-| Q1 | Na ilu urządzeniach korzysta użytkownik (jedno czy kilka) | kierunek techniczny, HU13, logowanie, poziom ochrony danych | właściciel |
-| Q2 | Czas na pierwszą działającą wersję | liczba funkcji w MVP | właściciel |
-| Q3 | Narzędzie agenta programującego (Claude Code / Codex) | ustawienia poziomów rozumowania | właściciel |
-| Q4 | Wiek użytkowników; potwierdzenie pełnoletności i komunikaty o alkoholu | E0, wymagania prawne | właściciel + prawnik |
-| Q5 | Kto przygotuje i sprawdzi przepisy, katalog i opisy smaku (w prototypie są wymyślone) | dane startowe | właściciel |
-| Q6 | Skąd zdjęcia drinków i na jakiej licencji | E5, E6 | właściciel |
-| Q7 | Czy „Wybieram ten drink” odejmuje zużyte ilości z barku w MVP | HU12 | właściciel |
-| Q8 | Liczba testerów i ich przebieg — brak liczb w `docs/wnioski-z-testow.md` | sekcja „Co pokazały testy” | właściciel |
-| Q9 | 1 drink na osobę czy więcej | HU7 | właściciel |
-| Q10 | Usuwanie produktu z potwierdzeniem / „Cofnij” | HU4 | właściciel (mogę zaproponować) |
-| Q11 | Czy suwaki smaku zmieniają ilości składników | HU11 | właściciel |
-| Q12 | Co z własnym opisem, który nie pasuje do żadnej okazji | HU6 | właściciel (mogę zaproponować) |
+## 7. Luki, decyzje, kierunek i plan budowy
+### Model danych (skrót)
+| Encja | Pola | Należy do |
+|---|---|---|
+| Konto | e-mail, hasło (obsługuje usługa logowania) | użytkownik |
+| Profil | imię (do 30 znaków) | użytkownik |
+| Rodzaj składnika | nazwa (np. „Biały rum”), kategoria, jednostka (ml / szt.), rekomendacja premium → Produkt, rekomendacja dyskontowa → Produkt, zamiennik z alkoholem, zamiennik bez alkoholu | właściciel treści |
+| Produkt (katalog) | nazwa, marka, rodzaj składnika, kategoria, pojemność, moc, pochodzenie, opis, cechy smaku, zdjęcie, źródło zdjęcia, kod kreskowy, sieć sklepów (przy dyskontowych) | właściciel treści |
+| Pozycja w barku | użytkownik, produkt, pojemność lub liczba sztuk, stan % | użytkownik |
+| Przepis | nazwa, opis, sposób podania, okazje, profil smaku, moc, kroki, zdjęcie, zamiennik bezalkoholowy | właściciel treści |
+| Składnik przepisu | przepis, rodzaj składnika, ilość na 1 drink, jednostka, rola smakowa (kwaśny / słodki / baza / dodatek) | właściciel treści |
+| Okazja | nazwa, słowa kluczowe do własnego opisu | właściciel treści |
 
-### Kierunek budowy (propozycja do potwierdzenia)
-- **Jeśli użytkownik korzysta z jednego urządzenia:** aplikacja działająca w przeglądarce, z barkiem zapisanym na urządzeniu, bez kont i bez bazy na serwerze. Najprostsza i najtańsza; poziom ochrony **P0**. Skutek uboczny: barek nie przeniesie się na inne urządzenie, a wyczyszczenie danych przeglądarki go usuwa.
-- **Jeśli użytkownik korzysta z kilku urządzeń:** aplikacja webowa z logowaniem jako usługą i bazą danych (np. Supabase), kod w repozytorium (np. GitHub), hosting (np. Vercel), na darmowych planach; poziom **P1** (imię, e-mail, zawartość barku). Skutek uboczny: więcej pracy (logowanie, reguły dostępu, test dwóch kont) i obowiązki przy danych osobowych.
-- Przepisy i katalog jako dane startowe przygotowane przed budową, bez panelu administratora.
-- Własny opis okazji dopasowywany regułą słów kluczowych, bez modelu AI.
-- Plan budowy (fazy, karty funkcji, kolejność) przygotuję po Twoich odpowiedziach, razem z pełną specyfikacją.
+### Funkcje
+| ID | Funkcja | Priorytet | Złożoność → poziom | Zależy od |
+|---|---|---|---|---|
+| F00 | Fundament i zabezpieczenia (szkielet, `DESIGN.md` w stylach, dane startowe, testy, `.env`) | MVP-1 | wysoka → Wysoki | — |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | wysoka → Wysoki (logowanie, dane osobowe) | F00 |
+| F02 | Powitanie i imię w profilu | MVP-1 | wysoka → Wysoki (pierwszy zapis danych osobowych) | F01 |
+| F03 | Katalog produktów z zewnętrznej bazy, zdjęcia, rekomendacje premium/dyskont | MVP-1 | wysoka → Wysoki (usługa zewnętrzna) | F00 |
+| F04 | Przepisy, okazje i zamienniki w bazie | MVP-1 | średnia → Średni (treści bez danych osobowych) | F03 |
+| F05 | Barek: przegląd i usuwanie | MVP-1 | wysoka → Wysoki (reguły dostępu, test dwóch kont) | F01, F03 |
+| F06 | Dodawanie produktu do barku | MVP-1 | średnia → Średni | F05 |
+| F07 | Szczegóły produktu | MVP-2 | niska → Średni | F03, F05 |
+| F08 | Ekran okazji i dobór propozycji (okazja, opis, osoby, smak, moc, baza) | MVP-1 | wysoka → Wysoki (wiele przypadków brzegowych) | F04, F05 |
+| F09 | Propozycje z brakami i przeliczeniem ilości | MVP-1 | średnia → Średni | F08 |
+| F10 | Szczegóły drinka: zakładki produktów, przygotowanie | MVP-1 | średnia → Średni | F09 |
+| F11 | Dopasowanie smaku i mocy, zamiennik bezalkoholowy | MVP-2 | średnia → Średni | F10 |
+| F12 | Wybór drinka i lista zakupów | MVP-1 | niska → Średni | F10 |
+| F13 | Instalacja jako PWA | MVP-2 | średnia → Średni | F00 |
+| F14 | Usunięcie konta i danych | MVP-2 | wysoka → Wysoki (dane osobowe) | F01, F05 |
+
+### Decyzje (Twoje, 16.11.2026)
+- DEC-1: Funkcje dodane w prototypie v2–v8 wchodzą do MVP; brief uzupełniony (wersja 2).
+- DEC-2: Barek i imię zapisywane w bazie danych, wspólne dla komputera i telefonu → konta użytkowników.
+- DEC-3: PWA zamiast natywnej aplikacji mobilnej.
+- DEC-4: Bez weryfikacji wieku; użytkownicy 30–50 lat.
+- DEC-5: Prawdziwe produkty z markami i zdjęciami; rekomendacja premium i dyskontowa dla rodzaju składnika. Zmienia zasadę z prototypu „bez nazw istniejących firm”.
+- DEC-6: Aplikacja działa online; bez trybu offline.
+
+### Założenia do akceptacji
+- A1: Logowanie e-mailem i hasłem przez usługę logowania (bez logowania przez Google/Apple w MVP).
+- A2: Imię ma 1–30 znaków; spacje na początku i końcu są usuwane.
+- A3: 1 drink na osobę; liczba osób 1–10.
+- A4: Katalog, rekomendacje, przepisy i okazje uzupełniasz Ty w panelu bazy danych; bez ekranu administratora w aplikacji.
+- A5: Ustawienia smaku i mocy pamiętane w ramach wizyty (do wylogowania lub zamknięcia aplikacji), zgodnie z briefem.
+- A6: Własny opis okazji dopasowywany regułą słów kluczowych przypisanych do okazji, bez modelu AI.
+- A7: Opis bez rozpoznanej okazji → wszystkie drinki pasujące do pozostałych kryteriów, z informacją.
+- A8: Suwak kwaśności i słodyczy zmienia ilość składników z daną rolą smakową o 25% na stopień; suwak mocy — ilość alkoholi.
+- A9: Zdjęcia z zewnętrznej bazy mają podpis ze źródłem; brak zdjęcia → grafika zastępcza w stylu `DESIGN.md`.
+- A10: Bez internetu aplikacja pokazuje komunikat o braku połączenia; żadne dane nie znikają.
+- A11: Usunięcie produktu bez potwierdzenia (jak w prototypie).
+
+### Niezmienniki
+- N1: Użytkownik nigdy nie widzi ani nie zmienia barku i imienia innego użytkownika — test dwóch kont, także z pominięciem interfejsu.
+- N2: Katalog, rekomendacje, przepisy i okazje może zmienić tylko właściciel treści; zapis z konta użytkownika jest odrzucany przez bazę — test.
+- N3: Klucze usług z pełnymi uprawnieniami i klucze płatnych API są wyłącznie po stronie serwera — test/przegląd kodu przeglądarki.
+- N4: Usunięcie konta usuwa naprawdę profil i wszystkie pozycje barku — test.
+- N5: Dane z zewnętrznej bazy produktów nie nadpisują poprawek wprowadzonych ręcznie przez właściciela treści — test ponownego importu.
+
+**Poziom ochrony danych: P1** — konta z e-mailem, imię i zawartość barku; brak danych szczególnych kategorii i danych dzieci.
+
+### Kierunek techniczny (propozycja do potwierdzenia)
+- **Aplikacja webowa PWA z logowaniem i bazą danych jako usługą** (np. Supabase, z regionem w UE), kod w prywatnym repozytorium (np. GitHub), hosting (np. Vercel), na darmowych planach. Uzasadnienie: barek ma być wspólny dla telefonu i komputera, więc dane muszą być na serwerze.
+- **Produkty:** katalog we własnej bazie, uzupełniany z otwartej bazy produktów (np. Open Food Facts) po kodach kreskowych, które wskażesz; zdjęcia kopiowane do własnego magazynu z podpisem źródła. Aplikacja nie pyta zewnętrznej bazy przy każdym wejściu użytkownika — szybciej, stabilniej i niezależnie od dostępności źródła. Pokrycie polskich alkoholi i warunki licencji do sprawdzenia w Fazie A.
+- **Przepisy:** własne, po polsku, w bazie; zewnętrzna baza przepisów (np. TheCocktailDB) najwyżej jako inspiracja przy przygotowaniu treści — jej warunki dla aplikacji publicznej do sprawdzenia.
+- **Rekomendacje premium/dyskont i „gdzie kupić”:** przygotowujesz Ty; sieci sklepów nie udostępniają publicznie takich danych, a pobieranie ich ze stron sklepów może łamać regulaminy.
+
+### Pytania otwarte i ryzyka
+- Q1: Czas na pierwszą wersję — blokuje: podział MVP-1/MVP-2.
+- Q2: Claude Code czy Codex — blokuje: `AGENTS.md`, poziomy rozumowania.
+- Q3: Kto i ile treści przygotuje na start (przepisy, rodzaje składników, pary premium/dyskont z kodami kreskowymi) — blokuje: F03, F04.
+- Q4: Wybór 1–2 drinków na spotkanie ze wspólną listą zakupów — w MVP czy później — blokuje: F12.
+- Q5: Czy „Wybieram ten drink” odejmuje zużyte ilości z barku w MVP — blokuje: F12.
+- Q6: Liczba i przebieg testów prototypu — blokuje: sekcję „Co pokazały testy”.
+- R1: Główna ścieżka sprawdzona tylko na prototypie, bez zapisanych liczb z testów — mitygacja: test aplikacji z 3–5 osobami w wieku 30–50 lat przed publikacją.
+- R2: Przygotowanie treści (produkty, zdjęcia, pary premium/dyskont, przepisy) to najdłuższa praca poza kodem — mitygacja: zacząć równolegle z Fazą A; na start np. 20–30 przepisów.
+- R3: Nazwy marek i zdjęcia produktów: prawa do zdjęć i znaków towarowych — mitygacja: tylko źródła z jasną licencją, podpis źródła, konsultacja z prawnikiem przed publikacją.
+- R4: Zewnętrzna baza może nie mieć części produktów (zwłaszcza marek własnych sieci) albo ich zdjęć — mitygacja: uzupełnianie ręczne w panelu bazy, grafika zastępcza.
+- R5: Zakres (F00 + 14 kart) jest większy niż typowe MVP na tydzień — orientacyjnie 3–4 tygodnie pracy wieczorami; przy krótszym czasie część MVP-2 przechodzi do „Później”.
+
+### Plan budowy
+1. **Zadania właściciela przed Fazą A:** odpowiedzi na Q1–Q5; prywatne repozytorium na GitHub; projekt w usłudze bazy danych z regionem w UE (osobny deweloperski i, później, produkcyjny); konto w usłudze hostingu; początek przygotowania treści (R2).
+2. **Faza A — plan techniczny** (nowa sesja, poziom Najwyższy): przegląd specyfikacji, sprawdzenie usług i licencji (Open Food Facts, TheCocktailDB, darmowe plany), `docs/plan.md`.
+3. **Faza B — budowa w trzech kamieniach**, jedna karta na sesję, po każdej karcie Faza C (weryfikacja):
+   - **Kamień 1 — barek, który się zapisuje:** F00 → F01 → F02 → F03 → F05 → F06. Efekt: logujesz się na telefonie i komputerze i widzisz ten sam barek z prawdziwymi produktami.
+   - **Kamień 2 — cała ścieżka:** F04 → F08 → F09 → F10 → F12. Efekt: od okazji do listy zakupów z konkretnymi produktami.
+   - **Kamień 3 — dopracowanie:** F07 → F11 → F13 → F14. Efekt: szczegóły produktu, dopasowanie smaku, instalacja na telefonie, usunięcie konta.
+4. **Weryfikacja całego MVP i bramka prawdziwych danych:** osobne środowisko produkcyjne, region UE, test dwóch kont, informacja o przetwarzaniu danych, usuwanie konta, lista usług zewnętrznych.
+5. **Testy z 3–5 osobami w wieku 30–50 lat**, potem publikacja.
+
+**Następny krok:** akceptacja tego szkieletu (zakres, A1–A11, N1–N5, P1, kierunek) i odpowiedzi na Q1–Q5. Potem piszę `docs/specyfikacja.md`, karty funkcji, `AGENTS.md`, `CLAUDE.md` i `README.md`.
