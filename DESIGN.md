@@ -37,7 +37,12 @@ Kontrasty: tekst podstawowy i pomocniczy na tle/kartach ≥ 7:1 / ≥ 4.5:1 (AA)
 - **Chip (wybór):** obrys, po wyborze złote tło. Min. 44 px wysokości.
 - **Pola / listy rozwijane:** powierzchnia podniesiona, obramowanie, focus = złoty obrys 2 px.
 - **Karta drinka:** „zdjęcie” (gradient + sylwetka szklanki), nazwa, opis, podanie, znaczniki składników (brakujące w kolorze ostrzeżenia).
-- **Nawigacja:** pasek kroków (Barek → Okazja → Propozycje → Drink).
+- **Nawigacja:** pasek kroków (Barek → Okazja → Propozycje → Drink); ukryty na ekranie powitalnym. Po podaniu imienia w nagłówku widać „Cześć, {imię}!”.
+- **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka, nazwa aplikacji złotym serifem 40 px, jedno zdanie o aplikacji, pole imienia i przycisk główny.
+- **Duży przycisk dodawania:** pełna szerokość, min. 64 px wysokości, złoty obrys 2 px, tekst 18 px; rozwija formularz w karcie ze złotym obramowaniem. Nowo dodany produkt jest na chwilę podświetlony złotym tłem i znacznikiem „nowy”.
+- **Licznik (stepper):** przyciski „−” i „+” 48×44 px oraz wartość pośrodku (18 px, pogrubiona); na granicach zakresu przycisk jest wyłączony.
+- **Znacznik „opcjonalnie”:** mały obrysowany chip przy nagłówku sekcji, kolor tekstu pomocniczego.
+- **Sekcje formularza:** numerowane nagłówki H2 22 px („1. Okazja”, „2. Szczegóły”, „3. Baza drinka”).
 - **Stany:** hover jaśniejszy, focus widoczny obrys, disabled przygaszony z `not-allowed`.
 
 ## Ton komunikatów
