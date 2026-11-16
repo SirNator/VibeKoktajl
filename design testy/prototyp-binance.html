@@ -132,7 +132,13 @@ label{color:var(--muted);font-size:12px;font-weight:500}
 input[type=range]{accent-color:var(--gold)}
 .toast{border-radius:var(--ri);border:0;background:var(--surface2)}
 footer.proto{background:#fafafa;color:#181a20;border-top:0;font-size:13px}
-</style>
+/* ===== POPRAWKI CZYTELNOŚCI (odstępstwa od DESIGN-binance.md, zatwierdzone po testach designu) ===== */
+:root{--muted:#929aa5}
+body{font-size:16px}
+label,.small,.tag,.opt{font-size:14px}
+select,input[type=text],textarea{font-size:16px;min-height:44px}
+button,.btn,nav.steps a{min-height:44px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{box-shadow:none;outline:2px solid var(--info);outline-offset:2px}</style>
 </head>
 <body>
 <div id="app">

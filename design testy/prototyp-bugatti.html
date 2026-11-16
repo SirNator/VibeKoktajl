@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeKoktajl — test designu 1</title>
 <!-- Font z Google Fonts jako zamiennik fontu z DESIGN-bugatti.md; bez internetu działa font systemowy z listy zastępczej -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=JetBrains+Mono&family=Saira+Condensed&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=JetBrains+Mono&family=Saira+Condensed&display=swap">
 <style>
 /* ===== STYLE ===== */
 :root{
@@ -136,7 +136,14 @@ input[type=range]{accent-color:var(--text)}
 .toast{border-radius:0;background:var(--surface);border-color:var(--text);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
 footer.proto{background:rgba(0,0,0,.92);border-top-color:var(--border);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 [style*="color:var(--gold)"]{color:var(--link)!important}
-</style>
+/* ===== POPRAWKI CZYTELNOŚCI (odstępstwa od DESIGN-bugatti.md, zatwierdzone po testach designu) ===== */
+:root{--sans:"EB Garamond",Garamond,"Times New Roman",serif}
+body{font-size:18px}
+.small{font-size:16px}
+select,input[type=text],textarea{font-size:18px}
+button.primary,.btn.primary{background:var(--text);color:var(--on-gold);border-color:var(--text)}
+button.primary:hover,.btn.primary:hover{background:var(--body-strong);color:var(--on-gold)}
+.addbig{background:transparent}</style>
 </head>
 <body>
 <div id="app">

@@ -136,7 +136,18 @@ input[type=range]{accent-color:var(--text)}
 .toast{border-radius:0;background:var(--surface);border:0;border-bottom:2px solid var(--text);text-transform:uppercase;font-size:14px}
 footer.proto{background:var(--surface2);border-top:0;text-transform:uppercase;font-size:10px;letter-spacing:.225px}
 [style*="color:var(--gold)"]{color:var(--gold-text)!important}
-</style>
+/* ===== POPRAWKI CZYTELNOŚCI (odstępstwa od DESIGN-lamborghini.md, zatwierdzone po testach designu) ===== */
+:root{--muted:#969696}
+button,.btn{opacity:1;border:1px solid var(--muted);color:var(--text)}
+button:hover,.btn:hover{opacity:1;border-color:var(--teal)}
+button:disabled,button:disabled:hover{opacity:.35;background:transparent;border-color:var(--muted)}
+.tag,.tag.alt,.opt{color:var(--surface);font-size:12px}
+.tag.have,.tag.miss{font-size:12px}
+@media(max-width:600px){
+  h1{font-size:34px}
+  #screens .card>h1[style]{font-size:40px!important;line-height:1}
+  h2,h2.sec{font-size:24px}
+}</style>
 </head>
 <body>
 <div id="app">

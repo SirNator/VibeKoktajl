@@ -42,19 +42,22 @@ Bez internetu włączają się fonty systemowe z listy zastępczej. Prototyp dzi
 - Plik jest niespójny co do koloru tekstu podstawowego: w sekcji kolorów biały, w „Quick Reference” szary Ash. Przyjąłem biały, a Ash dla tekstów pomocniczych.
 - Duży przycisk „Dodaj do barku” to wariant „White Filled” z pliku, przeznaczony na akcje, gdzie złoto nie pasuje.
 
-## Problemy z wytycznymi (zastosowane zgodnie z plikiem, do decyzji)
-| Wariant | Problem | Propozycja poprawki |
+## Problemy z wytycznymi i wprowadzone poprawki
+Pierwsza wersja wariantów trzymała się plików DESIGN dosłownie. Po decyzji twórcy problemy poniżej zostały poprawione.
+Poprawki są w osobnym bloku „POPRAWKI CZYTELNOŚCI” na końcu stylów każdego pliku, więc łatwo je znaleźć i porównać z oryginałem.
+
+| Wariant | Problem w wytycznych | Wprowadzona poprawka |
 |---|---|---|
-| Binance | Tekst podstawowy ma 14 px, poniżej przyjętego minimum 16 px. | Tekst 16 px, etykiety 14 px. |
-| Binance | Szary tekst pomocniczy `#707a8a` na kartach `#1e2329` ma kontrast ok. 3,6:1. Poniżej WCAG AA (4,5:1), etykiety są słabo czytelne. | Użyć `#929aa5` (muted-strong z pliku). |
-| Binance | Przyciski mają 40 px wysokości, poniżej minimum 44 px. | Wysokość 44 px. |
-| Binance | Obwódka fokusu z 50% przezroczystością jest słabo widoczna przy obsłudze klawiaturą. | Pełny kolor `#3b82f6`. |
-| Lamborghini | Szary tekst pomocniczy `#7D7D7D` na kartach `#202020` ma kontrast ok. 4:1, poniżej AA. | Użyć Steel `#969696` lub Smoke `#F5F5F5`. |
-| Lamborghini | Znaczniki (białe 10 px na `#969696`) mają kontrast ok. 3:1 i bardzo mały tekst. | Ciemny tekst `#202020` na `#969696` i min. 12 px. |
-| Lamborghini | Przyciski drugorzędne mają przezroczystość 50%. Wyglądają na wyłączone, więc wyłączone musiały dostać 20%. | Pełna nieprzezroczystość z cienką ramką. |
-| Lamborghini | Nagłówki do 80 px wersalikami zajmują na telefonie większość ekranu. | Na telefonie maks. 40 px. |
-| Bugatti | Brak pogrubień i szeryfowy, cienki tekst 16 px (Cormorant) czyta się słabiej w listach składników. | Tekst 17–18 px albo bardziej czytelny szeryf, np. EB Garamond. |
-| Bugatti | Przycisk główny i drugorzędny różnią się tylko kolorem obrysu. Hierarchia akcji jest słaba. | Zostawić, jeśli test ma sprawdzić odbiór minimalizmu, albo wypełnić przycisk główny. |
+| Binance | Tekst podstawowy ma 14 px, poniżej przyjętego minimum 16 px. | Tekst 16 px, etykiety i znaczniki 14 px. |
+| Binance | Szary tekst pomocniczy `#707a8a` na kartach `#1e2329` ma kontrast ok. 3,6:1, poniżej WCAG AA (4,5:1). | Tekst pomocniczy `#929aa5` (muted-strong z pliku). |
+| Binance | Przyciski i pola mają 40 px wysokości, poniżej minimum 44 px. | Wysokość 44 px. |
+| Binance | Obwódka fokusu z 50% przezroczystością jest słabo widoczna przy obsłudze klawiaturą. | Pełna obwódka 2 px w kolorze `#3b82f6`. |
+| Lamborghini | Szary tekst pomocniczy `#7D7D7D` na kartach `#202020` ma kontrast ok. 4:1, poniżej AA. | Tekst pomocniczy Steel `#969696`. |
+| Lamborghini | Znaczniki (białe 10 px na `#969696`) mają kontrast ok. 3:1 i bardzo mały tekst. | Ciemny tekst `#202020` na `#969696`, 12 px. |
+| Lamborghini | Przyciski drugorzędne z przezroczystością 50% wyglądały na wyłączone. | Pełna nieprzezroczystość z cienką szarą ramką; wyłączone mają 35%. |
+| Lamborghini | Nagłówki do 80 px wersalikami zajmowały na telefonie większość ekranu. | Na telefonie nagłówki 34 px, tytuł powitania 40 px. |
+| Bugatti | Cienki szeryf 16 px (Cormorant) bez pogrubień czytał się słabo w listach składników. | Tekst 18 px, font EB Garamond. |
+| Bugatti | Przycisk główny i drugorzędny różniły się tylko kolorem obrysu. | Przycisk główny wypełniony bielą z czarnym tekstem. Plik tego zabrania, ale bez tego hierarchia akcji była niejasna. |
 
 ## Uwaga o marce
 Warianty używają tylko kolorów, typografii i kształtów z plików DESIGN. Nie ma w nich logotypów ani nazw tych firm, a w tytule karty przeglądarki jest „test designu 1/2/3”. Same nazwy plików wskazują źródło, żeby było wiadomo, który jest który.
