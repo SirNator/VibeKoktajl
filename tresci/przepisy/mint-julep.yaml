@@ -1,0 +1,34 @@
+# F15, porcja 3: przepis (nr 20 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: mint-julep
+nazwa: Mint Julep
+opis: Bourbon z miętą i cukrem na kruszonym lodzie. Mocny, a przy tym bardzo chłodzący.
+sposob_podania: Metalowy kubek lub niska szklanka pełna kruszonego lodu, gałązka mięty.
+okazje:
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - slodki
+moc: mocny
+moc_procent: 31
+popularny: tak
+skladniki:
+  - { rodzaj: bourbon, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: mieta, ilosc: 10, jednostka: listki, rola: dodatek }
+  - { rodzaj: cukier, ilosc: 2, jednostka: lyzeczki, rola: slodki }
+  - { rodzaj: woda, ilosc: 10, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - W kubku rozetrzyj lekko miętę z cukrem i wodą.
+  - Wsyp kruszony lód.
+  - Wlej bourbon i mieszaj, aż naczynie pokryje się szronem.
+  - Dosyp lodu i udekoruj miętą.
+zamiennik_bezalkoholowy: "Julep 0%: zamiast bourbona 60 ml soku jabłkowego. Mięta, cukier, woda i kruszony lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/mint-julep/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1330/mint-julep
+    odczyt: "2026-11-26"
+uwagi: "IBA: bourbon 60, 4 gałązki mięty, łyżeczka cukru pudru, 2 łyżeczki wody. Difford's: bourbon 70, 12 listków, syrop 10 i Angostura (poza listą)."
+porcja: "3B"
+status: zaakceptowane

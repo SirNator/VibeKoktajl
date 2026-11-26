@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 17 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: manhattan
+nazwa: Manhattan
+opis: Elegancki, mocny koktajl z bourbonu i słodkiego czerwonego wermutu z nutą Angostury.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu, koktajlowa wisienka.
+okazje:
+  - swieta
+  - randka
+profile_smaku:
+  - slodki
+  - gorzkawy
+moc: mocny
+moc_procent: 28
+popularny: tak
+skladniki:
+  - { rodzaj: bourbon, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: wermut-czerwony-slodki, ilosc: 25, jednostka: ml, rola: slodki }
+  - { rodzaj: angostura, ilosc: 10, jednostka: krople, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Schłodź kieliszek.
+  - W szklanicy z lodem mieszaj bourbon, wermut i Angosturę, aż będą dobrze zimne.
+  - Przecedź do schłodzonego kieliszka.
+  - Dodaj wisienkę, jeśli ją masz.
+zamiennik_bezalkoholowy: "Manhattan 0%: zamiast bourbona, wermutu i Angostury 50 ml mocnej czarnej herbaty, 25 ml soku żurawinowego i łyżeczka cukru. Wymieszaj z lodem."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/manhattan/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1247/manhattan-sweet
+    odczyt: "2026-11-26"
+uwagi: "IBA: rye 50, wermut 20, dash Angostury. Difford's: bourbon 45 i rye 15, wermut 30, dash Angostury. Bourbon zamiast rye (uproszczenie S2); wermut pomiędzy."
+porcja: "3B"
+status: zaakceptowane

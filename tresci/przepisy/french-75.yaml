@@ -1,0 +1,37 @@
+# F15, porcja 3: przepis (nr 10 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: french-75
+nazwa: French 75
+opis: Elegancki, musujący koktajl z ginem, cytryną i prosecco. W sam raz na toast.
+sposob_podania: Wysmukły kieliszek do wina musującego, bez lodu; pasek skórki z cytryny.
+okazje:
+  - urodziny
+  - swieta
+  - randka
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+  - wytrawny
+moc: sredni
+moc_procent: 14
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 30, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 15, jednostka: ml, rola: kwasny }
+  - { rodzaj: syrop-cukrowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: prosecco, ilosc: 60, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.1, jednostka: szt, rola: dekoracja }
+kroki:
+  - Wstrząśnij w shakerze z lodem gin, sok z cytryny i syrop.
+  - Przecedź do kieliszka do wina musującego.
+  - Powoli dolej schłodzone prosecco i lekko zamieszaj.
+  - Udekoruj paskiem skórki z cytryny.
+zamiennik_bezalkoholowy: "French 75 0%: zamiast ginu i prosecco 90 ml wody gazowanej lub bezalkoholowego wina musującego. Sok z cytryny i syrop bez zmian."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/french-75/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/790/french-75
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA, prosecco zamiast szampana (uproszczenie S1). Difford's: 45 ml ginu, 75 ml wina musującego, cukier lub syrop i skórka z cytryny."
+porcja: "3A"
+status: zaakceptowane

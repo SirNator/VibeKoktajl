@@ -1,0 +1,32 @@
+# F15, porcja 3: przepis (nr 8 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: negroni
+nazwa: Negroni
+opis: Włoski aperitif z ginu, Campari i słodkiego wermutu w równych częściach. Wyraźnie gorzki.
+sposob_podania: Niska szklanka z dużymi kostkami lodu; pasuje do niego plaster pomarańczy.
+okazje:
+  - swieta
+  - randka
+profile_smaku:
+  - gorzkawy
+  - wytrawny
+moc: mocny
+moc_procent: 22
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 30, jednostka: ml, rola: baza }
+  - { rodzaj: campari, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: wermut-czerwony-slodki, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij schłodzoną niską szklankę lodem.
+  - Wlej gin, Campari i wermut.
+  - Delikatnie mieszaj przez kilkanaście sekund i podawaj.
+zamiennik_bezalkoholowy: "Negroni 0%: zamiast ginu, Campari i wermutu po 30 ml toniku, soku żurawinowego i pomarańczowego. Wymieszaj na lodzie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/negroni/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1392/negroni-cocktail
+    odczyt: "2026-11-26"
+uwagi: "Oba źródła: po 30 ml. Pomarańcza tylko w sposobie podania, bo nie ma jej w składnikach na zaakceptowanej liście."
+porcja: "3A"
+status: zaakceptowane

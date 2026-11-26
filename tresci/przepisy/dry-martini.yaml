@@ -1,0 +1,32 @@
+# F15, porcja 3: przepis (nr 9 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: dry-martini
+nazwa: Dry Martini
+opis: Bardzo wytrawny i mocny koktajl z ginu z niewielką ilością białego wermutu.
+sposob_podania: Mocno schłodzony kieliszek koktajlowy, bez lodu; skórka z cytryny albo zielona oliwka.
+okazje:
+  - urodziny
+  - randka
+profile_smaku:
+  - wytrawny
+moc: mocny
+moc_procent: 31
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: wermut-bialy-wytrawny, ilosc: 10, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.1, jednostka: szt, rola: dekoracja }
+kroki:
+  - Schłodź kieliszek.
+  - W szklanicy z kostkami lodu mieszaj gin z wermutem, aż będą bardzo zimne.
+  - Przecedź do schłodzonego kieliszka.
+  - Ściśnij nad drinkiem pasek skórki z cytryny i wrzuć go do środka.
+zamiennik_bezalkoholowy: "Wytrawny kieliszek 0%: zamiast ginu i wermutu 70 ml mocno schłodzonego toniku z kilkoma kroplami soku z cytryny i paskiem skórki."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/dry-martini/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/4964/dry-martini-41-ratio
+    odczyt: "2026-11-26"
+uwagi: "IBA: 60 ml ginu i 10 ml wermutu. Difford's (proporcja 4:1): 15 ml wermutu. Oliwka bez rodzaju w katalogu (uproszczenie S10)."
+porcja: "3A"
+status: zaakceptowane

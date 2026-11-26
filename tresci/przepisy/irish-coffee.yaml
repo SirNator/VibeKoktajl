@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 19 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: irish-coffee
+nazwa: Irish Coffee
+opis: Gorąca słodzona kawa z irlandzką whisky pod warstwą chłodnej, lekko ubitej śmietanki.
+sposob_podania: Ogrzana szklanka na kawę po irlandzku, bez lodu; śmietanka na wierzchu, pić przez nią.
+okazje:
+  - swieta
+  - wieczor-filmowy
+profile_smaku:
+  - slodki
+  - gorzkawy
+moc: lekki
+moc_procent: 9
+popularny: tak
+skladniki:
+  - { rodzaj: whisky-irlandzka, ilosc: 40, jednostka: ml, rola: baza }
+  - { rodzaj: kawa, ilosc: 100, jednostka: ml, rola: dodatek }
+  - { rodzaj: smietanka, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: cukier, ilosc: 2, jednostka: lyzeczki, rola: slodki }
+kroki:
+  - Zaparz mocną kawę i ogrzej szklankę gorącą wodą.
+  - Wylej wodę, wsyp cukier, wlej whisky i gorącą kawę, mieszaj do rozpuszczenia.
+  - Schłodzoną śmietankę ubij lekko, tak by nadal się lała.
+  - Wlej ją powoli po grzbiecie łyżki na wierzch i nie mieszaj.
+zamiennik_bezalkoholowy: "Kawa po irlandzku 0%: zamiast whisky zaparz 40 ml kawy więcej. Cukier i śmietanka jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/irish-coffee/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1021/irish-coffee
+    odczyt: "2026-11-26"
+uwagi: "IBA: whisky 50, kawa 120, śmietanka 50, min. łyżeczka cukru. Difford's: whisky 30, kawa 60, śmietanka 30, syrop 10. Przyjęte pomiędzy."
+porcja: "3B"
+status: zaakceptowane

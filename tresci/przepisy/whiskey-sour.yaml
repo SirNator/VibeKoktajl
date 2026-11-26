@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 16 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: whiskey-sour
+nazwa: Whiskey Sour
+opis: Bourbon z cytryną i syropem cukrowym, z aksamitną pianką. Dobrze wyważone kwaśne ze słodkim.
+sposob_podania: Niska szklanka z lodem, plaster cytryny; można dodać koktajlową wisienkę.
+okazje:
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - kwasny
+  - slodki
+moc: sredni
+moc_procent: 15
+popularny: tak
+skladniki:
+  - { rodzaj: bourbon, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: syrop-cukrowy, ilosc: 20, jednostka: ml, rola: slodki }
+  - { rodzaj: bialko-jaja, ilosc: 15, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Wlej do shakera bourbon, sok z cytryny, syrop i pasteryzowane białko (można je pominąć).
+  - Dodaj lód i mocno wstrząśnij.
+  - Przecedź do niskiej szklanki ze świeżym lodem.
+  - Udekoruj plastrem cytryny.
+zamiennik_bezalkoholowy: "Sour 0%: zamiast bourbona 50 ml soku jabłkowego. Sok z cytryny, syrop, białko i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/whiskey-sour/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/2083/whiskey-sour-diffords-recipe
+    odczyt: "2026-11-26"
+uwagi: "IBA: bourbon 45, cytryna 25, syrop 20, białko opcjonalnie. Difford's: bourbon 60, cytryna 30, syrop 20, białko 15 i Angostura (poza listą)."
+porcja: "3B"
+status: zaakceptowane

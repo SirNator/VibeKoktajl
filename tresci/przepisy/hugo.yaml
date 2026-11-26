@@ -1,0 +1,37 @@
+# F15, porcja 3: przepis (nr 27 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: hugo
+nazwa: Hugo
+opis: Kwiatowy, lekki spritz z prosecco, likierem z czarnego bzu i miętą.
+sposob_podania: Duży kieliszek do wina z lodem, gałązka mięty i cząstka limonki.
+okazje:
+  - urodziny
+  - letni-wieczor
+profile_smaku:
+  - orzezwiajacy
+  - slodki
+moc: lekki
+moc_procent: 10
+popularny: tak
+skladniki:
+  - { rodzaj: prosecco, ilosc: 90, jednostka: ml, rola: baza }
+  - { rodzaj: likier-z-czarnego-bzu, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: woda-gazowana, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: mieta, ilosc: 8, jednostka: listki, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Włóż listki mięty do kieliszka i lekko je zgnieć razem z likierem.
+  - Napełnij kieliszek lodem.
+  - Dolej schłodzone prosecco i wodę gazowaną.
+  - Delikatnie zamieszaj i udekoruj limonką.
+zamiennik_bezalkoholowy: "Hugo 0%: zamiast prosecco 90 ml toniku, zamiast likieru 15 ml syropu cukrowego. Woda gazowana, mięta, lód i limonka jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/5039/hugo-spritz
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/Hugo_(cocktail)
+    odczyt: "2026-11-26"
+  - adres: https://www.loveandlemons.com/hugo-spritz/
+    odczyt: "2026-11-26"
+uwagi: "Difford's: prosecco 60, likier 40, woda 60. Love and Lemons: prosecco ok. 120, likier ok. 15, woda ok. 30. Przyjęte pomiędzy. Wikipedia podaje tylko składniki."
+porcja: "3C"
+status: zaakceptowane

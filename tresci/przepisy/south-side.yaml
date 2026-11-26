@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 13 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: south-side
+nazwa: South Side
+opis: Gin, cytryna i świeża mięta w gładkim, orzeźwiającym koktajlu z delikatną pianką.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu, listek lub gałązka mięty.
+okazje:
+  - letni-wieczor
+  - randka
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+moc: sredni
+moc_procent: 17
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: syrop-cukrowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: mieta, ilosc: 6, jednostka: listki, rola: dodatek }
+  - { rodzaj: bialko-jaja, ilosc: 10, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Schłodź kieliszek.
+  - Włóż do shakera miętę i wlej gin, sok z cytryny, syrop i pasteryzowane białko (można je pominąć).
+  - Dodaj lód i mocno wstrząśnij.
+  - Przecedź przez drobne sitko do kieliszka i udekoruj miętą.
+zamiennik_bezalkoholowy: "South Side 0%: zamiast ginu 60 ml soku jabłkowego. Mięta, sok z cytryny, syrop, białko i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/south-side/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/2200/southside
+    odczyt: "2026-11-26"
+uwagi: "IBA: gin 60, cytryna 30, syrop 15, 5-6 listków, białko opcjonalnie. Difford's: limonka zamiast cytryny (uproszczenie S6), bez białka."
+porcja: "3B"
+status: zaakceptowane

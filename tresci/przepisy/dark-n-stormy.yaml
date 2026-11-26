@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 6 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: dark-n-stormy
+nazwa: Dark ’n’ Stormy
+opis: Ciemny rum na piwie imbirowym. Korzenny, lekko ostry i prosty w przygotowaniu.
+sposob_podania: Wysoka szklanka z lodem, cząstka limonki na brzegu.
+okazje:
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - slodki
+moc: sredni
+moc_procent: 12
+popularny: tak
+skladniki:
+  - { rodzaj: rum-ciemny, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: piwo-imbirowe, ilosc: 100, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij wysoką szklankę lodem.
+  - Wlej piwo imbirowe.
+  - Powoli dolej rum po grzbiecie łyżki, tak by został na wierzchu.
+  - Udekoruj cząstką limonki i zamieszaj przed piciem.
+zamiennik_bezalkoholowy: "Imbirowa burza 0%: zamiast rumu 50 ml zimnej, mocnej czarnej herbaty wlanej na piwo imbirowe. Lód i limonka jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/dark-n-stormy/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/619/dark-n-stormy-diffords-recipe
+    odczyt: "2026-11-26"
+uwagi: "IBA: 60 ml rumu marki Goslings i 100 ml piwa imbirowego. Difford's: 50 ml rumu, 90 ml piwa imbirowego, sok z limonki, syrop i Angostura. Marka pominięta (uproszczenie S5)."
+porcja: "3A"
+status: zaakceptowane

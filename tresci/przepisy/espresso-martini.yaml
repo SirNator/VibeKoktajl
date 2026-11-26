@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 34 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: espresso-martini
+nazwa: Espresso Martini
+opis: Kawowy koktajl z wódką i likierem kawowym, z gęstą pianką na wierzchu.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu; na piance można położyć trzy ziarna kawy.
+okazje:
+  - wieczor-filmowy
+  - randka
+  - impreza-ze-znajomymi
+profile_smaku:
+  - slodki
+  - gorzkawy
+moc: sredni
+moc_procent: 15
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: likier-kawowy, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: syrop-cukrowy, ilosc: 10, jednostka: ml, rola: slodki }
+  - { rodzaj: kawa, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Zaparz mocne espresso i schłodź kieliszek.
+  - Wlej wszystkie płynne składniki do shakera z lodem.
+  - Wstrząśnij bardzo mocno, żeby powstała pianka.
+  - Przecedź do kieliszka.
+zamiennik_bezalkoholowy: "Espresso 0%: zamiast wódki i likieru 50 ml kawy więcej i 10 ml syropu cukrowego więcej. Wstrząśnij mocno z lodem i przecedź."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/espresso-martini/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/725/espresso-martini
+    odczyt: "2026-11-26"
+uwagi: "IBA: wódka 50, likier 30, syrop 10, jedno mocne espresso (przyjęte 30 ml). Difford's: wódka 45, espresso 30, likier 20."
+porcja: "3D"
+status: zaakceptowane

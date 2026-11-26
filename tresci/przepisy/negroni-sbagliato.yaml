@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 28 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: negroni-sbagliato
+nazwa: Negroni Sbagliato
+opis: Lżejsza, musująca odmiana Negroni, w której gin zastępuje prosecco.
+sposob_podania: Niska szklanka z lodem, plaster pomarańczy.
+okazje:
+  - randka
+  - impreza-ze-znajomymi
+profile_smaku:
+  - gorzkawy
+  - orzezwiajacy
+moc: sredni
+moc_procent: 14
+popularny: tak
+skladniki:
+  - { rodzaj: prosecco, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: campari, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: wermut-czerwony-slodki, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij niską szklankę lodem.
+  - Wlej Campari i wermut.
+  - Dolej schłodzone prosecco.
+  - Delikatnie zamieszaj i podawaj.
+zamiennik_bezalkoholowy: "Sbagliato 0%: zamiast prosecco 60 ml wody gazowanej, zamiast Campari i wermutu po 30 ml toniku i soku żurawinowego. Lód jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/2515/negroni-sbagliato
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/Negroni
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w Difford's; Wikipedia podaje tylko, że prosecco zastępuje gin."
+porcja: "3C"
+status: zaakceptowane

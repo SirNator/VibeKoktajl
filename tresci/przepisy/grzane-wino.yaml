@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 39 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: grzane-wino
+nazwa: Grzane wino
+opis: Czerwone wino podgrzane z pomarańczą, goździkami, cynamonem i miodem. Zimowy klasyk.
+sposob_podania: Kubek lub żaroodporna szklanka, gorące, bez lodu; plaster pomarańczy.
+okazje:
+  - swieta
+  - wieczor-filmowy
+profile_smaku:
+  - slodki
+moc: sredni
+moc_procent: 14
+popularny: tak
+skladniki:
+  - { rodzaj: wino-czerwone-wytrawne, ilosc: 150, jednostka: ml, rola: baza }
+  - { rodzaj: pomarancza, ilosc: 0.25, jednostka: szt, rola: dodatek }
+  - { rodzaj: gozdziki, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cynamon, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: miod, ilosc: 2, jednostka: lyzeczki, rola: slodki }
+kroki:
+  - Wlej wino do garnka, dodaj plastry pomarańczy, po 1–2 goździki na porcję i kawałek cynamonu.
+  - Podgrzewaj na małym ogniu 15 minut, nie dopuszczając do wrzenia.
+  - Zdejmij z ognia, dodaj miód i mieszaj, aż się rozpuści.
+  - Przecedź do kubków i podawaj gorące.
+zamiennik_bezalkoholowy: "Grzaniec 0%: zamiast wina 150 ml soku jabłkowego lub żurawinowego. Pomarańcza, przyprawy i miód jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1379/mulled-wine
+    odczyt: "2026-11-26"
+  - adres: https://www.austria.info/pl/informacje-ogolne/austriacka-kuchnia/austriackie-przepisy-kulinarne/gluehwein-grzane-wino
+    odczyt: "2026-11-26"
+uwagi: "austria.info (8 porcji): 2 butelki wina, woda, cukier, 6 goździków, 3 laski cynamonu, 2 pomarańcze. Difford's: wino i porto po 45, likier, miód, wrzątek (uproszczenie S9). Moc liczona bez odparowania."
+porcja: "3D"
+status: zaakceptowane

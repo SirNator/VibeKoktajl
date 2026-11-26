@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 18 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: boulevardier
+nazwa: Boulevardier
+opis: Krewny Negroni z bourbonem zamiast ginu. Cieplejszy w smaku, gorzko-słodki i mocny.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu, pasek skórki pomarańczy.
+okazje:
+  - swieta
+  - randka
+profile_smaku:
+  - gorzkawy
+  - slodki
+moc: mocny
+moc_procent: 25
+popularny: tak
+skladniki:
+  - { rodzaj: bourbon, ilosc: 45, jednostka: ml, rola: baza }
+  - { rodzaj: campari, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: wermut-czerwony-slodki, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Schłodź kieliszek.
+  - W szklanicy z lodem mieszaj bourbon, Campari i wermut.
+  - Przecedź do schłodzonego kieliszka.
+  - Ściśnij nad drinkiem skórkę pomarańczy, jeśli ją masz.
+zamiennik_bezalkoholowy: "Boulevardier 0%: zamiast bourbona 45 ml mocnej czarnej herbaty, zamiast Campari i wermutu po 30 ml toniku i soku żurawinowego. Wymieszaj z lodem."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/boulevardier/
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/Boulevardier_(cocktail)
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA i Wikipedii (45, 30, 30). Bourbon zamiast rye (uproszczenie S2)."
+porcja: "3B"
+status: zaakceptowane

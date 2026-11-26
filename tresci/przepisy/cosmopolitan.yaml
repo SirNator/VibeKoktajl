@@ -1,0 +1,36 @@
+# F15, porcja 3: przepis (nr 32 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: cosmopolitan
+nazwa: Cosmopolitan
+opis: Różowy koktajl z wódki, likieru pomarańczowego, limonki i żurawiny. Kwaśny i elegancki.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu, pasek skórki z cytryny.
+okazje:
+  - urodziny
+  - randka
+  - impreza-ze-znajomymi
+profile_smaku:
+  - kwasny
+  - slodki
+moc: sredni
+moc_procent: 16
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 40, jednostka: ml, rola: baza }
+  - { rodzaj: likier-pomaranczowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: sok-z-limonki, ilosc: 15, jednostka: ml, rola: kwasny }
+  - { rodzaj: sok-zurawinowy, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.1, jednostka: szt, rola: dekoracja }
+kroki:
+  - Schłodź kieliszek.
+  - Wlej wszystkie płynne składniki do shakera z lodem.
+  - Mocno wstrząśnij.
+  - Przecedź do kieliszka i udekoruj skórką z cytryny.
+zamiennik_bezalkoholowy: "Cosmo 0%: zamiast wódki 40 ml soku żurawinowego więcej, zamiast likieru 15 ml soku pomarańczowego. Limonka i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/cosmopolitan/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/473/cosmopolitan-cocktail-dale-degroffs-recipe
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA; wódka czysta zamiast cytrynowej (uproszczenie S4). Difford's: wódka 45, likier 22,5, żurawina 30, limonka 7,5."
+porcja: "3D"
+status: zaakceptowane

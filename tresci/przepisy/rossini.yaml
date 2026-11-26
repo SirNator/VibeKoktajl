@@ -1,0 +1,31 @@
+# F15, porcja 3: przepis (nr 26 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: rossini
+nazwa: Rossini
+opis: Truskawkowa odmiana Bellini – prosecco z puree z truskawek.
+sposob_podania: Schłodzony kieliszek do wina musującego, bez lodu.
+okazje:
+  - urodziny
+  - randka
+profile_smaku:
+  - slodki
+  - orzezwiajacy
+moc: lekki
+moc_procent: 7
+popularny: tak
+skladniki:
+  - { rodzaj: prosecco, ilosc: 100, jednostka: ml, rola: baza }
+  - { rodzaj: puree-truskawkowe, ilosc: 50, jednostka: ml, rola: slodki }
+kroki:
+  - Dobrze schłodź prosecco, puree i kieliszek.
+  - Wlej puree truskawkowe do kieliszka.
+  - Powoli dolej prosecco.
+  - Lekko zamieszaj od dołu i podawaj od razu.
+zamiennik_bezalkoholowy: "Rossini 0%: zamiast prosecco 100 ml wody gazowanej lub bezalkoholowego wina musującego. Puree jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/bellini/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1697/rossini
+    odczyt: "2026-11-26"
+uwagi: "IBA wymienia Rossini jako wariant Bellini z puree truskawkowym, bez ilości; przyjęte ilości Bellini (uproszczenie S8). Difford's: świeże truskawki, likier i cytryna."
+porcja: "3C"
+status: zaakceptowane

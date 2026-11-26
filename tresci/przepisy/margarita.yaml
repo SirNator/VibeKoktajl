@@ -1,0 +1,36 @@
+# F15, porcja 3: przepis (nr 29 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: margarita
+nazwa: Margarita
+opis: Meksykański klasyk z tequili, likieru pomarańczowego i limonki, z solą na brzegu szkła.
+sposob_podania: Schłodzony kieliszek koktajlowy z solą na części brzegu, bez lodu; cząstka limonki.
+okazje:
+  - urodziny
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - kwasny
+  - orzezwiajacy
+moc: mocny
+moc_procent: 22
+popularny: tak
+skladniki:
+  - { rodzaj: tequila, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: likier-pomaranczowy, ilosc: 20, jednostka: ml, rola: slodki }
+  - { rodzaj: sok-z-limonki, ilosc: 20, jednostka: ml, rola: kwasny }
+  - { rodzaj: sol, jednostka: do_uzupelnienia, rola: dekoracja }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Zwilż połowę brzegu schłodzonego kieliszka cząstką limonki i obtocz go w soli.
+  - Wstrząśnij w shakerze z lodem tequilę, likier i sok z limonki.
+  - Przecedź do przygotowanego kieliszka.
+  - Udekoruj limonką.
+zamiennik_bezalkoholowy: "Margarita 0%: zamiast tequili 50 ml wody gazowanej dolanej po przecedzeniu, zamiast likieru 20 ml soku pomarańczowego. Reszta jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/margarita/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1255/margarita
+    odczyt: "2026-11-26"
+uwagi: "IBA: tequila 50, likier 20, limonka 15, sól opcjonalnie. Difford's: tequila 45, likier 22,5, limonka 22,5 i syrop z agawy (poza listą). Limonka przyjęta pomiędzy."
+porcja: "3C"
+status: zaakceptowane

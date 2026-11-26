@@ -1,0 +1,34 @@
+# F15, porcja 3: przepis (nr 22 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: americano
+nazwa: Americano
+opis: Lekki włoski aperitif z Campari, słodkiego wermutu i wody gazowanej.
+sposob_podania: Niska szklanka z lodem, skórka z cytryny; pasuje też plaster pomarańczy.
+okazje:
+  - letni-wieczor
+  - wieczor-filmowy
+profile_smaku:
+  - gorzkawy
+  - orzezwiajacy
+moc: lekki
+moc_procent: 9
+popularny: tak
+skladniki:
+  - { rodzaj: campari, ilosc: 30, jednostka: ml, rola: baza }
+  - { rodzaj: wermut-czerwony-slodki, ilosc: 30, jednostka: ml, rola: baza }
+  - { rodzaj: woda-gazowana, ilosc: 60, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.1, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij szklankę kostkami lodu.
+  - Wlej Campari i wermut.
+  - Dopełnij wodą gazowaną i delikatnie zamieszaj.
+  - Ściśnij nad drinkiem pasek skórki z cytryny i dodaj go do szklanki.
+zamiennik_bezalkoholowy: "Americano 0%: zamiast Campari i wermutu po 30 ml toniku i soku żurawinowego. Woda gazowana, lód i cytryna jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/americano/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/61/americano
+    odczyt: "2026-11-26"
+uwagi: "IBA: po 30 ml i odrobina wody. Difford's: po 45 ml i 75 ml wody gazowanej."
+porcja: "3C"
+status: zaakceptowane

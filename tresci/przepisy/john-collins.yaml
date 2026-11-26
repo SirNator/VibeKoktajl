@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 11 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: john-collins
+nazwa: John Collins
+opis: Wysoki, lekko kwaśny drink z ginem i cytryną, dopełniony wodą gazowaną.
+sposob_podania: Wysoka szklanka z kostkami lodu, plaster cytryny; można dodać koktajlową wisienkę.
+okazje:
+  - urodziny
+  - letni-wieczor
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+moc: sredni
+moc_procent: 12
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 45, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: syrop-cukrowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: woda-gazowana, ilosc: 60, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij wysoką szklankę lodem.
+  - Wlej gin, sok z cytryny i syrop.
+  - Dolej wodę gazowaną i delikatnie zamieszaj.
+  - Udekoruj plastrem cytryny.
+zamiennik_bezalkoholowy: "John Collins 0%: zamiast ginu dolej 45 ml wody gazowanej więcej. Sok z cytryny, syrop i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/john-collins/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1069/john-collins
+    odczyt: "2026-11-26"
+uwagi: "IBA: gin 45, cytryna 30, syrop 15, woda 60. Difford's: gin 52,5, cytryna 22,5, syrop 15, woda 52,5. Sok z cytryny przyjęty pomiędzy."
+porcja: "3B"
+status: zaakceptowane

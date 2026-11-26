@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 21 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: hot-toddy
+nazwa: Hot Toddy
+opis: Rozgrzewający napój na chłodny wieczór ze szkockiej whisky, miodu, cytryny i goździków.
+sposob_podania: Żaroodporna szklanka lub kubek, gorące, bez lodu; plaster cytryny.
+okazje:
+  - swieta
+  - wieczor-filmowy
+profile_smaku:
+  - slodki
+  - kwasny
+moc: sredni
+moc_procent: 16
+popularny: tak
+skladniki:
+  - { rodzaj: whisky-szkocka, ilosc: 45, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 10, jednostka: ml, rola: kwasny }
+  - { rodzaj: miod, ilosc: 2, jednostka: lyzeczki, rola: slodki }
+  - { rodzaj: gozdziki, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: woda, ilosc: 60, jednostka: ml, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Zagotuj wodę i ogrzej szklankę odrobiną wrzątku, potem go wylej.
+  - Wlej whisky i sok z cytryny, dodaj miód i 3 goździki.
+  - Zalej gorącą wodą i mieszaj, aż miód się rozpuści.
+  - Dodaj plaster cytryny i podawaj od razu.
+zamiennik_bezalkoholowy: "Toddy 0%: zamiast whisky 45 ml mocnej, gorącej czarnej herbaty. Miód, cytryna, goździki i woda jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/987/hot-toddy-hot-scotch-and-lemon
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/Hot_toddy
+    odczyt: "2026-11-26"
+uwagi: "Ilości na podstawie Difford's: whisky 45, cytryna 7,5, syrop miodowy 7,5, syrop cukrowy 5, 3 goździki, wrzątek 60. Wikipedia podaje tylko składniki."
+porcja: "3C"
+status: zaakceptowane

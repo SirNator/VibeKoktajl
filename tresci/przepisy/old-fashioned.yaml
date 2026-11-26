@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 15 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: old-fashioned
+nazwa: Old Fashioned
+opis: Bourbon z odrobiną cukru i Angostury. Mocny, spokojny klasyk do powolnego picia.
+sposob_podania: Niska szklanka z dużymi kostkami lodu, pasek skórki pomarańczy lub wisienka.
+okazje:
+  - swieta
+  - wieczor-filmowy
+  - randka
+profile_smaku:
+  - wytrawny
+  - gorzkawy
+moc: mocny
+moc_procent: 33
+popularny: tak
+skladniki:
+  - { rodzaj: bourbon, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: cukier, ilosc: 1, jednostka: lyzeczki, rola: slodki }
+  - { rodzaj: angostura, ilosc: 20, jednostka: krople, rola: dodatek }
+  - { rodzaj: woda, ilosc: 5, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - W niskiej szklance zmieszaj cukier z Angosturą i wodą.
+  - Rozetrzyj, aż cukier się rozpuści.
+  - Napełnij szklankę dużymi kostkami lodu.
+  - Wlej bourbon i spokojnie mieszaj, aż drink się schłodzi.
+zamiennik_bezalkoholowy: "Old Fashioned 0%: zamiast bourbona 60 ml mocnej, zimnej czarnej herbaty, bez Angostury. Cukier, woda i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/old-fashioned/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/4782/old-fashioned
+    odczyt: "2026-11-26"
+uwagi: "IBA: bourbon 45, kostka cukru, kilka kropel Angostury i wody. Difford's: bourbon 60, syrop cukrowy 12,5, 3 dashe Angostury. Przyjęte: 1 dash to ok. 10 kropli."
+porcja: "3B"
+status: zaakceptowane

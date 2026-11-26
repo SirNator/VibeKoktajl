@@ -1,0 +1,36 @@
+# F15, porcja 3: przepis (nr 30 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: paloma
+nazwa: Paloma
+opis: Tequila z napojem grejpfrutowym, limonką i szczyptą soli. Rześka i lekko gorzka.
+sposob_podania: Wysoka szklanka z lodem, cząstka limonki.
+okazje:
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+  - gorzkawy
+moc: sredni
+moc_procent: 11
+popularny: tak
+skladniki:
+  - { rodzaj: tequila, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-limonki, ilosc: 10, jednostka: ml, rola: kwasny }
+  - { rodzaj: napoj-grejpfrutowy, ilosc: 100, jednostka: ml, rola: dodatek }
+  - { rodzaj: sol, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Wlej do wysokiej szklanki tequilę i sok z limonki, dodaj szczyptę soli.
+  - Wsyp lód.
+  - Dopełnij napojem grejpfrutowym.
+  - Delikatnie zamieszaj i udekoruj limonką.
+zamiennik_bezalkoholowy: "Paloma 0%: zamiast tequili dolej 50 ml napoju grejpfrutowego więcej. Limonka, sól i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/paloma/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1456/paloma
+    odczyt: "2026-11-26"
+uwagi: "IBA: tequila 50, limonka 5, szczypta soli, napój 100. Difford's: tequila 50, limonka 12,5, sok grejpfrutowy, syrop z agawy i napój 50. Limonka przyjęta pomiędzy."
+porcja: "3C"
+status: zaakceptowane

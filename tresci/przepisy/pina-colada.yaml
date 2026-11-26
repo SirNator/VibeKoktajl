@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 4 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: pina-colada
+nazwa: Piña Colada
+opis: Gęsty, kremowy koktajl o smaku ananasa i kokosa, miksowany z lodem.
+sposob_podania: Duży kielich ze słomką; do dekoracji plaster ananasa lub koktajlowa wisienka.
+okazje:
+  - urodziny
+  - letni-wieczor
+profile_smaku:
+  - slodki
+  - orzezwiajacy
+moc: lekki
+moc_procent: 8
+popularny: tak
+skladniki:
+  - { rodzaj: rum-bialy, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-ananasowy, ilosc: 70, jednostka: ml, rola: dodatek }
+  - { rodzaj: krem-kokosowy, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Wlej do blendera rum, sok ananasowy i krem kokosowy.
+  - Dodaj szklankę kruszonego lodu.
+  - Zmiksuj na gładką, gęstą masę.
+  - Przelej do dużego kielicha i podaj ze słomką.
+zamiennik_bezalkoholowy: "Virgin Colada: zamiast rumu dolej 50 ml soku ananasowego więcej. Krem kokosowy i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/pina-colada/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1526/pina-colada
+    odczyt: "2026-11-26"
+uwagi: "IBA: 50 ml rumu, 50 ml soku, 30 ml kremu. Difford's: 60 ml rumu, 80 ml soku, 20 ml kremu i sok z limonki. Ilość soku przyjęta pomiędzy."
+porcja: "3A"
+status: zaakceptowane

@@ -13,7 +13,27 @@
 - klucz: diffords-guide
   nazwa: Difford's Guide
   adres: https://www.diffordsguide.com
-  uzycie: dane i smak alkoholi
+  uzycie: dane i smak alkoholi, ilości i sposób przygotowania drinków
+
+- klucz: iba
+  nazwa: International Bartenders Association
+  adres: https://iba-world.com
+  uzycie: ilości i sposób przygotowania drinków
+
+- klucz: love-and-lemons
+  nazwa: Love and Lemons
+  adres: https://www.loveandlemons.com
+  uzycie: ilości w przepisie na drink
+
+- klucz: austria-info
+  nazwa: austria.info
+  adres: https://www.austria.info
+  uzycie: przepis na grzane wino
+
+- klucz: electric-blue-food
+  nazwa: Electric Blue Food
+  adres: https://electricbluefood.com
+  uzycie: proporcje w przepisie na drink
 
 - klucz: winnica-lidla
   nazwa: Winnica Lidla
@@ -188,7 +208,7 @@
 - klucz: wikipedia
   nazwa: Wikipedia
   adres: https://en.wikipedia.org
-  uzycie: dane produktów
+  uzycie: dane produktów i drinków
 
 - klucz: souschef
   nazwa: Sous Chef

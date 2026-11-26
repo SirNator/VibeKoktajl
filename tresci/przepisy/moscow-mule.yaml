@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 33 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: moscow-mule
+nazwa: Moscow Mule
+opis: Wódka z korzennym piwem imbirowym i limonką. Orzeźwiający i lekko pikantny.
+sposob_podania: Miedziany kubek lub niska szklanka z lodem, plasterek limonki.
+okazje:
+  - letni-wieczor
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+moc: lekki
+moc_procent: 9
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 45, jednostka: ml, rola: baza }
+  - { rodzaj: piwo-imbirowe, ilosc: 120, jednostka: ml, rola: dodatek }
+  - { rodzaj: sok-z-limonki, ilosc: 10, jednostka: ml, rola: kwasny }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij kubek lub szklankę lodem.
+  - Wlej wódkę i sok z limonki.
+  - Dopełnij piwem imbirowym i delikatnie zamieszaj.
+  - Udekoruj plasterkiem limonki.
+zamiennik_bezalkoholowy: "Mule 0%: zamiast wódki dolej 45 ml piwa imbirowego więcej. Limonka i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/moscow-mule/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1366/moscow-mule
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA. Difford's: wódka 60, limonka 15, piwo imbirowe 90 i syrop cukrowy (poza listą)."
+porcja: "3D"
+status: zaakceptowane

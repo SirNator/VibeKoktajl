@@ -1,0 +1,37 @@
+# F15, porcja 3: przepis (nr 5 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: mai-tai
+nazwa: Mai Tai
+opis: Tropikalny koktajl z ciemnym rumem, likierem pomarańczowym, migdałową nutą i limonką.
+sposob_podania: Niska szklanka z kruszonym lodem, wyciśnięta połówka limonki i gałązka mięty, jeśli ją masz.
+okazje:
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - slodki
+  - kwasny
+  - orzezwiajacy
+moc: sredni
+moc_procent: 18
+popularny: tak
+skladniki:
+  - { rodzaj: rum-ciemny, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-limonki, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: likier-pomaranczowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: syrop-migdalowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: syrop-cukrowy, ilosc: 7.5, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.5, jednostka: szt, rola: dekoracja }
+kroki:
+  - Włóż do shakera lód i wlej wszystkie płynne składniki.
+  - Mocno wstrząśnij.
+  - Przecedź do niskiej szklanki wypełnionej kruszonym lodem.
+  - Udekoruj połówką limonki.
+zamiennik_bezalkoholowy: "Mai Tai 0%: zamiast rumu 60 ml soku ananasowego, zamiast likieru 15 ml soku pomarańczowego. Pomiń syrop cukrowy; reszta bez zmian."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/mai-tai/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1219/mai-tai-trader-vics
+    odczyt: "2026-11-26"
+uwagi: "IBA: dwa rumy po 30 ml, curaçao 15, migdałowy 15, limonka 30, cukrowy 7,5. Difford's: rum 60, curaçao 15, limonka 22,5, migdałowy 10, cukrowy 7,5. Jeden rum ciemny (uproszczenie S3)."
+porcja: "3A"
+status: zaakceptowane

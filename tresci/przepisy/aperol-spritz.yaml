@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 23 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: aperol-spritz
+nazwa: Aperol Spritz
+opis: Musujący, pomarańczowy aperitif z prosecco i Aperolu, lubiany latem.
+sposob_podania: Duży kieliszek do wina pełen lodu, plaster pomarańczy.
+okazje:
+  - urodziny
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - gorzkawy
+  - slodki
+moc: lekki
+moc_procent: 8
+popularny: tak
+skladniki:
+  - { rodzaj: prosecco, ilosc: 90, jednostka: ml, rola: baza }
+  - { rodzaj: aperol, ilosc: 60, jednostka: ml, rola: dodatek }
+  - { rodzaj: woda-gazowana, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij kieliszek do wina lodem.
+  - Wlej schłodzone prosecco i Aperol.
+  - Dodaj wodę gazowaną.
+  - Delikatnie zamieszaj i podawaj.
+zamiennik_bezalkoholowy: "Spritz 0%: zamiast prosecco 90 ml toniku, zamiast Aperolu 60 ml soku pomarańczowego. Woda gazowana i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/spritz/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/2908/aperol-spritz-aperitivo-spritz
+    odczyt: "2026-11-26"
+uwagi: "Oba źródła: prosecco 90, Aperol 60; Difford's dodaje 30 ml wody gazowanej, IBA odrobinę. Pomarańcza tylko w sposobie podania."
+porcja: "3C"
+status: zaakceptowane

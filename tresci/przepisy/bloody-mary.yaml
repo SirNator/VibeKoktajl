@@ -1,0 +1,38 @@
+# F15, porcja 3: przepis (nr 35 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: bloody-mary
+nazwa: Bloody Mary
+opis: Wytrawny, pikantny koktajl z wódki i soku pomidorowego, doprawiony jak danie.
+sposob_podania: Wysoka szklanka z lodem, cząstka cytryny; można dodać łodygę selera naciowego.
+okazje:
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - wytrawny
+  - kwasny
+moc: lekki
+moc_procent: 10
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 45, jednostka: ml, rola: baza }
+  - { rodzaj: sok-pomidorowy, ilosc: 90, jednostka: ml, rola: dodatek }
+  - { rodzaj: sok-z-cytryny, ilosc: 15, jednostka: ml, rola: kwasny }
+  - { rodzaj: sos-worcestershire, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: ostry-sos-paprykowy, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: sol-selerowa, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: pieprz, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Do szklanicy z lodem wlej wódkę, sok pomidorowy i sok z cytryny.
+  - Dodaj 2 chlusty sosu Worcestershire, kilka kropli ostrego sosu, sól selerową i pieprz.
+  - Delikatnie zamieszaj lub przelej kilka razy, bez wstrząsania.
+  - Przelej do szklanki z lodem, spróbuj, dopraw i udekoruj cytryną.
+zamiennik_bezalkoholowy: "Virgin Mary: zamiast wódki dolej 45 ml soku pomidorowego więcej. Sok z cytryny, przyprawy i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/bloody-mary/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/251/bloody-mary
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA, przyprawy do smaku. Difford's: wódka 60, sok pomidorowy 120, cytryna 15, 4 dashe sosu Worcestershire, 8 kropli ostrego sosu."
+porcja: "3D"
+status: zaakceptowane

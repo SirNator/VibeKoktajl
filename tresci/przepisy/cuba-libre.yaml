@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 3 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: cuba-libre
+nazwa: Cuba Libre
+opis: Rum z colą i świeżym akcentem limonki. Gotowy w minutę, dobry na większe spotkanie.
+sposob_podania: Wysoka szklanka pełna lodu, cząstka limonki.
+okazje:
+  - urodziny
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - slodki
+  - orzezwiajacy
+moc: lekki
+moc_procent: 9
+popularny: tak
+skladniki:
+  - { rodzaj: rum-bialy, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: cola, ilosc: 120, jednostka: ml, rola: dodatek }
+  - { rodzaj: sok-z-limonki, ilosc: 10, jednostka: ml, rola: kwasny }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij wysoką szklankę lodem.
+  - Wlej rum i sok z limonki.
+  - Dopełnij colą i krótko zamieszaj.
+  - Udekoruj cząstką limonki.
+zamiennik_bezalkoholowy: "Cola z limonką: zamiast rumu dolej 50 ml coli więcej. Sok z limonki, lód i cząstka limonki jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/cuba-libre/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/495/cuba-libre
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA. Difford's: 60 ml jasnozłotego rumu, rozgniecione cząstki limonki i kropla Angostury."
+porcja: "3A"
+status: zaakceptowane

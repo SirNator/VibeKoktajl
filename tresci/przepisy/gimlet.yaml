@@ -1,0 +1,33 @@
+# F15, porcja 3: przepis (nr 14 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: gimlet
+nazwa: Gimlet
+opis: Krótki, wyrazisty koktajl z dwóch składników – gin i słodko-kwaśny syrop limonkowy.
+sposob_podania: Schłodzony kieliszek koktajlowy, bez lodu, plasterek limonki.
+okazje:
+  - wieczor-filmowy
+  - randka
+profile_smaku:
+  - kwasny
+  - slodki
+moc: mocny
+moc_procent: 21
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: syrop-limonkowy, ilosc: 30, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Schłodź kieliszek.
+  - Wlej do shakera gin i syrop limonkowy, dodaj lód.
+  - Mocno wstrząśnij.
+  - Przecedź do kieliszka i udekoruj plasterkiem limonki.
+zamiennik_bezalkoholowy: "Gimlet 0%: zamiast ginu 60 ml toniku; syrop limonkowy jak w przepisie. Wymieszaj z lodem bez wstrząsania i przecedź."
+zrodla:
+  - adres: https://en.wikipedia.org/wiki/Gimlet_(cocktail)
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/832/gimlet-schumanns-recipe
+    odczyt: "2026-11-26"
+uwagi: "Wikipedia: od 2 do 4 części ginu na 1 część syropu limonkowego. Difford's: gin 60, syrop 37,5 i sok z cytryny (pominięty, uproszczenie S7). Przyjęte 2:1."
+porcja: "3B"
+status: zaakceptowane

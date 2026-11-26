@@ -1,0 +1,34 @@
+# F15, porcja 3: przepis (nr 7 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: gin-z-tonikiem
+nazwa: Gin z tonikiem
+opis: Klasyka na każdy wieczór – ziołowy gin, gorzkawy tonik i limonka.
+sposob_podania: Wysoka szklanka pełna lodu, cząstka limonki.
+okazje:
+  - letni-wieczor
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - gorzkawy
+moc: sredni
+moc_procent: 12
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: tonik, ilosc: 120, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Napełnij wysoką szklankę lodem.
+  - Wlej gin.
+  - Dolej schłodzony tonik, najlepiej po łyżce, żeby nie stracił bąbelków.
+  - Dodaj cząstkę limonki i raz delikatnie zamieszaj.
+zamiennik_bezalkoholowy: "Tonik z limonką: zamiast ginu dolej 50 ml toniku więcej i wyciśnij sok z cząstki limonki. Lód jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/835/gin-and-tonic
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/Gin_and_tonic
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w Difford's; Wikipedia podaje proporcję ginu do toniku od 1:1 do 1:3."
+porcja: "3A"
+status: zaakceptowane

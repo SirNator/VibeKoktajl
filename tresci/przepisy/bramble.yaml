@@ -1,0 +1,36 @@
+# F15, porcja 3: przepis (nr 12 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: bramble
+nazwa: Bramble
+opis: Gin z cytryną na kruszonym lodzie, polany likierem jeżynowym, który spływa w dół szklanki.
+sposob_podania: Niska szklanka z kopczykiem kruszonego lodu, plaster cytryny; można dodać jeżyny.
+okazje:
+  - letni-wieczor
+  - randka
+profile_smaku:
+  - kwasny
+  - slodki
+  - orzezwiajacy
+moc: sredni
+moc_procent: 17
+popularny: tak
+skladniki:
+  - { rodzaj: gin, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-cytryny, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: syrop-cukrowy, ilosc: 12.5, jednostka: ml, rola: slodki }
+  - { rodzaj: likier-jezynowy, ilosc: 15, jednostka: ml, rola: slodki }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: cytryna, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Wstrząśnij w shakerze z lodem gin, sok z cytryny i syrop.
+  - Przecedź do niskiej szklanki wypełnionej kruszonym lodem.
+  - Dosyp lodu tak, by powstał kopczyk.
+  - Polej po wierzchu likierem jeżynowym i udekoruj cytryną.
+zamiennik_bezalkoholowy: "Bramble 0%: zamiast ginu 50 ml wody gazowanej dolanej po przecedzeniu, zamiast likieru 10 ml grenadyny. Reszta jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/bramble/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/305/bramble
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA. Difford's: gin 45, cytryna 30, syrop 12,5, likier 12,5."
+porcja: "3B"
+status: zaakceptowane

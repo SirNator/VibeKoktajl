@@ -1,0 +1,34 @@
+# F15, porcja 3: przepis (nr 40 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: szarlotka
+nazwa: Szarlotka
+opis: Wódka z trawą żubrową, sok jabłkowy i cynamon. Polski drink o smaku jabłecznika.
+sposob_podania: Niska szklanka z lodem, szczypta cynamonu na wierzchu.
+okazje:
+  - swieta
+  - wieczor-filmowy
+  - impreza-ze-znajomymi
+profile_smaku:
+  - slodki
+  - orzezwiajacy
+moc: sredni
+moc_procent: 11
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-zubrowa, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-jablkowy, ilosc: 100, jednostka: ml, rola: dodatek }
+  - { rodzaj: cynamon, jednostka: do_uzupelnienia, rola: dekoracja }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij szklankę lodem.
+  - Wlej wódkę i dobrze schłodzony sok jabłkowy.
+  - Zamieszaj.
+  - Posyp szczyptą cynamonu.
+zamiennik_bezalkoholowy: "Szarlotka 0%: zamiast wódki dolej 50 ml soku jabłkowego więcej. Cynamon i lód jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1923/tatanka
+    odczyt: "2026-11-26"
+  - adres: https://electricbluefood.com/szarlotka-apple-juice-vodka-cocktail/
+    odczyt: "2026-11-26"
+uwagi: "Electric Blue Food: 1 część wódki na 2 części soku i cynamon. Difford's (Tatanka): wódka 60, sok 75 i sok z cytryny (poza listą). Przyjęte 1:2."
+porcja: "3D"
+status: zaakceptowane

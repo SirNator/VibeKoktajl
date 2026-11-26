@@ -1,0 +1,38 @@
+# F15, porcja 3: przepis (nr 1 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: mojito
+nazwa: Mojito
+opis: Rześki kubański klasyk z rumem, miętą i limonką, dopełniony wodą gazowaną.
+sposob_podania: Wysoka szklanka z kruszonym lodem, gałązka mięty i cząstka limonki.
+okazje:
+  - urodziny
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - orzezwiajacy
+  - kwasny
+  - slodki
+moc: sredni
+moc_procent: 12
+popularny: tak
+skladniki:
+  - { rodzaj: rum-bialy, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: sok-z-limonki, ilosc: 20, jednostka: ml, rola: kwasny }
+  - { rodzaj: cukier, ilosc: 2, jednostka: lyzeczki, rola: slodki }
+  - { rodzaj: mieta, ilosc: 10, jednostka: listki, rola: dodatek }
+  - { rodzaj: woda-gazowana, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - W szklance rozetrzyj lekko miętę z cukrem i sokiem z limonki, tak by nie porwać listków.
+  - Wlej odrobinę wody gazowanej i wsyp kruszony lód.
+  - Dodaj rum, dopełnij wodą gazowaną i delikatnie zamieszaj od dołu.
+  - Udekoruj miętą i cząstką limonki.
+zamiennik_bezalkoholowy: "Mojito 0%: zamiast rumu dolej 50 ml wody gazowanej i 5 ml soku z limonki więcej. Mięta, cukier i lód jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/mojito/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/1341/mojito
+    odczyt: "2026-11-26"
+uwagi: "IBA: 45 ml rumu, 20 ml limonki, 2 łyżeczki cukru. Difford's: 60 ml rumu, 15 ml limonki, syrop zamiast cukru."
+porcja: "3A"
+status: zaakceptowane

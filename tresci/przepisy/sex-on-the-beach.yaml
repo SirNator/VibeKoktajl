@@ -1,0 +1,35 @@
+# F15, porcja 3: przepis (nr 36 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: sex-on-the-beach
+nazwa: Sex on the Beach
+opis: Owocowy drink z wódką, likierem brzoskwiniowym, pomarańczą i żurawiną. Słodki i wakacyjny.
+sposob_podania: Wysoka szklanka z lodem; pasuje plaster pomarańczy.
+okazje:
+  - urodziny
+  - letni-wieczor
+  - impreza-ze-znajomymi
+profile_smaku:
+  - slodki
+  - orzezwiajacy
+moc: sredni
+moc_procent: 13
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 40, jednostka: ml, rola: baza }
+  - { rodzaj: likier-brzoskwiniowy, ilosc: 20, jednostka: ml, rola: slodki }
+  - { rodzaj: sok-pomaranczowy, ilosc: 40, jednostka: ml, rola: dodatek }
+  - { rodzaj: sok-zurawinowy, ilosc: 40, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij wysoką szklankę lodem.
+  - Wlej wódkę i likier brzoskwiniowy.
+  - Dolej sok pomarańczowy i żurawinowy.
+  - Delikatnie zamieszaj i podawaj.
+zamiennik_bezalkoholowy: "Plaża 0%: zamiast wódki 40 ml soku pomarańczowego więcej, zamiast likieru 20 ml soku ananasowego. Reszta jak w przepisie."
+zrodla:
+  - adres: https://iba-world.com/iba-cocktail/sex-on-the-beach/
+    odczyt: "2026-11-26"
+  - adres: https://www.diffordsguide.com/cocktails/recipe/4266/sex-on-the-beach
+    odczyt: "2026-11-26"
+uwagi: "Ilości jak w IBA. Difford's: wódka 45, likier brzoskwiniowy 20, soki po 30, sok ananasowy i likier malinowy (poza listą), podany warstwami."
+porcja: "3D"
+status: zaakceptowane

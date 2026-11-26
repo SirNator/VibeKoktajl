@@ -1,0 +1,32 @@
+# F15, porcja 3: przepis (nr 38 z lista-przepisow.md). Format: docs/plan.md, sekcja 7.
+klucz: white-russian
+nazwa: White Russian
+opis: Deserowy koktajl z wódki i likieru kawowego pod warstwą śmietanki.
+sposob_podania: Niska szklanka z lodem, śmietanka na wierzchu.
+okazje:
+  - swieta
+  - wieczor-filmowy
+profile_smaku:
+  - slodki
+moc: sredni
+moc_procent: 18
+popularny: tak
+skladniki:
+  - { rodzaj: wodka-czysta, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: likier-kawowy, ilosc: 25, jednostka: ml, rola: slodki }
+  - { rodzaj: smietanka, ilosc: 30, jednostka: ml, rola: dodatek }
+  - { rodzaj: lod, jednostka: do_uzupelnienia, rola: dodatek }
+kroki:
+  - Napełnij niską szklankę lodem.
+  - Wlej wódkę i likier kawowy, zamieszaj.
+  - Śmietankę wlej powoli po grzbiecie łyżki na wierzch.
+  - Podawaj od razu; zamieszaj przed piciem.
+zamiennik_bezalkoholowy: "White Russian 0%: zamiast wódki i likieru 60 ml zimnej mocnej kawy i 10 ml syropu cukrowego. Śmietanka i lód jak w przepisie."
+zrodla:
+  - adres: https://www.diffordsguide.com/cocktails/recipe/2093/white-russian
+    odczyt: "2026-11-26"
+  - adres: https://en.wikipedia.org/wiki/White_Russian_(cocktail)
+    odczyt: "2026-11-26"
+uwagi: "Difford's: wódka 60, likier 30, śmietanka 30. Wikipedia: wódka 50, likier 20, śmietanka 30. Likier przyjęty pomiędzy."
+porcja: "3D"
+status: zaakceptowane
