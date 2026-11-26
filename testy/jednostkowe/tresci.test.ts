@@ -132,6 +132,17 @@ describe('sprawdzanie treści', () => {
     expect(bledy).toBe('produkt „rum-premium”: pojemność 750 ml spoza listy dla kategorii');
   });
 
+  it('A18: w kategorii „inne” pojemność też musi być z listy, nie z przedziału', () => {
+    const zPojemnoscia = (ml: string) =>
+      bledyPo((t) => {
+        t.rodzaje[0].kategoria = 'inne';
+        t.produkty[0].pojemnosc_standardowa = ml;
+      });
+
+    expect(zPojemnoscia('250')).toBe('');
+    expect(zPojemnoscia('700')).toBe('produkt „rum-premium”: pojemność 700 ml spoza listy dla kategorii');
+  });
+
   it('zamiennik: najwyżej 300 znaków i ze źródłem', () => {
     expect(
       bledyPo((t) => {

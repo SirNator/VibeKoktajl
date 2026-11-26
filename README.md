@@ -18,8 +18,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
-| F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 do poprawy przy F06 (decyzja 26.11.2026) |
-| F06 | Dodawanie produktu do barku | MVP-1 | do zrobienia | — |
+| F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026) |
+| F06 | Dodawanie produktu do barku | MVP-1 | zbudowane, czeka na sprawdzenie ręczne | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; ekran sprawdzony w przeglądarce na udawanej usłudze; Faza C przed nami (zbiorczo K1) |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | do zrobienia | — |
@@ -40,7 +40,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 - Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
-- Do barku nie da się jeszcze dodawać produktów (F06); przyciski „Dodaj do barku”, „Szczegóły” i „Dalej” są nieaktywne z dopiskiem „wkrótce”. Do tego czasu w barku są tylko dane startowe kont testowych.
+- Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
+- Przyciski „Szczegóły” i „Dalej” są nieaktywne z dopiskiem „wkrótce”.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -167,6 +168,16 @@ npm run start
 4. Błąd: na komputerze w narzędziach przeglądarki (klawisz F12 → karta „Network”/„Sieć”) włącz tryb „Offline” i kliknij „✕” — pojawia się komunikat o braku połączenia, a pozycja zostaje. Potem wyłącz „Offline”.
 5. Pusty barek: usuń wszystkie pozycje — widzisz „Nie masz jeszcze produktów” i wskazówkę.
 6. Usunięte pozycje kont testowych przywraca ponowne `npm run dane:startowe`.
+
+**Sprawdzenie ręczne dodawania (F06):**
+
+1. Uruchom `npm run dev`, zaloguj się jako `tester_a` i przejdź do barku. Usuń „✕” pozycję „Woda gazowana (testowa)” — komunikat „Usunięto: …” znika sam po ok. 5 sekundach.
+2. Kliknij „+ Dodaj do barku”, a potem od razu „Dodaj produkt” — widzisz „Wybierz kategorię i produkt z listy”.
+3. Wybierz „Mocne alkohole” → „Havana Club Añejo 7 Años” → „1 l” → „Dodaj produkt”. Karta się zamyka, nowa pozycja ma „1 l”, 100% i znacznik „nowy”, a na dole jest „Dodano: … (1 l)”.
+4. Otwórz kartę ponownie i wybierz „Mocne alkohole” — ten rum jest wyszarzony z dopiskiem „(już w barku)”.
+5. Dodaj „Inne” → „Limonka” → ilość 6 (pozycja „6 szt.” bez paska) oraz „Wino” → „Martini Rosso” → „750 ml”. Barek ma teraz 5 produktów w 3 kategoriach.
+6. Błąd: w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i spróbuj dodać produkt — pojawia się komunikat o braku połączenia, a wybór zostaje. Wyłącz „Offline”.
+7. Odśwież stronę — dodane pozycje nadal są.
 
 **Testy:**
 

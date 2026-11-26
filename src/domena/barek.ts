@@ -3,6 +3,9 @@
 /** Stan produktu w ml poniżej tej wartości to ostrzeżenie. */
 export const PROG_NISKIEGO_STANU = 40;
 
+/** Po tym czasie znika komunikat o sukcesie („Dodano”, „Usunięto”); błędy zostają. */
+export const CZAS_KOMUNIKATU_MS = 5000;
+
 /** Kategorie w kolejności, w jakiej pokazuje je barek. */
 export const KATEGORIE = [
   { id: 'mocne_alkohole', nazwa: 'Mocne alkohole' },
@@ -13,8 +16,31 @@ export const KATEGORIE = [
 
 export type Kategoria = (typeof KATEGORIE)[number]['id'];
 
+/**
+ * Pojemności do wyboru przy dodawaniu, w ml (A18; „inne” według decyzji PA-8).
+ * Te same listy sprawdza baza (migracja F06).
+ */
+export const POJEMNOSCI: Record<Kategoria, readonly number[]> = {
+  mocne_alkohole: [200, 500, 700, 1000],
+  wino: [375, 750, 1500],
+  piwo: [330, 500],
+  inne: [200, 250, 330, 500, 1000, 1500],
+};
+
+export const MAKS_SZTUK = 20;
+
+/** Produkt z katalogu, który można dodać do barku. */
+export interface ProduktKatalogu {
+  id: string;
+  nazwa: string;
+  marka: string;
+  pojemnoscStandardowa: number;
+  rodzaj: { klucz: string; kategoria: Kategoria; jednostka: 'ml' | 'szt' };
+}
+
 export interface PozycjaBarku {
   id: string;
+  produktId: string;
   nazwa: string;
   marka: string;
   wycofany: boolean;
@@ -31,6 +57,10 @@ export const KOMUNIKATY_BARKU = {
   usunieto: (nazwa: string) => `Usunięto: ${nazwa}`,
   bladUsuwania: 'Nie udało się usunąć produktu. Spróbuj ponownie',
   bladOdczytu: 'Nie udało się wczytać barku. Spróbuj ponownie',
+  bezProduktu: 'Wybierz kategorię i produkt z listy',
+  dodano: (nazwa: string, ilosc: string) => `Dodano: ${nazwa} (${ilosc})`,
+  bladDodawania: 'Nie udało się dodać produktu. Spróbuj ponownie',
+  bladKatalogu: 'Nie udało się wczytać listy produktów. Spróbuj ponownie',
 } as const;
 
 const BEZ_MARKI = 'bez marki';
@@ -80,6 +110,42 @@ export const stanWProcentach = (pozycja: PozycjaBarku) =>
   pozycja.liczbaSztuk === null ? pozycja.stan : null;
 
 export const niskiStan = (stan: number) => stan < PROG_NISKIEGO_STANU;
+
+/** Lista drugiego pola formularza: pojemności kategorii albo liczba sztuk od 1 do 20. */
+export function opcjeIlosci({ rodzaj }: ProduktKatalogu): { wartosc: number; etykieta: string }[] {
+  if (rodzaj.jednostka === 'szt') {
+    return Array.from({ length: MAKS_SZTUK }, (_, i) => ({ wartosc: i + 1, etykieta: sztuki(i + 1, rodzaj.klucz) }));
+  }
+  return POJEMNOSCI[rodzaj.kategoria].map((ml) => ({ wartosc: ml, etykieta: pojemnosc(ml) }));
+}
+
+/** Standardowa pojemność produktu albo 1 sztuka. */
+export function domyslnaIlosc({ rodzaj, pojemnoscStandardowa }: ProduktKatalogu): number {
+  if (rodzaj.jednostka === 'szt') return 1;
+  const lista = POJEMNOSCI[rodzaj.kategoria];
+  // Import mógł zmienić kategorię rodzaju (F03-Z7): wtedy pierwsza pojemność z listy.
+  return lista.includes(pojemnoscStandardowa) ? pojemnoscStandardowa : lista[0];
+}
+
+/** Dodaje się tylko produkt i ilość; właściciela, datę i stan 100% nadaje baza. */
+export interface NowaPozycja {
+  produktId: string;
+  pojemnoscMl: number | null;
+  liczbaSztuk: number | null;
+}
+
+export function nowaPozycja({ id, rodzaj }: ProduktKatalogu, wartosc: number): NowaPozycja {
+  return rodzaj.jednostka === 'szt'
+    ? { produktId: id, pojemnoscMl: null, liczbaSztuk: wartosc }
+    : { produktId: id, pojemnoscMl: wartosc, liczbaSztuk: null };
+}
+
+/** Produkty jednej kategorii, alfabetycznie po nazwie z marką. */
+export function produktyKategorii(katalog: ProduktKatalogu[], kategoria: string): ProduktKatalogu[] {
+  return katalog
+    .filter((p) => p.rodzaj.kategoria === kategoria)
+    .sort((a, b) => nazwaZMarka(a).localeCompare(nazwaZMarka(b), 'pl'));
+}
 
 /** Tylko kategorie, w których coś jest; wewnątrz od najdawniej dodanej pozycji. */
 export function wKategoriach(pozycje: PozycjaBarku[]) {

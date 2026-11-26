@@ -2,6 +2,7 @@
 // Wszystkie wartości przychodzą jako teksty (tak czyta je skrypty/tresci/czytaj.ts),
 // więc liczby i znaczniki tak/nie są tu sprawdzane jawnie.
 // Reguły pól są takie jak ograniczenia w bazie, żeby import (F03, F04) nie odrzucał rekordów.
+import { POJEMNOSCI, type Kategoria } from './barek.ts';
 
 export const RODZINY_BAZ = ['rum', 'wermut', 'prosecco', 'gin', 'whisky'] as const;
 export const MIN_PRZEPISOW = 40;
@@ -17,14 +18,6 @@ const POZIOMY = ['premium', 'dyskont', 'standard'];
 const PROFILE_SMAKU = ['orzezwiajacy', 'slodki', 'kwasny', 'wytrawny', 'gorzkawy'];
 const MOCE = ['lekki', 'sredni', 'mocny'];
 const TAK_NIE = ['tak', 'nie'];
-// A18; dla „inne” baza sprawdza na razie przedział (F06 zawęzi go po PA-8).
-const POJEMNOSCI: Record<string, (ml: number) => boolean> = {
-  mocne_alkohole: (ml) => [200, 500, 700, 1000].includes(ml),
-  wino: (ml) => [375, 750, 1500].includes(ml),
-  piwo: (ml) => [330, 500].includes(ml),
-  inne: (ml) => ml >= 200 && ml <= 1500,
-};
-
 const POLA_WSPOLNE = ['klucz', 'zrodla', 'uwagi', 'porcja', 'status'];
 const POLA = {
   rodzaj: [
@@ -204,7 +197,8 @@ export function sprawdzTresci(tresci: Tresci): Raport {
     else if (rodzaj) {
       if (tekst(rodzaj.jednostka) === 'szt') {
         if (pojemnosc !== 0) bledy.push(`${gdzie}: produkt na sztuki ma pojemność 0`);
-      } else if (!POJEMNOSCI[tekst(rodzaj.kategoria)]?.(pojemnosc)) {
+        // Pojemność standardowa musi być do wybrania przy dodawaniu do barku (A18).
+      } else if (!POJEMNOSCI[tekst(rodzaj.kategoria) as Kategoria]?.includes(pojemnosc)) {
         bledy.push(`${gdzie}: pojemność ${pojemnosc} ml spoza listy dla kategorii`);
       }
     }

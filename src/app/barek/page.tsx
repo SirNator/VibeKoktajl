@@ -2,6 +2,7 @@
 // z innego urządzenia widać po odświeżeniu.
 import type { Metadata } from 'next';
 import { odczytajBarek } from '../../dane/barek.ts';
+import { odczytajKatalog } from '../../dane/katalog.ts';
 import { odczytajImie } from '../../dane/profil.ts';
 import { klientSerwera, wymagajUzytkownika } from '../../dane/serwer.ts';
 import { KOMUNIKATY_BARKU } from '../../domena/barek.ts';
@@ -15,7 +16,11 @@ export const metadata: Metadata = { title: 'Twój barek — VibeKoktajl' };
 export default async function EkranBarku() {
   await wymagajUzytkownika();
   const supabase = await klientSerwera();
-  const [profil, barek] = await Promise.all([odczytajImie(supabase), odczytajBarek(supabase)]);
+  const [profil, barek, katalog] = await Promise.all([
+    odczytajImie(supabase),
+    odczytajBarek(supabase),
+    odczytajKatalog(supabase),
+  ]);
   // Bez profilu albo przy błędzie odczytu ekran jest po prostu bez imienia.
   const imie = profil.ok ? profil.imie : null;
 
@@ -27,11 +32,17 @@ export default async function EkranBarku() {
         <p>Tu widzisz, co masz w domu. Na tej podstawie dobierzemy drinki i policzymy, czego brakuje.</p>
         {barek.ok ? (
           <>
-            {/* Dodawanie buduje F06. */}
-            <button type="button" className="przycisk-dodaj" disabled>
-              + Dodaj do barku <span className="wkrotce">wkrótce</span>
-            </button>
-            <ListaBarku pozycje={barek.pozycje} />
+            {!katalog.ok && (
+              <>
+                <p className="komunikat komunikat-blad" role="alert">
+                  {KOMUNIKATY_BARKU.bladKatalogu}
+                </p>
+                <a className="przycisk-drugorzedny" href={EKRAN_BARKU}>
+                  Odśwież
+                </a>
+              </>
+            )}
+            <ListaBarku pozycje={barek.pozycje} katalog={katalog.ok ? katalog.produkty : undefined} />
             {/* Ekran okazji buduje F08. */}
             <button type="button" className="przycisk-glowny przycisk-dalej" disabled>
               Dalej: wybierz okazję → <span className="wkrotce">wkrótce</span>

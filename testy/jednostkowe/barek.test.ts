@@ -15,6 +15,7 @@ import {
 
 const POZYCJA: PozycjaBarku = {
   id: '1',
+  produktId: 'produkt-1',
   nazwa: 'Gin',
   marka: 'Marka',
   wycofany: false,
@@ -79,6 +80,17 @@ describe('kategorie', () => {
 
     expect(wynik.map((k) => k.nazwa)).toEqual(['Piwo', 'Inne']);
     expect(wynik[1].pozycje.map((p) => p.id)).toEqual(['c', 'a']);
+  });
+
+  it('F05-KA1: wszystkie cztery: mocne alkohole, wino, piwo, inne (F05-Z4)', () => {
+    const pozycje = (['inne', 'piwo', 'wino', 'mocne_alkohole'] as const).map((kategoria, i) => ({
+      ...POZYCJA,
+      id: kategoria,
+      dodano: String(i),
+      rodzaj: { ...POZYCJA.rodzaj, kategoria },
+    }));
+
+    expect(wKategoriach(pozycje).map((k) => k.nazwa)).toEqual(['Mocne alkohole', 'Wino', 'Piwo', 'Inne']);
   });
 
   it('pusty barek nie ma kategorii', () => {

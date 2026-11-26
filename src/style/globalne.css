@@ -232,7 +232,8 @@ a.przycisk-drugorzedny {
 }
 
 /* Pole bez ramki, tylko linia na dole. */
-.pole input {
+.pole input,
+.pole select {
   width: 100%;
   min-height: 44px;
   padding: var(--odstep-2) 0;
@@ -245,8 +246,23 @@ a.przycisk-drugorzedny {
   font-size: var(--rozmiar-tekst);
 }
 
-.pole input:focus {
+.pole input:focus,
+.pole select:focus {
   border-bottom-color: var(--text);
+}
+
+/* Rozwinięta lista rysuje się poza kartą, więc potrzebuje własnych kolorów. */
+.pole select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.pole select option:disabled {
+  color: var(--muted);
+}
+
+.pole select:disabled {
+  opacity: 0.5;
 }
 
 .pole input[aria-invalid='true'] {
@@ -388,6 +404,24 @@ a.przycisk-drugorzedny {
   align-self: flex-end;
 }
 
+/* Karta dodawania: złoty (tu biały) obrys; wtedy tylko ona ma przycisk główny. */
+.strona .karta.karta-dodawania {
+  align-items: stretch;
+  border-color: var(--gold);
+}
+
+.barek:has(.karta-dodawania) .przycisk-dalej {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border-strong);
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-3);
+}
+
 /* Dopisek przy przyciskach, których działanie jeszcze powstaje. */
 .wkrotce {
   display: block;
@@ -425,6 +459,21 @@ a.przycisk-drugorzedny {
 
 .pozycja + .pozycja {
   border-top: 1px solid var(--border);
+}
+
+/* Dopiero co dodana pozycja: jaśniejsze tło i znacznik „nowy”. */
+.pozycja.pozycja-nowa {
+  padding-inline: var(--odstep-2);
+  background: var(--surface2);
+}
+
+.pozycja-nowa .pasek {
+  background: var(--border-strong);
+}
+
+.znacznik-nowy {
+  color: var(--text);
+  white-space: nowrap;
 }
 
 .pozycja-opis {

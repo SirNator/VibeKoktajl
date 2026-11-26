@@ -1,10 +1,11 @@
 // F05: ekran barku i usuwanie. Pozycje są wymyślone, a bazę udaje atrapa.
 import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import EkranBarku from '../../src/app/barek/page.tsx';
 import type { UsunieciePozycji } from '../../src/dane/barek.ts';
 import { odczytajBarek, usunPozycje } from '../../src/dane/barek.ts';
+import { odczytajKatalog } from '../../src/dane/katalog.ts';
 import { odczytajImie } from '../../src/dane/profil.ts';
 import type { Kategoria, PozycjaBarku } from '../../src/domena/barek.ts';
 import { ListaBarku } from '../../src/komponenty/ListaBarku.tsx';
@@ -17,7 +18,8 @@ vi.mock('../../src/dane/serwer.ts', () => ({
   klientSerwera: async () => ({}),
   wymagajUzytkownika: async () => ({}),
 }));
-vi.mock('../../src/dane/barek.ts', () => ({ odczytajBarek: vi.fn(), usunPozycje: vi.fn() }));
+vi.mock('../../src/dane/barek.ts', () => ({ odczytajBarek: vi.fn(), usunPozycje: vi.fn(), dodajPozycje: vi.fn() }));
+vi.mock('../../src/dane/katalog.ts', () => ({ odczytajKatalog: vi.fn() }));
 vi.mock('../../src/dane/profil.ts', () => ({ odczytajImie: vi.fn() }));
 
 function pozycja(
@@ -29,6 +31,7 @@ function pozycja(
   const { klucz = 'rodzaj', rodzajNazwa = 'Rodzaj', ...pola } = reszta;
   return {
     id,
+    produktId: `produkt-${id}`,
     nazwa,
     marka: 'Marka',
     wycofany: false,
@@ -220,20 +223,140 @@ describe('barek: usuwanie', () => {
   });
 });
 
+describe('barek: komunikaty i zaznaczenie po usuwaniu (poprawki po weryfikacji F05)', () => {
+  const BLAD = 'Nie udało się usunąć produktu. Spróbuj ponownie';
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /** Jak przeglądarka: przycisk, który staje się nieaktywny, traci zaznaczenie. */
+  function zgubZaznaczenie() {
+    const chwilowy = document.body.appendChild(document.createElement('button'));
+    chwilowy.focus();
+    chwilowy.remove();
+    expect(document.activeElement).toBe(document.body);
+  }
+
+  it('F05-Z1: udane usunięcie nie kasuje błędu innej pozycji', async () => {
+    const pierwsze = wstrzymana<UsunieciePozycji>();
+    const drugie = wstrzymana<UsunieciePozycji>();
+    vi.mocked(usunPozycje).mockReturnValueOnce(pierwsze.obietnica).mockReturnValueOnce(drugie.obietnica);
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    await kliknij(usun('Limonka'));
+    await act(async () => pierwsze.zakoncz({ ok: false, blad: BLAD }));
+    await act(async () => drugie.zakoncz({ ok: true, usunieto: true }));
+
+    expect(screen.getByRole('alert').textContent).toBe(BLAD);
+    expect(within(screen.getByRole('status')).getByText('Usunięto: Limonka')).toBeTruthy();
+
+    // Także usunięcie rozpoczęte po błędzie go nie kasuje.
+    vi.mocked(usunPozycje).mockResolvedValue({ ok: true, usunieto: true });
+    await kliknij(usun('Mięta'));
+    expect(screen.getByRole('alert').textContent).toBe(BLAD);
+
+    // Znika dopiero, gdy uda się usunąć tę samą pozycję.
+    await kliknij(usun('Martini Rosso'));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('F05-Z1: błąd znika razem z pozycją, której już nie ma na liście', async () => {
+    vi.mocked(usunPozycje).mockResolvedValue({ ok: false, blad: BLAD });
+    const { rerender } = render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    rerender(<ListaBarku pozycje={PIEC.filter((p) => p.nazwa !== 'Rosso')} />);
+
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('F05-Z2: po nieudanym usunięciu zaznaczenie wraca na to samo „✕”', async () => {
+    const zapis = wstrzymana<UsunieciePozycji>();
+    vi.mocked(usunPozycje).mockReturnValue(zapis.obietnica);
+    render(<ListaBarku pozycje={PIEC} />);
+    const przycisk = usun('Martini Rosso');
+
+    przycisk.focus();
+    await kliknij(przycisk);
+    zgubZaznaczenie();
+    await act(async () => zapis.zakoncz({ ok: false, blad: BLAD }));
+
+    expect(document.activeElement).toBe(przycisk);
+  });
+
+  it('F05-Z2: nie zabiera zaznaczenia, gdy użytkownik przeszedł dalej', async () => {
+    const zapis = wstrzymana<UsunieciePozycji>();
+    vi.mocked(usunPozycje).mockReturnValue(zapis.obietnica);
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    usun('Limonka').focus();
+    await act(async () => zapis.zakoncz({ ok: false, blad: BLAD }));
+
+    expect(document.activeElement).toBe(usun('Limonka'));
+  });
+
+  it('F05-Z3: komunikat o sukcesie znika po 5 sekundach, zaznaczenie zostaje na jego miejscu', async () => {
+    vi.useFakeTimers();
+    render(<ListaBarku pozycje={PIEC} />);
+    vi.mocked(usunPozycje).mockResolvedValue({ ok: true, usunieto: true });
+
+    await kliknij(usun('Martini Rosso'));
+    await act(async () => vi.advanceTimersByTime(4999));
+    expect(screen.getByText('Usunięto: Martini Rosso')).toBeTruthy();
+    await act(async () => vi.advanceTimersByTime(1));
+
+    expect(screen.queryByText('Usunięto: Martini Rosso')).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('status'));
+  });
+
+  it('F05-Z3: następny sukces liczy czas od nowa, a błąd zostaje', async () => {
+    vi.useFakeTimers();
+    vi.mocked(usunPozycje)
+      .mockResolvedValueOnce({ ok: false, blad: BLAD })
+      .mockResolvedValue({ ok: true, usunieto: true });
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    await kliknij(usun('Limonka'));
+    await act(async () => vi.advanceTimersByTime(4000));
+    await kliknij(usun('Mięta'));
+    await act(async () => vi.advanceTimersByTime(4000));
+    expect(screen.getByText('Usunięto: Mięta')).toBeTruthy();
+    await act(async () => vi.advanceTimersByTime(60_000));
+
+    expect(screen.queryByText(/Usunięto/)).toBeNull();
+    expect(screen.getByRole('alert').textContent).toBe(BLAD);
+  });
+});
+
 describe('barek: ekran', () => {
   beforeEach(() => {
     vi.mocked(odczytajImie).mockResolvedValue({ ok: true, imie: 'Ania' });
     vi.mocked(odczytajBarek).mockResolvedValue({ ok: true, pozycje: PIEC });
+    vi.mocked(odczytajKatalog).mockResolvedValue({ ok: true, produkty: [] });
   });
 
-  it('ma nagłówek z imieniem i przyciski dodawania oraz „Dalej”, jeszcze nieaktywne', async () => {
+  it('ma nagłówek z imieniem, aktywne dodawanie i „Dalej”, jeszcze nieaktywne', async () => {
     render(await EkranBarku());
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ania, to Twój barek');
     expect(screen.getByText('Cześć, Ania!')).toBeTruthy();
-    for (const nazwa of [/Dodaj do barku/, /Dalej: wybierz okazję →/]) {
-      expect((screen.getByRole('button', { name: nazwa }) as HTMLButtonElement).disabled).toBe(true);
-    }
+    expect((screen.getByRole('button', { name: '+ Dodaj do barku' }) as HTMLButtonElement).disabled).toBe(false);
+    const dalej = screen.getByRole('button', { name: /Dalej: wybierz okazję →/ }) as HTMLButtonElement;
+    expect(dalej.disabled).toBe(true);
+    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+  });
+
+  it('przy błędzie odczytu listy produktów barek zostaje, a zamiast dodawania jest komunikat', async () => {
+    vi.mocked(odczytajKatalog).mockResolvedValue({ ok: false });
+    render(await EkranBarku());
+
+    expect(screen.getByRole('alert').textContent).toBe('Nie udało się wczytać listy produktów. Spróbuj ponownie');
+    expect(screen.getByRole('link', { name: 'Odśwież' }).getAttribute('href')).toBe('/barek');
+    expect(screen.queryByRole('button', { name: /Dodaj do barku/ })).toBeNull();
     expect(screen.getAllByRole('listitem')).toHaveLength(5);
   });
 
