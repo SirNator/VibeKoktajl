@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   brakujaceZmienne,
-  publiczneZmienneZKluczemSecret,
+  publiczneZmienneZNiedozwolonymKluczem,
 } from '../src/domena/konfiguracja.ts';
 
 /** Błąd, którego komunikat można bezpiecznie pokazać (bez kluczy i danych kont). */
@@ -28,9 +28,11 @@ export function wymagajSrodowiska<N extends string>(nazwy: readonly N[]): Record
   if (braki.length > 0) {
     throw new BladSkryptu(`Brakuje ustawień w pliku .env: ${braki.join(', ')}`);
   }
-  const zle = publiczneZmienneZKluczemSecret(process.env);
+  const zle = publiczneZmienneZNiedozwolonymKluczem(process.env);
   if (zle.length > 0) {
-    throw new BladSkryptu(`Klucz z pełnymi uprawnieniami jest w publicznej zmiennej: ${zle.join(', ')}`);
+    throw new BladSkryptu(
+      `Publiczna zmienna ma niedozwolony klucz (dozwolony zaczyna się od sb_publishable_): ${zle.join(', ')}`,
+    );
   }
   if ((nazwy as readonly string[]).includes('SRODOWISKO') && process.env.SRODOWISKO!.trim() !== 'dev') {
     throw new BladSkryptu('To polecenie działa tylko na projekcie deweloperskim (SRODOWISKO=dev).');

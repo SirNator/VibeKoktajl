@@ -12,7 +12,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 ## Stan funkcji
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
-| F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 77/77; sprawdzenie ręczne i Faza C przed nami |
+| F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; sprawdzenie ręczne przed nami |
 | F15 | Treści startowe z researchu | MVP-1 | do zrobienia | — |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | do zrobienia | — |
 | F02 | Powitanie i imię w profilu | MVP-1 | do zrobienia | — |

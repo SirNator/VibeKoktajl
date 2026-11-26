@@ -29,9 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim, `npm test` 77/77).
+F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 1. Właściciel: sprawdzić ręcznie F00-KA1 (README, „Jak uruchomić lokalnie”) i w panelu Supabase konta `tester_a`, `tester_b` oraz włączone RLS; wylogować narzędzie (`npx.cmd supabase logout`).
-2. Faza C dla F00 w osobnej sesji (DEC-20).
+2. Właściciel: zdecydować o Z-01 (ryzyko obejścia blokady `.env`) i Z-03 (specyfikacja a plan w testach N1).
 3. Potem F15, porcja 1 (lista przepisów do akceptacji), i F01. F01 zaczyna od próby z adresem `.invalid` i włącza wyzwalacz nicku (funkcja `sprawdz_nick_konta` jest już w bazie).
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
@@ -314,6 +314,8 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F00: klucze publishable i secret działają z `@supabase/ssr` i `supabase-js`, a `db push --remote` bez Dockera (próby z planu); migracja sama włącza RLS i nadaje uprawnienia, więc nie zależy od domyślnych ustawień projektu.
 - 26.11.2026 · F00: pojemność dla kategorii „inne” baza sprawdza na razie jako przedział 200–1500 ml (A18); F06 zawęzi go po PA-8.
 - 26.11.2026 · F00: migrację przed wysłaniem sprawdziłem na bazie w pamięci (PGlite, poza repozytorium) z imitacją ról Supabase; nie zastępuje to testów na projekcie deweloperskim.
+- 26.11.2026 · F00, po weryfikacji (Z-02): nowe funkcje w bazie domyślnie może wywołać każdy (`PUBLIC`), bo `alter default privileges … in schema` tego nie odbiera (poprawia to komentarz w migracji fundamentu i wniosek o niezależności od domyślnych ustawień). Zasada zamiast nowej migracji: każda migracja po `create function` robi `revoke execute … from public, anon, authenticated` i nadaje prawo jawnie; pilnuje tego `testy/jednostkowe/funkcje-w-bazie.test.ts`, który nie widzi funkcji dodanych w panelu ani tworzonych poleceniem w tekście (`execute '…'`).
+- 26.11.2026 · F00, po weryfikacji (Z-04, Z-07): klucz publiczny musi zaczynać się od `sb_publishable_`; sprawdzają to ekran startowy i skrypty, nie budowanie, więc F01 przed użyciem klucza w przeglądarce musi sprawdzać go także przy budowaniu. `config.jsonc` ma hasło min. 8, ale `supabase config push` nadal nie należy uruchamiać: wysłałby też lokalne adresy i limity logowania z tego pliku, a o ustawieniach decyduje panel.
 
 ---
 

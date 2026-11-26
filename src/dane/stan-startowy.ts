@@ -3,7 +3,7 @@ import {
   KOMUNIKAT_BRAK_POLACZENIA,
   ZMIENNE_APLIKACJI,
   brakujaceZmienne,
-  publiczneZmienneZKluczemSecret,
+  publiczneZmienneZNiedozwolonymKluczem,
   type Srodowisko,
 } from '../domena/konfiguracja.ts';
 import { sprawdzPolaczenie } from './polaczenie.ts';
@@ -18,9 +18,9 @@ export async function komunikatStartowy(
     return `Brakuje ustawień w pliku .env: ${braki.join(', ')}. Uzupełnij je i uruchom aplikację ponownie.`;
   }
 
-  const zle = publiczneZmienneZKluczemSecret(srodowisko);
+  const zle = publiczneZmienneZNiedozwolonymKluczem(srodowisko);
   if (zle.length > 0) {
-    return `W pliku .env klucz z pełnymi uprawnieniami jest w publicznej zmiennej: ${zle.join(', ')}. Wpisz tam klucz publiczny.`;
+    return `W pliku .env publiczna zmienna ma niedozwolony klucz: ${zle.join(', ')}. Wpisz tam klucz publiczny (zaczyna się od sb_publishable_).`;
   }
 
   const polaczono = await polacz(

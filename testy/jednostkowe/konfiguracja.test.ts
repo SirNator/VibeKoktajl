@@ -34,6 +34,23 @@ describe('brak ustawień', () => {
     expect(komunikat).not.toContain('sb_secret_przyklad');
     expect(polacz).not.toHaveBeenCalled();
   });
+
+  // Zmyślone wartości: stary klucz service_role ma format JWT (trzy części oddzielone kropkami).
+  const STARY_KLUCZ = `zmyslony.${Buffer.from('{"role":"service_role"}').toString('base64url')}.podpis`;
+
+  it.each([
+    ['stary klucz service_role (JWT)', STARY_KLUCZ],
+    ['nieznany format', 'zmyslona-wartosc'],
+  ])('jako klucz publiczny nie przyjmuje: %s, i nie pokazuje wartości', async (_opis, wartosc) => {
+    const polacz = vi.fn();
+    const komunikat = await komunikatStartowy(
+      { ...POPRAWNE, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: wartosc },
+      polacz,
+    );
+    expect(komunikat).toContain('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+    expect(komunikat).not.toContain(wartosc);
+    expect(polacz).not.toHaveBeenCalled();
+  });
 });
 
 describe('połączenie z bazą', () => {
