@@ -10,7 +10,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 |---|---|---|---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcja 1 z 4 zaakceptowana | „F15: porcja 1 – lista przepisów” |
-| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | do zrobienia | — |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (przed sprawdzeniem ręcznym i Fazą C) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | do zrobienia | — |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
@@ -32,11 +32,11 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
-2. F01 zaczyna od próby z adresem `.invalid`, włącza wyzwalacz nicku (funkcja `sprawdz_nick_konta` jest już w bazie) i dodaje test Z-03 (`tester_a` → `tester_b`).
+2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Właściciel: sprawdzić ręcznie (README, „Sprawdzenie ręczne konta”), zdecydować o dopisaniu wyglądu logowania do `DESIGN.md` i wylogować narzędzie (`npx.cmd supabase logout`). Potem Faza C dla F01 w osobnej sesji, następnie F02.
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
-Pytania z sekcji 13.3: PA-9 potrzebne przed F01; PA-2, PA-8, PA-1, PA-7 przed odpowiednimi etapami.
+Pytania z sekcji 13.3: PA-2, PA-8, PA-1, PA-7 przed odpowiednimi etapami.
 
 ## 3. Przegląd specyfikacji (PASS / WARNING / FAIL)
 **Werdykt ogólny: WARNING.** Specyfikacja jest spójna i da się z niej budować; miała jedną sprzeczność wewnętrzną (FAIL: U-01), którą usuwa wersja 4 (DEC-16), i 19 uwag (WARNING: U-02…U-20), które da się zamknąć krótką decyzją właściciela — część zamknęły już decyzje z 16.11.2026 (patrz „Stan znalezisk po decyzjach” niżej). Sprawdziłem: kompletność modelu danych, zgodność kart ze specyfikacją i `AGENTS.md`, zależności między kartami, testowalność kryteriów, zgodność z `DESIGN.md`.
@@ -284,7 +284,8 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 
 ## 11. Później
 Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do jedzenia”, historia zużycia, reset hasła e-mailem, tryb offline, ekran administratora, propozycje agenta). Dopisane w Fazie A:
-- blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — po decyzji PA-9;
+- blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — poza MVP (decyzja PA-9);
+- sprawdzić, czy zalogowany może zapytaniem z pominięciem aplikacji zmienić swój nick (baza dopuszcza wtedy tylko adres zgodny z regułą), i zdecydować, czy to blokować;
 - nagłówek polityki treści (CSP) z ograniczeniem `font-src` do własnej domeny;
 - własne zdjęcia właściciela dla produktów bez zdjęcia z OFF (format w `tresci/zdjecia/` już przewidziany);
 - zdjęcia drinków z licencją (jeśli PA-2 = grafiki);
@@ -319,6 +320,10 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F00, po weryfikacji (Z-04, Z-07): klucz publiczny musi zaczynać się od `sb_publishable_`; sprawdzają to ekran startowy i skrypty, nie budowanie, więc F01 przed użyciem klucza w przeglądarce musi sprawdzać go także przy budowaniu. `config.jsonc` ma hasło min. 8, ale `supabase config push` nadal nie należy uruchamiać: wysłałby też lokalne adresy i limity logowania z tego pliku, a o ustawieniach decyduje panel.
 - 26.11.2026 · F15, porcja 1: lista jest w `tresci/lista-przepisow.md` (tabele do przeglądu; pliki YAML z sekcji 7 powstaną w porcji 3). Z 40 przepisów wynika 58 rodzajów, więc przy produkcie premium i dyskontowym katalog może przekroczyć szacowane 60–90 produktów (U-17).
 - 26.11.2026 · F15, porcja 1: liquor.com blokuje wyszukiwarkę agenta, a wiescirolnicze.pl i saveur.com odmówiły dostępu (403), więc nie są źródłami; przepisy spoza listy IBA opierają się na Difford's Guide, Wikipedii i pojedynczych innych stronach.
+- 26.11.2026 · F01: próba potwierdziła adres `.invalid` (sesja od razu po rejestracji; ten sam nick, także wielkimi literami, daje `user_already_exists`; 7 znaków hasła daje `weak_password`, a 73 `validation_failed`). Z dwóch rejestracji tego samego nicku w tej samej chwili druga dostaje błąd 500 bez kodu, więc podwójne kliknięcie blokuje formularz.
+- 26.11.2026 · F01: biblioteka Supabase w przeglądarce zawiera sam napis `sb_secret_`, więc test N3 szuka teraz klucza (przedrostek i co najmniej 8 dalszych znaków) — zmiana za zgodą właściciela. Zły klucz w publicznej zmiennej przerywa budowanie i uruchomienie (`next.config.ts`).
+- 26.11.2026 · F01: wylogowanie w tej bibliotece domyślnie kończy sesje na wszystkich urządzeniach, dlatego używamy `scope: 'local'`. Formularz ma `method="post"` i nieaktywny przycisk do załadowania skryptu, żeby nick i hasło nigdy nie trafiły do adresu strony.
+- 26.11.2026 · F01: testy bazy robią ok. 12 publicznych rejestracji na przebieg, a usługa pozwala na 30 w 5 minut z jednego adresu — częste uruchamianie `npm test` (także z dwóch sesji naraz) może dać fałszywe błędy.
 
 ---
 
@@ -335,6 +340,8 @@ Decyzje właściciela z 16.11.2026 są wpisane do specyfikacji (v4, DEC-16…DEC
 | PA-12 | **A**: TheCocktailDB nie jest źródłem danych ani zdjęć; przepisy własnymi słowami po sprawdzeniu w co najmniej dwóch niezależnych źródłach. | DEC-18; karta F15 |
 | PA-5 | Pola techniczne w modelu: `klucz` (Rodzaj składnika, Produkt, Przepis, Okazja), `wycofany` i `źródło informacji` (Produkt), `rodzina bazy` (Rodzaj składnika), `licencja zdjęcia` (Przepis). Konwencja „bez marki” dla lodu, wody, cytrusów, mięty i cukru: marka „bez marki”, sieć „dowolny sklep”, ten sam produkt jako premium i dyskontowy. | DEC-21; spec §6; karta F15; plan sekcje 6–7 |
 | PA-6 | Wariant **B**: tekst treści min. 16 px (18 px wg `DESIGN.md`), etykiety, znaczniki, przyciski i nawigacja min. 14 px (zamiast 11–12 px); fonty z własnej domeny. `DESIGN.md` poprawiony od razu w rozmiarach i źródle fontów (F00 buduje z nich style). Pozostałe propozycje z §9 pokazuję Ci do decyzji przy kartach: wygląd logowania (F01), grafika zastępcza i ramka zdjęć na białym tle (F05), ikona PWA i ekran „Brak połączenia” (F13). | DEC-22; spec §9; `DESIGN.md` |
+| PA-9 | MVP: limity usługi logowania i hasło min. 8 znaków; po przekroczeniu limitu „Zbyt wiele prób. Spróbuj za chwilę.”. Blokada konta i CAPTCHA w „Później” (26.11.2026). | plan sekcja 11 |
+| Z-03 | Test automatyczny `tester_a` → `tester_b` z pominięciem interfejsu, który niczego tym kontom nie usuwa ani trwale nie zmienia; specyfikacja bez zmian (26.11.2026). Usuwanie sprawdzają testy na kontach tymczasowych. | `testy/baza/tester-a-i-b.test.ts`; `docs/weryfikacja/F00.md` |
 
 Zasada „zużyty produkt znika z barku” (PA-4) została potwierdzona przez właściciela 16.11.2026 jako dotycząca **wszystkich** produktów, w ml i na sztuki.
 
@@ -351,6 +358,5 @@ Zasada „zużyty produkt znika z barku” (PA-4) została potwierdzona przez w�
 | PA-1 | pierwszym wdrożeniem (K1, dzień ok. 3–5); blokada przesunięta z F00 (F00 działa lokalnie) — potwierdzone 16.11.2026 | **Hosting (Q9) i charakter projektu.** Czy VibeKoktajl to projekt prywatny/portfolio bez zarobku, czy produkt dla szerszej grupy? Vercel Hobby jest tylko do użytku osobistego; w Hobby Vercel zastrzega trenowanie modeli AI na treściach klienta; DPA według odczytu tylko Pro/Enterprise; Supabase Free po 1 tygodniu nieaktywności wstrzymuje projekt i nie robi kopii. | (a) Vercel Hobby + Supabase Free na czas budowy i testów z danymi fikcyjnymi; **przed prawdziwymi użytkownikami** decyzja: Vercel Pro (20 USD/mies.) i Supabase Pro (cena do sprawdzenia w cenniku przy zakupie; nie weryfikowałem jej w tej fazie) albo inny hosting. Skutek: nic nie blokuje pracy, a koszt pojawia się dopiero przy bramce. |
 | PA-2 | F04 / F15 (porcja przepisów) | **Zdjęcia drinków (Q7).** Wybierasz: (A) grafiki generowane w stylu `DESIGN.md` (gradient z sylwetką szklanki jak w prototypie) albo (B) prawdziwe zdjęcia z Unsplash/Pexels (licencja bez podpisu, ale 40 zdjęć to dodatkowy czas i ryzyko niedopasowania stylu). | **A** dla MVP, B jako „Później”. Skutek: zero licencji i czasu na zdjęcia; karty drinków wyglądają jak w prototypie. |
 | PA-8 | F09 / F06 | **Jednostki i listy (U-13, U-15).** (1) łyżeczka = 5 ml, kropla = 0,05 ml; „listki” i „do uzupełnienia” tylko sprawdzają obecność i nie są odejmowane; (2) pojemności kategorii „inne”: 200, 250, 330, 500, 1000, 1500 ml (z prototypu). Zgoda? | Tak. |
-| PA-9 | F01 | **Blokada po 5 próbach (U-04).** Darmowy plan Supabase ma tylko limit zapytań na adres IP, bez blokady konta. Akceptujesz na MVP: limity usługi + hasło min. 8 znaków, a blokadę lub CAPTCHA (zewnętrzna usługa, więcej danych o odwiedzających) odkładamy do „Później”? | Tak; ryzyko niskie przy P1 (brak e-maila, brak danych szczególnych). |
 
-**Stan:** do startu F00 brakuje tylko zadań Z-1…Z-4. PA-1 potrzebuję przed pierwszym wdrożeniem, PA-2, PA-8 i PA-9 przed odpowiednimi kartami, PA-7 przed F11.
+**Stan:** do startu F00 brakuje tylko zadań Z-1…Z-4. PA-1 potrzebuję przed pierwszym wdrożeniem, PA-2 i PA-8 przed odpowiednimi kartami, PA-7 przed F11.

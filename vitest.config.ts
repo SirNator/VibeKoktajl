@@ -14,7 +14,9 @@ export default defineConfig({
         test: {
           name: 'build',
           include: ['testy/build/**/*.test.ts'],
-          testTimeout: 60_000,
+          // Dwa budowania naraz pisałyby do tego samego folderu.
+          fileParallelism: false,
+          testTimeout: 300_000,
           hookTimeout: 300_000,
         },
       },

@@ -11,6 +11,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 const KATALOG = fileURLToPath(new URL('../../', import.meta.url));
 // Zmyślony klucz podstawiony na czas budowania: gdyby kod przeniósł klucz do przeglądarki, tu go widać.
 const KLUCZ_KONTROLNY = 'sb_secret_KLUCZ_KONTROLNY_TESTU_N3';
+// Szukamy klucza, nie samego przedrostka: biblioteka Supabase w przeglądarce zawiera napis
+// „sb_secret_”, żeby rozpoznawać rodzaj klucza (zmiana za zgodą właściciela, F01).
+const WZOR_KLUCZA = /sb_secret_[A-Za-z0-9_-]{8,}/;
 
 let pliki: { sciezka: string; tresc: string }[] = [];
 
@@ -52,8 +55,13 @@ describe('kod wysyłany do przeglądarki', () => {
     expect(plikiZawierajace('EB Garamond').length).toBeGreaterThan(0);
   });
 
+  it('wzór klucza rozpoznaje klucz, a nie sam przedrostek (kontrola)', () => {
+    expect(WZOR_KLUCZA.test(`x="${KLUCZ_KONTROLNY}"`)).toBe(true);
+    expect(WZOR_KLUCZA.test('e.startsWith("sb_secret_")')).toBe(false);
+  });
+
   it('nie zawiera klucza z pełnymi uprawnieniami', () => {
-    expect(plikiZawierajace('sb_secret_')).toEqual([]);
+    expect(pliki.filter((plik) => WZOR_KLUCZA.test(plik.tresc)).map((plik) => plik.sciezka)).toEqual([]);
     expect(plikiZawierajace('SUPABASE_SECRET_KEY')).toEqual([]);
     const prawdziwy = prawdziwyKluczZEnv();
     if (prawdziwy) expect(plikiZawierajace(prawdziwy).length).toBe(0);

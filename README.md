@@ -14,7 +14,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 |---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; sprawdzenie ręczne przed nami |
 | F15 | Treści startowe z researchu | MVP-1 | w trakcie (porcja 1 z 4) | lista 40 przepisów zaakceptowana przez właściciela 26.11.2026; liczby na bazy i okazje sprawdzone jednorazowym skryptem |
-| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | do zrobienia | — |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; sprawdzenie ręczne i Faza C przed nami |
 | F02 | Powitanie i imię w profilu | MVP-1 | do zrobienia | — |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
@@ -36,6 +36,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 ## Znane ograniczenia
 - Aplikacja działa tylko online.
 - Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło zmienia właściciel aplikacji.
+- Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 
@@ -104,6 +105,21 @@ npm run dev
 ```
 
 Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env`, kilka produktów i 2 tymczasowe przepisy; można je ładować wielokrotnie.
+
+**Sprawdzenie ręczne konta (F01):**
+
+1. Przy działającym `npm run dev` otwórz http://localhost:3000, wybierz „Załóż konto”, wpisz zmyślony nick i hasło testowe (min. 8 znaków). Powinien pojawić się ekran „Cześć!”.
+2. Kliknij „Konto”, potem „Wyloguj się”. Wróci ekran logowania; po wpisaniu adresu http://localhost:3000/barek nadal widzisz logowanie.
+3. Załóż konto z nickiem `tester_a` — zobaczysz „Ten nick jest już zajęty”. Zaloguj się złym hasłem — „Nieprawidłowy nick lub hasło”.
+4. Telefon w tej samej sieci Wi-Fi: zatrzymaj `npm run dev` i uruchom dwa polecenia niżej. Na telefonie otwórz adres z linii „Network”, którą wypisze drugie polecenie, i zaloguj się tym samym nickiem. Gdy Windows zapyta o zaporę, zezwól tylko dla sieci prywatnej. To połączenie nie jest szyfrowane, więc używaj wyłącznie kont testowych.
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run start
+```
 
 **Testy:**
 

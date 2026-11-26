@@ -1,0 +1,15 @@
+// Kto może zobaczyć który adres. Domyślnie brak dostępu: publiczne są tylko adresy z listy,
+// więc ekrany z kolejnych kart są chronione bez dopisywania ich tutaj.
+
+export const EKRAN_LOGOWANIA = '/';
+export const EKRAN_PO_ZALOGOWANIU = '/powitanie';
+export const EKRAN_KONTA = '/konto';
+export const EKRAN_O_DANYCH = '/dane';
+
+const PUBLICZNE = new Set<string>([EKRAN_LOGOWANIA, EKRAN_O_DANYCH]);
+
+/** Dokąd odesłać odwiedzającego albo null, gdy może zostać pod tym adresem. */
+export function przekierowanie(sciezka: string, zalogowany: boolean): string | null {
+  if (zalogowany) return sciezka === EKRAN_LOGOWANIA ? EKRAN_PO_ZALOGOWANIU : null;
+  return PUBLICZNE.has(sciezka) ? null : EKRAN_LOGOWANIA;
+}
