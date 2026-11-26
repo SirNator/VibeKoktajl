@@ -34,10 +34,10 @@ Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfika
 1. F15, porcja 2 zaakceptowana 26.11.2026 (partie A–D): 58 rodzajów w `tresci/rodzaje.yaml` i 87 produktów w `tresci/produkty/`, źródła w `tresci/zrodla.yaml`; F03 ma już produkty do importu. Polecenie `tresci:sprawdz` jeszcze nie istnieje (pliki sprawdził jednorazowy skrypt). Dalej w F15: porcja 3 (przepisy, po decyzji PA-2) i porcja 4 (okazje i zamienniki).
 2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Panel Supabase nie ma opcji wpisania nowego hasła (sprawdził właściciel); skrypt do zmiany hasła odłożony, jest warunkiem przed prawdziwymi danymi.
    F02 zbudowana 26.11.2026 (bez zmian w bazie; na życzenie właściciela w tej samej sesji co F01), `npm test` 206/206. 26.11.2026 właściciel sprawdził powitanie ręcznie na komputerze i telefonie (F02-KA1 i KA5). Faza C: WARNING (`docs/weryfikacja/F02.md`); za zgodą właściciela poprawione Z3 i Z4, Z1 przy F05, Z2 i Z6 w „Później”, Z5 bez zmian. Następnie F03 (po produktach z F15).
-3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
+3. Zdjęcia drinków rozstrzygnięte 26.11.2026 (PA-2): grafiki w stylu aplikacji, więc F15, porcja 3 nie szuka zdjęć przepisów i może ruszać. Q7 w specyfikacji czeka na zgodę właściciela na dopisanie tej decyzji.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
-Pytania z sekcji 13.3: PA-2, PA-8, PA-1, PA-7 przed odpowiednimi etapami.
+Pytania z sekcji 13.2 i 13.3: PA-8, PA-1, PA-7 przed odpowiednimi etapami.
 
 ## 3. Przegląd specyfikacji (PASS / WARNING / FAIL)
 **Werdykt ogólny: WARNING.** Specyfikacja jest spójna i da się z niej budować; miała jedną sprzeczność wewnętrzną (FAIL: U-01), którą usuwa wersja 4 (DEC-16), i 19 uwag (WARNING: U-02…U-20), które da się zamknąć krótką decyzją właściciela — część zamknęły już decyzje z 16.11.2026 (patrz „Stan znalezisk po decyzjach” niżej). Sprawdziłem: kompletność modelu danych, zgodność kart ze specyfikacją i `AGENTS.md`, zależności między kartami, testowalność kryteriów, zgodność z `DESIGN.md`.
@@ -292,7 +292,7 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - pasek kroków „Barek → Okazja → Propozycje → Drink” (spec §5): żadna karta nie opisuje jego budowy — decyzja właściciela przy F05;
 - wejście po adresie na barek lub konto przed podaniem imienia pokazuje nagłówek bez powitania i nie odsyła na ekran powitalny (karta F02 tego nie wymaga);
 - własne zdjęcia właściciela dla produktów bez zdjęcia z OFF (format w `tresci/zdjecia/` już przewidziany);
-- zdjęcia drinków z licencją (jeśli PA-2 = grafiki);
+- prawdziwe zdjęcia drinków z licencją (PA-2: w MVP grafiki w stylu aplikacji);
 - cykliczny zrzut bazy poza repozytorium i sposób utrzymania projektu przy planie darmowym (R7);
 - skrypt właściciela do zmiany hasła użytkownika (panel Supabase tego nie umożliwia, sprawdzone 26.11.2026); odłożony decyzją właściciela, potrzebny przed prawdziwymi danymi razem z poprawką A15 za jego zgodą;
 - skrypt do wycofywania produktów z katalogu (oznaczenie „wycofany”, A20) — w MVP robi to właściciel w panelu;
@@ -353,6 +353,7 @@ Decyzje właściciela z 16.11.2026 są wpisane do specyfikacji (v4, DEC-16…DEC
 | PA-6 | Wariant **B**: tekst treści min. 16 px (18 px wg `DESIGN.md`), etykiety, znaczniki, przyciski i nawigacja min. 14 px (zamiast 11–12 px); fonty z własnej domeny. `DESIGN.md` poprawiony od razu w rozmiarach i źródle fontów (F00 buduje z nich style). Pozostałe propozycje z §9 pokazuję Ci do decyzji przy kartach: wygląd logowania (F01), grafika zastępcza i ramka zdjęć na białym tle (F05), ikona PWA i ekran „Brak połączenia” (F13). | DEC-22; spec §9; `DESIGN.md` |
 | PA-9 | MVP: limity usługi logowania i hasło min. 8 znaków; po przekroczeniu limitu „Zbyt wiele prób. Spróbuj za chwilę.”. Blokada konta i CAPTCHA w „Później” (26.11.2026). | plan sekcja 11 |
 | Z-03 | Test automatyczny `tester_a` → `tester_b` z pominięciem interfejsu, który niczego tym kontom nie usuwa ani trwale nie zmienia; specyfikacja bez zmian (26.11.2026). Usuwanie sprawdzają testy na kontach tymczasowych. | `testy/baza/tester-a-i-b.test.ts`; `docs/weryfikacja/F00.md` |
+| PA-2 | **A**: zamiast zdjęć drinków grafiki generowane w stylu `DESIGN.md` (gradient z sylwetką szklanki jak w prototypie); prawdziwe zdjęcia w „Później” (26.11.2026). Dotyczy pytania Q7. | plan sekcja 11; specyfikacja: czeka na zgodę właściciela |
 
 Zasada „zużyty produkt znika z barku” (PA-4) została potwierdzona przez właściciela 16.11.2026 jako dotycząca **wszystkich** produktów, w ml i na sztuki.
 
@@ -367,7 +368,6 @@ Zasada „zużyty produkt znika z barku” (PA-4) została potwierdzona przez w�
 | ID | Potrzebne przed | Pytanie | Rekomendacja i skutek |
 |---|---|---|---|
 | PA-1 | pierwszym wdrożeniem (K1, dzień ok. 3–5); blokada przesunięta z F00 (F00 działa lokalnie) — potwierdzone 16.11.2026 | **Hosting (Q9) i charakter projektu.** Czy VibeKoktajl to projekt prywatny/portfolio bez zarobku, czy produkt dla szerszej grupy? Vercel Hobby jest tylko do użytku osobistego; w Hobby Vercel zastrzega trenowanie modeli AI na treściach klienta; DPA według odczytu tylko Pro/Enterprise; Supabase Free po 1 tygodniu nieaktywności wstrzymuje projekt i nie robi kopii. | (a) Vercel Hobby + Supabase Free na czas budowy i testów z danymi fikcyjnymi; **przed prawdziwymi użytkownikami** decyzja: Vercel Pro (20 USD/mies.) i Supabase Pro (cena do sprawdzenia w cenniku przy zakupie; nie weryfikowałem jej w tej fazie) albo inny hosting. Skutek: nic nie blokuje pracy, a koszt pojawia się dopiero przy bramce. |
-| PA-2 | F04 / F15 (porcja przepisów) | **Zdjęcia drinków (Q7).** Wybierasz: (A) grafiki generowane w stylu `DESIGN.md` (gradient z sylwetką szklanki jak w prototypie) albo (B) prawdziwe zdjęcia z Unsplash/Pexels (licencja bez podpisu, ale 40 zdjęć to dodatkowy czas i ryzyko niedopasowania stylu). | **A** dla MVP, B jako „Później”. Skutek: zero licencji i czasu na zdjęcia; karty drinków wyglądają jak w prototypie. |
 | PA-8 | F09 / F06 | **Jednostki i listy (U-13, U-15).** (1) łyżeczka = 5 ml, kropla = 0,05 ml; „listki” i „do uzupełnienia” tylko sprawdzają obecność i nie są odejmowane; (2) pojemności kategorii „inne”: 200, 250, 330, 500, 1000, 1500 ml (z prototypu). Zgoda? | Tak. |
 
-**Stan:** do startu F00 brakuje tylko zadań Z-1…Z-4. PA-1 potrzebuję przed pierwszym wdrożeniem, PA-2 i PA-8 przed odpowiednimi kartami, PA-7 przed F11.
+**Stan:** do startu F00 brakuje tylko zadań Z-1…Z-4. PA-1 potrzebuję przed pierwszym wdrożeniem, PA-8 przed odpowiednimi kartami, PA-7 przed F11.
