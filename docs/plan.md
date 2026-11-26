@@ -9,7 +9,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | ID | Funkcja | Priorytet | Poziom | Kamień / dni | Zależy od | Status | Commit |
 |---|---|---|---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
-| F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | do zrobienia | — |
+| F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcja 1 z 4 zaakceptowana | „F15: porcja 1 – lista przepisów” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | do zrobienia | — |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | do zrobienia | — |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
@@ -30,9 +30,10 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 
 ## 2. Następny krok
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
-1. Właściciel: sprawdzić ręcznie F00-KA1 (README, „Jak uruchomić lokalnie”) i w panelu Supabase konta `tester_a`, `tester_b` oraz włączone RLS; wylogować narzędzie (`npx.cmd supabase logout`).
-2. Właściciel: zdecydować o Z-01 (ryzyko obejścia blokady `.env`) i Z-03 (specyfikacja a plan w testach N1).
-3. Potem F15, porcja 1 (lista przepisów do akceptacji), i F01. F01 zaczyna od próby z adresem `.invalid` i włącza wyzwalacz nicku (funkcja `sprawdz_nick_konta` jest już w bazie).
+Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
+1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
+2. F01 zaczyna od próby z adresem `.invalid`, włącza wyzwalacz nicku (funkcja `sprawdz_nick_konta` jest już w bazie) i dodaje test Z-03 (`tester_a` → `tester_b`).
+3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
 Pytania z sekcji 13.3: PA-9 potrzebne przed F01; PA-2, PA-8, PA-1, PA-7 przed odpowiednimi etapami.
@@ -316,6 +317,8 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F00: migrację przed wysłaniem sprawdziłem na bazie w pamięci (PGlite, poza repozytorium) z imitacją ról Supabase; nie zastępuje to testów na projekcie deweloperskim.
 - 26.11.2026 · F00, po weryfikacji (Z-02): nowe funkcje w bazie domyślnie może wywołać każdy (`PUBLIC`), bo `alter default privileges … in schema` tego nie odbiera (poprawia to komentarz w migracji fundamentu i wniosek o niezależności od domyślnych ustawień). Zasada zamiast nowej migracji: każda migracja po `create function` robi `revoke execute … from public, anon, authenticated` i nadaje prawo jawnie; pilnuje tego `testy/jednostkowe/funkcje-w-bazie.test.ts`, który nie widzi funkcji dodanych w panelu ani tworzonych poleceniem w tekście (`execute '…'`).
 - 26.11.2026 · F00, po weryfikacji (Z-04, Z-07): klucz publiczny musi zaczynać się od `sb_publishable_`; sprawdzają to ekran startowy i skrypty, nie budowanie, więc F01 przed użyciem klucza w przeglądarce musi sprawdzać go także przy budowaniu. `config.jsonc` ma hasło min. 8, ale `supabase config push` nadal nie należy uruchamiać: wysłałby też lokalne adresy i limity logowania z tego pliku, a o ustawieniach decyduje panel.
+- 26.11.2026 · F15, porcja 1: lista jest w `tresci/lista-przepisow.md` (tabele do przeglądu; pliki YAML z sekcji 7 powstaną w porcji 3). Z 40 przepisów wynika 58 rodzajów, więc przy produkcie premium i dyskontowym katalog może przekroczyć szacowane 60–90 produktów (U-17).
+- 26.11.2026 · F15, porcja 1: liquor.com blokuje wyszukiwarkę agenta, a wiescirolnicze.pl i saveur.com odmówiły dostępu (403), więc nie są źródłami; przepisy spoza listy IBA opierają się na Difford's Guide, Wikipedii i pojedynczych innych stronach.
 
 ---
 
