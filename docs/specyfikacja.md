@@ -377,7 +377,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 6. Przegląd i akceptacja treści przygotowanych przez agenta — w F15, przed F03.
 7. Projekt produkcyjny Supabase, klucze produkcyjne, import treści na produkcję — przed bramką prawdziwych danych.
 
-Trail-code nie jest zainstalowany; wnioski z sesji trafiają do sekcji „Wnioski” w `docs/plan.md`. Można go dodać później.
+Trail-code jest zainstalowany; wnioski z pracy trafiają do `.trail/learnings/`.
 
 **Fazy:**
 - **Faza A — plan techniczny** (nowa sesja, poziom Najwyższy, raz): przegląd specyfikacji (PASS / WARNING / FAIL), sprawdzenie usług i licencji w aktualnej dokumentacji, `docs/plan.md`. Bez kodu.
