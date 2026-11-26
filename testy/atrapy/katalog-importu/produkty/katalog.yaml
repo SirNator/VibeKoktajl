@@ -1,0 +1,92 @@
+# Kody kreskowe są zmyślone. Atrapa źródła zna zdjęcie tylko dla pierwszego z nich.
+- klucz: test-f03-rum-premium
+  marka: Marka testowa F03
+  nazwa: Rum biały
+  rodzaj: test-f03-rum
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  pochodzenie: Zmyślone
+  opis: Zmyślony rum do testów.
+  cechy_smaku: [lekki, wanilia]
+  kod_kreskowy: "0080000099901"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/0080000099901
+    licencja: licencja testowa
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: &zrodla
+    - adres: https://przyklad.invalid
+      odczyt: "2026-11-26"
+
+- klucz: test-f03-rum-dyskont
+  marka: Marka testowa F03
+  nazwa: Rum tani
+  rodzaj: test-f03-rum
+  poziom: dyskont
+  siec_sklepow: Sklep testowy
+  pojemnosc_standardowa: 500
+  moc: 37.5
+  opis: Zmyślony tańszy rum do testów.
+  cechy_smaku: [neutralny]
+  kod_kreskowy: "0080000099902"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/0080000099902
+    licencja: licencja testowa
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f03-rum-bez-kodu
+  marka: Marka testowa F03
+  nazwa: Rum bez kodu
+  rodzaj: test-f03-rum
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  opis: Zmyślony rum bez kodu kreskowego.
+  cechy_smaku: [wytrawny]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f03-tonik-premium
+  marka: Marka testowa F03
+  nazwa: Tonik
+  rodzaj: test-f03-tonik
+  poziom: premium
+  pojemnosc_standardowa: 500
+  moc: 0
+  opis: Zmyślony tonik z kodem, ale bez zdjęcia.
+  cechy_smaku: [gorzkawy]
+  kod_kreskowy: "0080000099903"
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f03-tonik-drugi
+  marka: Marka testowa F03
+  nazwa: Tonik drugi
+  rodzaj: test-f03-tonik
+  poziom: standard
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Drugi zmyślony tonik.
+  cechy_smaku: [gorzkawy]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f03-limonka-bez-marki
+  marka: bez marki
+  nazwa: Limonka (test F03)
+  rodzaj: test-f03-limonka
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Zmyślona limonka do testów.
+  cechy_smaku: [kwaśna]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla

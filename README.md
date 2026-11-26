@@ -16,7 +16,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C przed nami (zbiorczo po F06); przy części produktów i zamienników źródła są słabe |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
-| F03 | Katalog produktów: import i zdjęcia | MVP-1 | do zrobienia | — |
+| F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 283/283; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; sprawdzenie w panelu i Faza C przed nami |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | do zrobienia | — |
@@ -39,6 +39,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
+- Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje z barkiem, F05). Zdjęć z Open Food Facts nikt jeszcze nie przejrzał pod kątem jakości.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -105,6 +106,32 @@ npm run dev
 ```
 
 Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env`, kilka produktów i 2 tymczasowe przepisy; można je ładować wielokrotnie.
+
+**6. Wgraj katalog produktów** (rodzaje i produkty z `tresci/`, zdjęcia z Open Food Facts). Najpierw przebieg próbny — pokazuje, co zostanie dodane, zmienione, pominięte i dlaczego, bez zapisu:
+
+```powershell
+npm run import:proba
+```
+
+```powershell
+npm run import:zapisz
+```
+
+Drugie polecenie pokazuje ten sam raport i zapisuje dopiero po wpisaniu `TAK`. Pobieranie zdjęć trwa kilka minut (limit usługi). Przy komunikacie „źródło niedostępne” uruchom je ponownie później — pobierze tylko brakujące. Produktu, który w tabeli `produkty_wewn` ma `poprawiony_recznie` = `true`, import nie zmienia.
+
+Na produkcji robi to wyłącznie właściciel: osobny plik `.env.production` (ten sam wzór, `SRODOWISKO=prod`), wysłana tam migracja i polecenie niżej; zapis wymaga wpisania słowa `PRODUKCJA`.
+
+```powershell
+npm.cmd run import:zapisz -- --produkcja
+```
+
+**Sprawdzenie ręczne katalogu (F03):**
+
+1. Uruchom `npm run import:proba`. Po wykonanym imporcie raport pokazuje 0 dodanych i 0 zmienionych, a zdjęć do pobrania 0.
+2. Uruchom `npm run import:zapisz` — pojawi się „Nie ma nic do zapisania.” i liczby w bazie się nie zmienią.
+3. W panelu Supabase: Table Editor → `produkty`, znajdź `tanqueray-london-dry` (kolumna `klucz`) i skopiuj jego `id`. Potem Storage → `zdjecia-produktow` → folder o tej nazwie → `480.webp`: powinno być zdjęcie tej butelki. Powtórz dla kilku produktów.
+4. Table Editor → `produkty_wewn`: przy produktach ze zdjęciem jest `licencja_zdjecia`, a kody zaczynające się od zera zachowują zero.
+5. Ochrona poprawek: w `produkty_wewn` ustaw przy jednym produkcie `poprawiony_recznie` = `true` i uruchom przebieg próbny — raport wymienia go jako „pominięty – poprawiony ręcznie”. Potem przywróć `false`.
 
 **Sprawdzenie ręczne konta (F01):**
 

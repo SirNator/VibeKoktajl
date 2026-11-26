@@ -12,7 +12,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | zrobione (przed Fazą C): porcje 1–4 zaakceptowane | „F15: porcja 4 – okazje i zamienniki” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
-| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
+| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (przed Fazą C) | „F03: Katalog produktów: import i zdjęcia” |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | do zrobienia | — |
@@ -29,6 +29,10 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
+**Teraz:** Faza C po F03 (osobna sesja, obowiązkowa według DEC-20), potem F05 i F04.
+
+F03 zbudowana 26.11.2026: właściciel wysłał migrację (kubełek `zdjecia-produktow`) i uruchomił import na projekcie deweloperskim — 58 rodzajów, 87 produktów, 31 z 31 zdjęć; w bazie razem z danymi tymczasowymi 63 i 92. Odczyt po imporcie: kody i wskazania premium/dyskont zgodne z plikami, ponowny przebieg próbny bez zmian, `npm test` 283/283. Sprawdzenie właściciela w panelu Supabase („Jak sprawdzić ręcznie” w README) przed nami.
+
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2 zaakceptowana 26.11.2026 (partie A–D): 58 rodzajów w `tresci/rodzaje.yaml` i 87 produktów w `tresci/produkty/`, źródła w `tresci/zrodla.yaml`; F03 ma już produkty do importu. F15, porcja 3 zaakceptowana 26.11.2026 (partie A–D): 40 przepisów w `tresci/przepisy/`; F15, porcja 4 zaakceptowana 26.11.2026: 6 okazji w `tresci/okazje.yaml` i zamienniki przy 55 z 58 rodzajów w `tresci/rodzaje.yaml`; powstało polecenie `npm run tresci:sprawdz` (F15-KA1…KA5), więc F15 jest zakończona (weryfikacja zbiorcza w Fazie C po F06), a F04 ma komplet treści i czeka tylko na F03.
@@ -304,7 +308,9 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - (F15, porcja 2) przed publikacją sprawdzić na etykietach lub w sklepach produkty z polem `uwagi` i słabymi źródłami (np. pojemność Freeway Tonic i Tymbark pomarańczowego, sól selerowa, dostępność Coco López);
 - (F15, porcja 3) oznaczenie „składnik opcjonalny” (białko jaja w South Side i Whiskey Sour, sól w Margaricie): dziś brak takiego pola, więc aplikacja pokaże je jako brakujące; zmiana modelu za zgodą właściciela;
 - (F15, porcja 4) przed publikacją przejrzeć zamienniki oparte na słabych źródłach (blogi, porady kuchenne) i własne propozycje agenta (lista w `tresci/akceptacja.md`);
-- (F15, porcja 4) oznaczenia alergenów i diety: zamienniki i przepisy mają m.in. białko jaja, śmietankę, syrop migdałowy, sos rybny i sos Worcestershire, a model nie ma takiego pola; zmiana zakresu za zgodą właściciela.
+- (F15, porcja 4) oznaczenia alergenów i diety: zamienniki i przepisy mają m.in. białko jaja, śmietankę, syrop migdałowy, sos rybny i sos Worcestershire, a model nie ma takiego pola; zmiana zakresu za zgodą właściciela;
+- (F03) przed publikacją przejrzeć zdjęcia z Open Food Facts (dodają je użytkownicy serwisu: czy pokazują właściwy produkt, w dobrej jakości); 56 produktów nie ma zdjęcia (48 bez kodu kreskowego, 8 bez zdjęcia z licencją w treściach);
+- (F03) import nie usuwa z bazy rekordów, które zniknęły z plików treści (produkt wycofuje się oznaczeniem „wycofany”, A20).
 
 ## 12. Wnioski
 - 16.11.2026 · Faza A: logowanie nickiem przez techniczny adres `.invalid` wynika z kodu Supabase Auth (tylko format adresu), nie z dokumentacji; potwierdza je pierwszy krok F01.
@@ -345,6 +351,9 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F15, porcja 3, research: ilości dla Hot Toddy i Negroni Sbagliato pochodzą z Difford's (Wikipedia potwierdza składniki), a Rossini bierze ilości Bellini. deliciousmagazine.co.uk i totalwine.com odmówiły dostępu (403). Zamienniki bezalkoholowe są propozycjami agenta, nie pochodzą ze źródeł.
 - 26.11.2026 · F15, porcja 4, format dla F04 i F08: okazje mają `klucz`, `nazwa`, `slowa_kluczowe`, `kolejnosc`; rodzaje dostały `zamiennik_alkoholowy`, `zamiennik_bezalkoholowy` (brak pola = brak zamiennika) i `zrodla_zamiennikow`, na które baza nie ma kolumny. Słowa kluczowe to początki wyrazów pod regułę z sekcji 10 (F08), przy czym „star wars” to dwa wyrazy i F08 musi je dopasować jako zwrot; bez polskich znaków „świat” rozpozna się jako Święta (przyjęte przez właściciela).
 - 26.11.2026 · F15, porcja 4: pliki treści czyta `js-yaml` w trybie „same teksty” (`skrypty/tresci/czytaj.ts`, do użycia także w F03 i F04), a reguły są w `src/domena/tresci.ts`; sprawdzenie od razu wykryło, że „ekipa” i „ekipą” to po uproszczeniu to samo słowo. Zamienniki opierają się głównie na blogach kulinarnych: streszczenia z wyszukiwarki bywały nietrafne albo prowadziły do stron z błędem 403/404, więc do plików trafiły tylko strony odczytane.
+- 26.11.2026 · F03: zdjęcia leżą w publicznym kubełku `zdjecia-produktow` jako `{id produktu}/480.webp` i `160.webp` (`src/domena/zdjecia-produktow.ts` — do użycia w F05 i F07); w ścieżce nie ma kodu kreskowego, bo użytkownicy go nie widzą. `licencja_zdjecia` to licencja i adres strony źródła.
+- 26.11.2026 · F03: import nie zmienia pól zamienników (F04) ani „wycofany”. Czyj jest błąd treści, rozpoznaje po początku komunikatu z `sprawdzTresci` (`nazwaRekordu`), a „pominięty” od „odrzucony” po słowach „brak pola” — zmiana tych komunikatów zmienia raport importu.
+- 26.11.2026 · F03: w pierwszym pełnym przebiegu testów po utworzeniu kubełka nie zapisało się zdjęcie próbne (3 błędy w teście bazy). Przyczyny nie ustalono, kolejne przebiegi i prawdziwy import przeszły; dodano ponowienia zapisu pliku i powód w komunikacie testu.
 
 ---
 

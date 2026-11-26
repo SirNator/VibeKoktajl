@@ -77,6 +77,11 @@ export function uprosc(wartosc: string): string {
     .trim();
 }
 
+/** Początek każdego komunikatu o rekordzie; po nim import (F03) rozpoznaje, czego dotyczy błąd. */
+export function nazwaRekordu(rodzajRekordu: string, rekord: Rekord, numer: number): string {
+  return `${rodzajRekordu} „${tekst(rekord.klucz) || `nr ${numer + 1}`}”`;
+}
+
 export function sprawdzTresci(tresci: Tresci): Raport {
   const bledy: string[] = [];
 
@@ -85,7 +90,7 @@ export function sprawdzTresci(tresci: Tresci): Raport {
     const wedlugKlucza = new Map<string, Rekord>();
     rekordy.forEach((rekord, numer) => {
       const klucz = tekst(rekord.klucz);
-      const gdzie = `${rodzajRekordu} „${klucz || `nr ${numer + 1}`}”`;
+      const gdzie = nazwaRekordu(rodzajRekordu, rekord, numer);
       if (!/^[a-z0-9-]+$/.test(klucz)) bledy.push(`${gdzie}: zły lub pusty klucz`);
       else if (wedlugKlucza.has(klucz)) bledy.push(`${gdzie}: klucz się powtarza`);
       else wedlugKlucza.set(klucz, rekord);

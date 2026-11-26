@@ -1,0 +1,36 @@
+# Zmyślony katalog do testów importu (F03): 3 rodzaje i 6 produktów.
+# Klucze zaczynają się od "test-f03-", więc test na bazie łatwo je po sobie sprząta.
+- klucz: test-f03-rum
+  nazwa: Rum (test F03)
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: rum
+  produkt_premium: test-f03-rum-premium
+  produkt_dyskont: test-f03-rum-dyskont
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: &zrodla
+    - adres: https://przyklad.invalid
+      odczyt: "2026-11-26"
+
+- klucz: test-f03-tonik
+  nazwa: Tonik (test F03)
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: test-f03-tonik-premium
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f03-limonka
+  nazwa: Limonka (test F03)
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: test-f03-limonka-bez-marki
+  produkt_dyskont: test-f03-limonka-bez-marki
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla

@@ -11,6 +11,8 @@ export interface ProduktZeZrodla {
 }
 
 export interface ZrodloProduktow {
-  /** Zwraca null, gdy źródło nie zna produktu o tym kodzie. */
+  /** Zwraca null, gdy źródło nie zna produktu o tym kodzie; błąd, gdy jest niedostępne. */
   pobierzPoKodzie(kodKreskowy: string): Promise<ProduktZeZrodla | null>;
+  /** Pobiera plik zdjęcia spod adresu zwróconego przez to źródło. */
+  pobierzZdjecie(adres: string): Promise<Uint8Array>;
 }
