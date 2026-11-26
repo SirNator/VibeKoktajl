@@ -16,7 +16,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C przed nami (zbiorczo po F06); przy części produktów i zamienników źródła są słabe |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
-| F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 283/283; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), znaleziska F03-Z1…Z5 czekają na decyzję właściciela; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
+| F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | do zrobienia | — |
@@ -40,7 +40,6 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 - Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje z barkiem, F05). Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
-- Przeniesienie lub zamiana kodów kreskowych w plikach treści nie przechodzi jeszcze poprawnie przez import (F03-Z1): zanim zmienisz kod istniejącego produktu, zajrzyj do `docs/weryfikacja/F03.md`.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -119,6 +118,8 @@ npm run import:zapisz
 ```
 
 Drugie polecenie pokazuje ten sam raport i zapisuje dopiero po wpisaniu `TAK`. Pobieranie zdjęć trwa kilka minut (limit usługi). Przy komunikacie „źródło niedostępne” uruchom je ponownie później — pobierze tylko brakujące. Produktu, który w tabeli `produkty_wewn` ma `poprawiony_recznie` = `true`, import nie zmienia.
+
+Błędny kod kreskowy poprawiasz w pliku produktu razem z `zdjecie.adres` — zdjęcie pobiera się tylko, gdy ten adres to strona w Open Food Facts z tym samym kodem. Jeśli raport mówi, że kod ma w bazie inny produkt, którego import nie zmienia, usuń mu w panelu kod (`produkty_wewn`, `kod_kreskowy`) i zdjęcie (`produkty`, `zdjecie`), a potem uruchom przebieg próbny; przy produkcie „poprawionym ręcznie”, który mają poprawić pliki, wystarczy odznaczyć `poprawiony_recznie`.
 
 Na produkcji robi to wyłącznie właściciel: osobny plik `.env.production` (ten sam wzór, `SRODOWISKO=prod`), wysłana tam migracja i polecenie niżej; zapis wymaga wpisania słowa `PRODUKCJA`.
 

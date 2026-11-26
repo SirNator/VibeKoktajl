@@ -12,7 +12,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | zrobione (przed Fazą C): porcje 1–4 zaakceptowane | „F15: porcja 4 – okazje i zamienniki” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
-| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
+| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING, Z1–Z5 poprawione; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | do zrobienia | — |
@@ -29,9 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** decyzja właściciela o znaleziskach z Fazy C po F03 (F03-Z1…Z5; propozycja: Z1 i Z2 poprawić w małej osobnej porcji), potem F05 i F04. Znaleziska nie blokują F05; Z1 trzeba poprawić przed pierwszą zmianą kodu kreskowego istniejącego produktu w plikach treści.
+**Teraz:** F05, potem F04. Przy F05, F06 i F16 uwzględnić informację F03-Z7 z `docs/weryfikacja/F03.md` (import może zmienić produkt, który jest w czyimś barku; adres wymienionego zdjęcia się nie zmienia).
 
-F03 zbudowana 26.11.2026: właściciel wysłał migrację (kubełek `zdjecia-produktow`) i uruchomił import na projekcie deweloperskim — 58 rodzajów, 87 produktów, 31 z 31 zdjęć; w bazie razem z danymi tymczasowymi 63 i 92. Odczyt po imporcie: kody i wskazania premium/dyskont zgodne z plikami, ponowny przebieg próbny bez zmian, `npm test` 283/283. Faza C: WARNING (`docs/weryfikacja/F03.md`) — F03-KA1…KA6 spełnione, znaleziska: 1 średnie (Z1), 4 drobne (Z2–Z5) i 4 informacje (Z6–Z9), kod bez zmian. 26.11.2026 właściciel sprawdził zdjęcia produktów w panelu Supabase — bez uwag.
+F03 zbudowana 26.11.2026: właściciel wysłał migrację (kubełek `zdjecia-produktow`) i uruchomił import na projekcie deweloperskim — 58 rodzajów, 87 produktów, 31 z 31 zdjęć; w bazie razem z danymi tymczasowymi 63 i 92. Odczyt po imporcie: kody i wskazania premium/dyskont zgodne z plikami, ponowny przebieg próbny bez zmian, `npm test` 283/283. Faza C: WARNING (`docs/weryfikacja/F03.md`) — F03-KA1…KA6 spełnione, znaleziska: 1 średnie (Z1), 4 drobne (Z2–Z5) i 4 informacje (Z6–Z9), kod bez zmian. 26.11.2026 właściciel sprawdził zdjęcia produktów w panelu Supabase — bez uwag. Za zgodą właściciela poprawione Z1–Z5 (bez zmian w bazie; specyfikacja v8, jedno zdanie w §6), `npm test` 301/301, przebieg próbny na bazie deweloperskiej bez zmian; informacje Z6–Z9 bez zmian.
 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
@@ -208,9 +208,9 @@ tresci/akceptacja.md         dziennik porcji: data, zakres, status (zaakceptowan
 1. Walidacja schematu i powiązań (to samo sprawdza `tresci:sprawdz` bez bazy): brakujące pola, nieistniejące odwołania, pojemność standardowa spoza listy kategorii (inaczej domyślna pojemność w F06 byłaby nie do wybrania), kod kreskowy musi być tekstem, jednostki z listy.
 2. Przebieg próbny: raport „dodane / zmienione / pominięte (z powodem) / odrzucone (z powodem)”; bez zapisu.
 3. Zapis po wpisaniu potwierdzenia; kolejność: rodzaje bez odwołań do produktów → produkty → uzupełnienie odwołań premium/dyskont w rodzajach (zależność okrężna z U-08) → przepisy, składniki, okazje.
-4. Rozpoznawanie rekordów: kod kreskowy, a bez niego `marka` + `nazwa` po normalizacji (małe litery, bez polskich znaków i spacji nadmiarowych) — zgodnie z §6; dodatkowo `klucz`.
+4. Rozpoznawanie rekordów: kod kreskowy, a bez niego `marka` + `nazwa` po normalizacji (małe litery, bez polskich znaków i spacji nadmiarowych) — zgodnie z §6; dodatkowo `klucz`. Rekord o innym `klucz` pasuje po kodzie albo po marce i nazwie tylko przy zmianie klucza (spec v8 §6, F03-Z1). Kod przenoszony między produktami import najpierw zwalnia; produktowi poprawionemu ręcznie i produktowi, którego nie zmienia (np. spoza plików), kodu nie zabiera — produkt przejmujący jest wtedy odrzucony.
 5. N5: produkt z `poprawiony_recznie = tak` nie jest zmieniany; raport wymienia go jako „pominięty: poprawiony ręcznie”.
-6. Zdjęcia (F03): pobranie z adresu ze źródła wyłącznie, gdy rekord ma licencję; 2 ponowienia; brak zdjęcia = rekord zapisany bez niego i wpis „bez zdjęcia”; limit OFF 15 zapytań/min; nagłówek User-Agent z nazwą aplikacji i wersją, bez adresu kontaktowego (DEC-17). Brak zdjęcia z jasną licencją = grafika zastępcza (DEC-17).
+6. Zdjęcia (F03): pobranie z adresu ze źródła wyłącznie, gdy rekord ma licencję; 2 ponowienia; brak zdjęcia = rekord zapisany bez niego i wpis „bez zdjęcia”; limit OFF 15 zapytań/min; nagłówek User-Agent z nazwą aplikacji i wersją, bez adresu kontaktowego (DEC-17). Brak zdjęcia z jasną licencją = grafika zastępcza (DEC-17). Adres zdjęcia w treściach musi być stroną tego produktu (z jego kodem) w Open Food Facts, inaczej import niczego nie pobiera (F03-Z2).
 7. Raport końcowy porównuje liczby rekordów w bazie z przebiegiem próbnym (F03-KA1).
 
 **Konwencje treści (dla F15):**
@@ -356,6 +356,7 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F03: zdjęcia leżą w publicznym kubełku `zdjecia-produktow` jako `{id produktu}/480.webp` i `160.webp` (`src/domena/zdjecia-produktow.ts` — do użycia w F05 i F07); w ścieżce nie ma kodu kreskowego, bo użytkownicy go nie widzą. `licencja_zdjecia` to licencja i adres strony źródła.
 - 26.11.2026 · F03: import nie zmienia pól zamienników (F04) ani „wycofany”. Czyj jest błąd treści, rozpoznaje po początku komunikatu z `sprawdzTresci` (`nazwaRekordu`), a „pominięty” od „odrzucony” po słowach „brak pola” — zmiana tych komunikatów zmienia raport importu.
 - 26.11.2026 · F03: w pierwszym pełnym przebiegu testów po wysłaniu migracji nie zapisało się zdjęcie próbne (3 błędy w teście bazy); kolejne przebiegi i prawdziwy import przeszły, dodano ponowienia zapisu pliku i powód w komunikacie testu. Faza C: najpewniej kubełek jeszcze nie istniał (przebieg ruszył o 18:54:31, kubełek powstał o 18:55:05; kodu błędu nie zapisano, więc to nie jest pewne) — testy zależne od migracji uruchamiać dopiero po potwierdzeniu, że już działa na projekcie (`docs/weryfikacja/F03.md`).
+- 26.11.2026 · F03, po weryfikacji (Z1): dopasowanie po kodzie kreskowym bez warunku na `klucz` psuło każdą poprawkę kodu, a niepowtarzalną wartość przenoszoną między rekordami trzeba najpierw zwolnić osobnym zapisem. Test łańcucha odrzuceń coś sprawdza dopiero wtedy, gdy produkt zależny stoi w plikach wcześniej (pokazało to celowe psucie kodu).
 - 26.11.2026 · Zdjęcia drinków: jeden wspólny prompt i zaakceptowany wzorzec (kryształ szlifowany w romby, czarny granit, poświata w kolorze drinka) dały w Gemini spójną serię 40 obrazów; różnice powstały tam, gdzie opisy w prompcie wyprzedziły zaakceptowane przepisy, więc kolejne zdjęcia opisywać dopiero z `sposob_podania`.
 
 ---

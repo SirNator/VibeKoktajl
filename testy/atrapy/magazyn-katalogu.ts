@@ -1,6 +1,7 @@
 // Atrapa bazy i magazynu zdjęć: trzyma katalog w pamięci i pilnuje niepowtarzalnych kluczy i kodów.
 import { BladZapisu, type MagazynKatalogu, type ZapisProduktu } from '../../skrypty/import/magazyn.ts';
 import type { ProduktWBazie, RodzajWBazie, StanKatalogu } from '../../src/domena/import-katalogu.ts';
+import { sciezkiZdjecia } from '../../src/domena/zdjecia-produktow.ts';
 
 export class AtrapaMagazynu implements MagazynKatalogu {
   readonly rodzaje: RodzajWBazie[] = [];
@@ -13,7 +14,24 @@ export class AtrapaMagazynu implements MagazynKatalogu {
   private numer = 0;
 
   async odczytaj(): Promise<StanKatalogu> {
-    return structuredClone({ rodzaje: this.rodzaje, produkty: this.produkty });
+    const stan = structuredClone({ rodzaje: this.rodzaje, produkty: this.produkty });
+    for (const produkt of stan.produkty) {
+      if (!produkt.zdjecie && sciezkiZdjecia(produkt.id).some((s) => this.pliki.has(s))) {
+        produkt.pozostale_pliki = true;
+      }
+    }
+    return stan;
+  }
+
+  async zwolnijKod(id: string) {
+    this.zapisy += 1;
+    Object.assign(this.produkty.find((p) => p.id === id)!, {
+      zdjecie: null, kod_kreskowy: null, licencja_zdjecia: null,
+    });
+  }
+
+  async czyPoprawiony(id: string) {
+    return this.produkty.find((p) => p.id === id)?.poprawiony_recznie ?? false;
   }
 
   async dodajRodzaj(pola: Parameters<MagazynKatalogu['dodajRodzaj']>[0]) {

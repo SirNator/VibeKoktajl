@@ -1,6 +1,6 @@
-// Zapis zaplanowanego importu katalogu (F03). Kolejność: rodzaje bez wskazań → produkty →
-// wskazania premium i dyskont → zdjęcia. Błąd jednego rekordu albo zdjęcia nie przerywa reszty,
-// a ponowne uruchomienie dokończy to, czego zabrakło.
+// Zapis zaplanowanego importu katalogu (F03). Kolejność: rodzaje bez wskazań → zwolnienie
+// przenoszonych kodów → produkty → wskazania premium i dyskont → stare pliki → zdjęcia. Błąd
+// jednego rekordu albo zdjęcia nie przerywa reszty, a ponowne uruchomienie dokończy brakujące.
 import {
   liniePozycji,
   listaBezZdjecia,
@@ -8,7 +8,7 @@ import {
   type PozycjaProduktu,
   type PozycjaRodzaju,
 } from '../../src/domena/import-katalogu.ts';
-import { sciezkaMiniatury, sciezkaWidoku } from '../../src/domena/zdjecia-produktow.ts';
+import { sciezkaMiniatury, sciezkaWidoku, sciezkiZdjecia } from '../../src/domena/zdjecia-produktow.ts';
 import type { ZrodloProduktow } from '../../src/domena/zrodlo-produktow.ts';
 import { BladZapisu, type MagazynKatalogu, type ZmianaRodzaju } from './magazyn.ts';
 import type { Obrazy } from './obrazy.ts';
@@ -30,9 +30,12 @@ export interface WynikImportu {
   /** Ile zapisów rekordów się nie udało (zdjęcia mają własną listę). */
   bledyZapisu: number;
   bezZdjecia: { klucz: string; powod: string }[];
+  /** Produkty, których starych plików zdjęć nie udało się skasować. */
+  nieusunietePliki: string[];
   /** Liczby zapowiedziane w przebiegu próbnym i te odczytane z bazy po zapisie. */
   zapowiedziane: PlanImportu['po'];
-  wBazie: PlanImportu['po'];
+  /** Null, gdy po zapisie nie udało się odczytać bazy. */
+  wBazie: PlanImportu['po'] | null;
 }
 
 const powodBledu = (blad: unknown) => (blad instanceof BladZapisu ? blad.message : 'nieoczekiwany błąd zapisu');
@@ -74,6 +77,10 @@ async function dodajZdjecie(
 
   const widok = sciezkaWidoku(id);
   try {
+    // N5: pobieranie trwa minutami, więc właściciel mógł w tym czasie oznaczyć produkt.
+    if (await zPonowieniami(() => magazyn.czyPoprawiony(id), narzedzia)) {
+      return 'poprawiony ręcznie, import go nie zmienia';
+    }
     // Ponowienia także przy zapisie: każdy z tych kroków można bezpiecznie powtórzyć.
     await zPonowieniami(() => magazyn.zapiszPlik(widok, obrazy.widok), narzedzia);
     await zPonowieniami(() => magazyn.zapiszPlik(sciezkaMiniatury(widok), obrazy.miniatura), narzedzia);
@@ -116,7 +123,27 @@ export async function wykonajImport(
     }
   }
 
-  // 2. Produkty.
+  // Pliki, które nie są przypisane do produktu, nie powinny zostać w publicznym magazynie.
+  const nieusuniete = new Map<string, string>();
+  const usunPlikiZdjecia = async (klucz: string, id: string) => {
+    try {
+      await zPonowieniami(() => magazyn.usunPliki(sciezkiZdjecia(id)), narzedzia);
+    } catch {
+      nieusuniete.set(klucz, id);
+    }
+  };
+
+  // 2. Kody, które przechodzą na inny produkt, najpierw zwalniamy (baza nie przyjmie dwóch takich samych).
+  for (const produkt of produkty) {
+    if (!produkt.pola || !produkt.zwolnijKod) continue;
+    try {
+      await magazyn.zwolnijKod(produkt.idWBazie!);
+    } catch (blad) {
+      odrzuc(produkt, powodBledu(blad));
+    }
+  }
+
+  // 3. Produkty.
   const idProduktu = new Map<string, string>();
   for (const produkt of produkty) {
     // Poprawione ręcznie i inne pominięte, które są w bazie, nadal można wskazać z rodzaju.
@@ -143,18 +170,16 @@ export async function wykonajImport(
         idProduktu.set(produkt.klucz, produkt.idWBazie);
       } else {
         await magazyn.zmienProdukt(produkt.idWBazie!, zapis);
-        if (produkt.usunZdjecie) {
-          const widok = sciezkaWidoku(produkt.idWBazie!);
-          // Plik, który nie jest już przypisany, nie powinien zostać w publicznym magazynie.
-          await magazyn.usunPliki([widok, sciezkaMiniatury(widok)]);
-        }
       }
     } catch (blad) {
       odrzuc(produkt, powodBledu(blad));
+      continue;
     }
+    // Dane są już zapisane, więc nieudane kasowanie nie odrzuca produktu.
+    if (produkt.usunZdjecie) await usunPlikiZdjecia(produkt.klucz, produkt.idWBazie!);
   }
 
-  // 3. Wskazania premium i dyskont.
+  // 4. Wskazania premium i dyskont.
   for (const rodzaj of rodzaje) {
     if (!rodzaj.pola) continue;
     const przed = stan.rodzaje.find((r) => r.id === rodzaj.idWBazie);
@@ -176,23 +201,30 @@ export async function wykonajImport(
     }
   }
 
-  // 4. Zdjęcia.
+  // 5. Pliki, które zostały po wcześniejszych przebiegach.
+  for (const { klucz, idWBazie } of plan.pozostalePliki) await usunPlikiZdjecia(klucz, idWBazie);
+
+  // 6. Zdjęcia.
   const doPobrania = produkty.filter((p) => p.pola && p.pobierzZdjecie && p.idWBazie);
   const niepowodzenia = new Map<string, string>();
   for (const [numer, produkt] of doPobrania.entries()) {
     narzedzia.postep?.(`Zdjęcie ${numer + 1} z ${doPobrania.length}: ${produkt.klucz}`);
     const powod = await dodajZdjecie(produkt, produkt.idWBazie!, magazyn, narzedzia);
     if (powod) niepowodzenia.set(produkt.klucz, powod);
+    // Nowe zdjęcie nadpisało stare pliki pod tymi samymi adresami.
+    else nieusuniete.delete(produkt.klucz);
   }
 
-  // 5. Sprawdzenie w bazie.
-  const po = await magazyn.odczytaj();
-  const wedlugId = new Map(po.produkty.map((p) => [p.id, p]));
+  // 7. Sprawdzenie w bazie. Błąd odczytu nie może zabrać raportu z tego, co już zapisano.
+  const po = await zPonowieniami(() => magazyn.odczytaj(), narzedzia).catch(() => null);
+  const wedlugId = po && new Map(po.produkty.map((p) => [p.id, p]));
   const bezZdjecia = produkty.flatMap((produkt) => {
+    const znany = niepowodzenia.get(produkt.klucz) ?? produkt.bezZdjecia;
+    // Bez odczytu bazy wymieniamy tylko te, o których wiemy z przebiegu.
+    if (!wedlugId) return znany ? [{ klucz: produkt.klucz, powod: znany }] : [];
     const wBazie = produkt.idWBazie ? wedlugId.get(produkt.idWBazie) : undefined;
     if (!wBazie || wBazie.zdjecie) return [];
-    const powod = niepowodzenia.get(produkt.klucz) ?? produkt.bezZdjecia ?? produkt.powod ?? 'brak zdjęcia';
-    return [{ klucz: produkt.klucz, powod }];
+    return [{ klucz: produkt.klucz, powod: znany ?? produkt.powod ?? 'brak zdjęcia' }];
   });
 
   return {
@@ -201,25 +233,44 @@ export async function wykonajImport(
     zapisaneZdjecia: doPobrania.length - niepowodzenia.size,
     bledyZapisu,
     bezZdjecia,
+    nieusunietePliki: [...nieusuniete.keys()],
     zapowiedziane: plan.po,
-    wBazie: { rodzaje: po.rodzaje.length, produkty: po.produkty.length },
+    wBazie: po && { rodzaje: po.rodzaje.length, produkty: po.produkty.length },
   };
 }
 
 export const zgodneZProbnym = (wynik: WynikImportu) =>
-  wynik.wBazie.rodzaje === wynik.zapowiedziane.rodzaje && wynik.wBazie.produkty === wynik.zapowiedziane.produkty;
+  wynik.wBazie?.rodzaje === wynik.zapowiedziane.rodzaje && wynik.wBazie.produkty === wynik.zapowiedziane.produkty;
 
-export function raportKoncowy(wynik: WynikImportu): string {
+function liczbyWBazie(wynik: WynikImportu): string[] {
   const { wBazie, zapowiedziane } = wynik;
+  if (!wBazie) {
+    return [
+      'UWAGA: nie udało się sprawdzić bazy po zapisie (brak połączenia?). Uruchom import jeszcze raz: ' +
+        'pokaże, czy coś zostało do zrobienia.',
+    ];
+  }
   return [
-    'IMPORT ZAKOŃCZONY.',
-    ...liniePozycji(wynik.rodzaje, wynik.produkty),
-    '',
     `W bazie teraz: rodzaje ${wBazie.rodzaje}, produkty ${wBazie.produkty}.`,
     zgodneZProbnym(wynik)
       ? 'Liczby zgadzają się z przebiegiem próbnym.'
       : `UWAGA: liczby NIE zgadzają się z przebiegiem próbnym (zapowiedziane: rodzaje ${zapowiedziane.rodzaje}, produkty ${zapowiedziane.produkty}).`,
+  ];
+}
+
+export function raportKoncowy(wynik: WynikImportu): string {
+  return [
+    'IMPORT ZAKOŃCZONY.',
+    ...liniePozycji(wynik.rodzaje, wynik.produkty),
+    '',
+    ...liczbyWBazie(wynik),
     `Zdjęcia zapisane w tym przebiegu: ${wynik.zapisaneZdjecia}.`,
+    ...(wynik.nieusunietePliki.length > 0
+      ? [
+          'Starych plików zdjęć nie udało się skasować (dane są zapisane, następny import spróbuje ' +
+            `ponownie): ${wynik.nieusunietePliki.join(', ')}.`,
+        ]
+      : []),
     ...(wynik.bezZdjecia.length > 0 ? ['', ...listaBezZdjecia(wynik.bezZdjecia)] : []),
   ].join('\n');
 }

@@ -76,15 +76,7 @@ async function uruchom(polecenie: string | undefined, tryb: Tryb) {
   console.log(`Projekt: ${adres} (${tryb === 'dev' ? 'deweloperski' : 'PRODUKCYJNY'})\n`);
   const magazyn = magazynSupabase(baza);
 
-  let plan;
-  try {
-    plan = planujImport(pliki, await magazyn.odczytaj());
-  } catch (blad) {
-    if (blad instanceof BladZapisu) {
-      throw new BladSkryptu(`${KOMUNIKAT_BRAK_POLACZENIA} (kod: ${blad.kod}).`);
-    }
-    throw blad;
-  }
+  const plan = planujImport(pliki, await magazyn.odczytaj());
   console.log(raportProbny(plan));
 
   const maMagazyn = await jestMagazynZdjec(baza);
@@ -125,6 +117,11 @@ try {
   if (nieznane.length > 0) throw new BladSkryptu(`Nieznany dopisek: ${nieznane.join(' ')}`);
   await uruchom(argumenty[0], argumenty.includes('--produkcja') ? 'prod' : 'dev');
 } catch (blad) {
-  console.error(blad instanceof BladSkryptu ? blad.message : 'Nieoczekiwany błąd importu.');
+  if (blad instanceof BladZapisu) {
+    // Odczyt bazy lub magazynu zdjęć się nie udał; zawsze można uruchomić polecenie ponownie.
+    console.error(`${KOMUNIKAT_BRAK_POLACZENIA} (kod: ${blad.kod}). Uruchom polecenie jeszcze raz.`);
+  } else {
+    console.error(blad instanceof BladSkryptu ? blad.message : 'Nieoczekiwany błąd importu.');
+  }
   process.exitCode = 1;
 }

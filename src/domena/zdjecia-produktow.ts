@@ -9,3 +9,9 @@ export const sciezkaWidoku = (idProduktu: string) => `${idProduktu}/${ROZMIAR_WI
 
 export const sciezkaMiniatury = (widok: string) =>
   widok.replace(new RegExp(`${ROZMIAR_WIDOKU}\\.webp$`), `${ROZMIAR_MINIATURY}.webp`);
+
+/** Oba pliki zdjęcia produktu: widok i miniatura. */
+export const sciezkiZdjecia = (idProduktu: string) => {
+  const widok = sciezkaWidoku(idProduktu);
+  return [widok, sciezkaMiniatury(widok)];
+};

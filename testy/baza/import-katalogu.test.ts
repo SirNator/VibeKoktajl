@@ -175,3 +175,49 @@ describe('F03-KA4 (N2): tester_a nie zmienia katalogu', () => {
     expect(pliki.map((p) => p.name).sort()).toEqual(['160.webp', '480.webp']);
   });
 });
+
+// Na końcu, bo zmienia kody i zdjęcia próbnych produktów.
+describe('poprawki po weryfikacji F03 na prawdziwej bazie', () => {
+  const zamienione = katalogTestowy();
+  const [a, b] = ['test-f03-rum-premium', 'test-f03-rum-dyskont'].map(
+    (klucz) => zamienione.produkty.find((p) => p.klucz === klucz)!,
+  );
+  [a.kod_kreskowy, b.kod_kreskowy] = [b.kod_kreskowy, a.kod_kreskowy];
+  [a.zdjecie, b.zdjecie] = [b.zdjecie, a.zdjecie];
+
+  const importujZamienione = async () =>
+    wykonajImport(planujImport(zamienione, await magazyn.odczytaj()), magazyn, {
+      zrodlo: new AtrapaZrodlaProduktow(PRODUKTY_ZRODLA),
+      przygotujObrazy,
+      czekaj: async () => {},
+    });
+  const wedlugKlucza = async (klucz: unknown) => (await mojeProdukty()).find((p) => p.klucz === klucz);
+
+  it('F03-Z1: zamiana kodów przechodzi, choć baza nie przyjmuje dwóch takich samych', async () => {
+    const [przedA, przedB] = [await wedlugKlucza(a.klucz), await wedlugKlucza(b.klucz)];
+    const wynik = await importujZamienione();
+
+    expect(wynik.bledyZapisu, JSON.stringify(wynik.produkty.map((p) => p.powod))).toBe(0);
+    const [poA, poB] = [await wedlugKlucza(a.klucz), await wedlugKlucza(b.klucz)];
+    expect([poA.id, poA.produkty_wewn.kod_kreskowy, poA.zdjecie]).toEqual([przedA.id, a.kod_kreskowy, null]);
+    expect([poB.id, poB.produkty_wewn.kod_kreskowy]).toEqual([przedB.id, b.kod_kreskowy]);
+    expect(poB.zdjecie, JSON.stringify(wynik.bezZdjecia)).toBe(sciezkaWidoku(poB.id));
+    const rum = (await mojeRodzaje()).find((r) => r.klucz === 'test-f03-rum');
+    expect([rum.produkt_premium_id, rum.produkt_dyskont_id]).toEqual([przedA.id, przedB.id]);
+  });
+
+  it('F03-Z4: pliki po produkcie bez zdjęcia są wykrywane i kasowane', async () => {
+    const { id } = await wedlugKlucza(a.klucz);
+    const { widok } = await przygotujObrazy(await new AtrapaZrodlaProduktow().pobierzZdjecie('test'));
+    await magazyn.zapiszPlik(sciezkaWidoku(id), widok);
+    expect(planujImport(zamienione, await magazyn.odczytaj()).pozostalePliki).toContainEqual({
+      klucz: a.klucz,
+      idWBazie: id,
+    });
+
+    const wynik = await importujZamienione();
+
+    expect(wynik.nieusunietePliki).toEqual([]);
+    expect(zMagazynu(await admin.storage.from(KUBELEK_ZDJEC).list(id))).toEqual([]);
+  });
+});

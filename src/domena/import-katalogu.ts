@@ -39,6 +39,8 @@ export interface ProduktWBazie extends PolaProduktu {
   licencja_zdjecia: string | null;
   zrodlo: string | null;
   poprawiony_recznie: boolean;
+  /** W magazynie leżą pliki zdjęcia, chociaż produkt nie ma zdjęcia. */
+  pozostale_pliki?: boolean;
 }
 
 export interface StanKatalogu {
@@ -83,8 +85,12 @@ export interface PozycjaProduktu extends Pozycja {
   pobierzZdjecie: boolean;
   /** Zdjęcie w bazie przestało być aktualne i ma zniknąć. */
   usunZdjecie: boolean;
+  /** Kod, który ma teraz w bazie, dostaje inny produkt, więc trzeba go najpierw zwolnić. */
+  zwolnijKod: boolean;
   /** Warunki użycia i źródło zdjęcia. */
   licencja: string | null;
+  /** Adres zdjęcia z treści; pusty, gdy go nie ma. */
+  adresZdjecia: string;
   /** Dlaczego produkt nie będzie miał zdjęcia; null, gdy je ma albo dopiero będzie pobierane. */
   bezZdjecia: string | null;
 }
@@ -92,6 +98,8 @@ export interface PozycjaProduktu extends Pozycja {
 export interface PlanImportu {
   rodzaje: PozycjaRodzaju[];
   produkty: PozycjaProduktu[];
+  /** Produkty bez zdjęcia, po których w magazynie zostały pliki do skasowania. */
+  pozostalePliki: { klucz: string; idWBazie: string }[];
   /** Liczba rekordów w bazie przed importem i po nim. */
   przed: { rodzaje: number; produkty: number };
   po: { rodzaje: number; produkty: number };
@@ -103,6 +111,23 @@ const lista = (wartosc: unknown): unknown[] => (Array.isArray(wartosc) ? wartosc
 
 /** Rozpoznawanie produktu bez kodu kreskowego: marka i nazwa po uproszczeniu. */
 export const markaINazwa = (marka: string, nazwa: string) => `${uprosc(marka)} | ${uprosc(nazwa)}`;
+
+/**
+ * Czy adres to strona produktu o tym kodzie w Open Food Facts. Tylko wtedy zdjęcie pobrane
+ * po kodzie jest tym, którego warunki użycia opisują treści.
+ */
+export function czyStronaProduktu(adres: string, kodKreskowy: string): boolean {
+  try {
+    const { protocol, hostname, pathname } = new URL(adres);
+    return (
+      protocol === 'https:' &&
+      (hostname === 'openfoodfacts.org' || hostname.endsWith('.openfoodfacts.org')) &&
+      pathname.split('/').includes(kodKreskowy)
+    );
+  } catch {
+    return false;
+  }
+}
 
 const opisZrodel = (zrodla: unknown): string =>
   lista(zrodla)
@@ -207,7 +232,8 @@ export function planujImport(pliki: PlikiKatalogu, stan: StanKatalogu): PlanImpo
     const pozycja: PozycjaProduktu = {
       klucz, opis, dzialanie: 'dodany', powod: null, zmienionePola: [], idWBazie: null, pola: null,
       rodzaj: kluczRodzaju, kodKreskowy, zrodlo: opisZrodel(rekord.zrodla),
-      pobierzZdjecie: false, usunZdjecie: false, licencja: null, bezZdjecia: null,
+      pobierzZdjecie: false, usunZdjecie: false, zwolnijKod: false, licencja: null, adresZdjecia: '',
+      bezZdjecia: null,
     };
 
     let odmowa = ocena(rekord, opis, bledy);
@@ -241,19 +267,30 @@ export function planujImport(pliki: PlikiKatalogu, stan: StanKatalogu): PlanImpo
       poziom: tekst(rekord.poziom),
     };
     const zdjecie = rekord.zdjecie as Rekord | undefined;
-    if (zdjecie) pozycja.licencja = `${tekst(zdjecie.licencja)}, ${tekst(zdjecie.adres)}`;
+    if (zdjecie) {
+      pozycja.adresZdjecia = tekst(zdjecie.adres);
+      pozycja.licencja = `${tekst(zdjecie.licencja)}, ${pozycja.adresZdjecia}`;
+    }
     return pozycja;
   });
 
   // Rozpoznanie: najpierw po kodzie kreskowym, potem po marce i nazwie, na końcu po kluczu.
   // Osobne przebiegi sprawiają, że pewniejsze dopasowanie zawsze ma pierwszeństwo.
+  // Wyjątek (spec §6): rekord o innym kluczu to ten sam produkt tylko przy zmianie klucza,
+  // czyli gdy starego klucza nie ma już w plikach, a nowego nie ma jeszcze w bazie. Inaczej
+  // poprawka błędnego kodu zamieniłaby jeden produkt w drugi.
+  const kluczeZPlikow = new Set(produkty.map((p) => p.klucz));
+  const kluczeWBazie = new Set(stan.produkty.map((b) => b.klucz));
+  const mozeBycTym = (p: PozycjaProduktu, b: ProduktWBazie) =>
+    b.klucz === p.klucz || (!kluczeZPlikow.has(b.klucz) && !kluczeWBazie.has(p.klucz));
   const przyjete = produkty.filter((p) => p.pola);
   const dopasowane = new Map<PozycjaProduktu, ProduktWBazie>();
   const zajete = new Set<string>();
   const reguly: ((p: PozycjaProduktu, b: ProduktWBazie) => boolean)[] = [
-    (p, b) => p.kodKreskowy !== null && b.kod_kreskowy === p.kodKreskowy,
+    (p, b) => p.kodKreskowy !== null && b.kod_kreskowy === p.kodKreskowy && mozeBycTym(p, b),
     // Różne kody to różne produkty, nawet przy tej samej nazwie.
     (p, b) =>
+      mozeBycTym(p, b) &&
       (p.kodKreskowy === null || b.kod_kreskowy === null) &&
       markaINazwa(p.pola!.marka, p.pola!.nazwa) === markaINazwa(b.marka, b.nazwa),
     (p, b) => b.klucz === p.klucz,
@@ -280,27 +317,54 @@ export function planujImport(pliki: PlikiKatalogu, stan: StanKatalogu): PlanImpo
         dzialanie: 'pominiety', powod: 'poprawiony ręcznie', pola: null, licencja: null,
         bezZdjecia: wBazie.zdjecie ? null : 'poprawiony ręcznie, import go nie zmienia',
       });
-      continue;
     }
-    if (stan.produkty.some((b) => b.klucz === pozycja.klucz && b.id !== wBazie?.id)) {
+  }
+
+  // Kod, który w bazie ma inny produkt, można nadać dopiero, gdy ten import mu go odbierze.
+  // Powtarzamy, bo odrzucenie jednego produktu może zablokować następny.
+  const dopasowanyDo = new Map([...dopasowane].map(([pozycja, wBazie]) => [wBazie.id, pozycja]));
+  for (let odrzucono = true; odrzucono; ) {
+    odrzucono = false;
+    for (const pozycja of przyjete) {
+      if (!pozycja.pola || pozycja.kodKreskowy === null) continue;
+      const posiadacz = stan.produkty.find((b) => b.kod_kreskowy === pozycja.kodKreskowy);
+      if (!posiadacz || posiadacz.id === pozycja.idWBazie) continue;
+      // Kody w plikach się nie powtarzają, więc przyjęty posiadacz na pewno dostaje inny.
+      if (dopasowanyDo.get(posiadacz.id)?.pola) continue;
+      const dlaczego = posiadacz.poprawiony_recznie ? 'poprawiony ręcznie' : 'którego ten import nie zmienia';
+      // Odrzucony produkt nie ma identyfikatora, więc nie przestawia wskazań rodzaju.
       Object.assign(pozycja, {
-        dzialanie: 'odrzucony', powod: 'w bazie ten klucz ma już inny produkt', pola: null, licencja: null,
+        dzialanie: 'odrzucony',
+        powod: `kod kreskowy ma w bazie produkt „${posiadacz.klucz}”, ${dlaczego}`,
+        pola: null, licencja: null, idWBazie: null,
       });
-      continue;
+      odrzucono = true;
     }
+  }
+
+  const kodyPoImporcie = new Set(przyjete.flatMap((p) => (p.pola && p.kodKreskowy ? [p.kodKreskowy] : [])));
+  for (const pozycja of przyjete) {
+    const pola = pozycja.pola;
+    if (!pola) continue;
+    const wBazie = dopasowane.get(pozycja);
 
     const kodSieZmienil = !!wBazie && wBazie.kod_kreskowy !== pozycja.kodKreskowy;
-    const chceZdjecie = pozycja.licencja !== null && pozycja.kodKreskowy !== null;
+    pozycja.zwolnijKod = kodSieZmienil && kodyPoImporcie.has(wBazie?.kod_kreskowy ?? '');
+    const chceZdjecie =
+      pozycja.licencja !== null &&
+      pozycja.kodKreskowy !== null &&
+      czyStronaProduktu(pozycja.adresZdjecia, pozycja.kodKreskowy);
     const maAktualne = !!wBazie?.zdjecie && !kodSieZmienil && chceZdjecie;
     pozycja.pobierzZdjecie = chceZdjecie && !maAktualne;
     pozycja.usunZdjecie = !!wBazie?.zdjecie && !maAktualne;
     if (!chceZdjecie) {
-      pozycja.bezZdjecia = pozycja.kodKreskowy ? 'brak zdjęcia z licencją w treściach' : 'brak kodu kreskowego';
+      if (pozycja.kodKreskowy === null) pozycja.bezZdjecia = 'brak kodu kreskowego';
+      else if (pozycja.licencja === null) pozycja.bezZdjecia = 'brak zdjęcia z licencją w treściach';
+      else pozycja.bezZdjecia = 'adres zdjęcia w treściach nie wskazuje tego produktu w Open Food Facts';
       pozycja.licencja = null;
     }
 
     if (!wBazie) continue;
-    const pola = pozycja.pola!;
     const zmienione: string[] = (Object.keys(pola) as (keyof PolaProduktu)[]).filter((pole) =>
       rozne(pola[pole], pole === 'moc' ? Number(wBazie.moc) : wBazie[pole]),
     );
@@ -339,13 +403,17 @@ export function planujImport(pliki: PlikiKatalogu, stan: StanKatalogu): PlanImpo
   }))];
   const wszystkieProdukty = [...produkty, ...produktyPlikow.powtorzone.map((p) => ({
     ...p, pola: null, rodzaj: '', kodKreskowy: null, zrodlo: '', pobierzZdjecie: false,
-    usunZdjecie: false, licencja: null, bezZdjecia: null,
+    usunZdjecie: false, zwolnijKod: false, licencja: null, adresZdjecia: '', bezZdjecia: null,
   }))];
   const przed = { rodzaje: stan.rodzaje.length, produkty: stan.produkty.length };
 
   return {
     rodzaje: wszystkieRodzaje,
     produkty: wszystkieProdukty,
+    // N5: po produktach poprawionych ręcznie niczego nie sprzątamy.
+    pozostalePliki: stan.produkty
+      .filter((b) => b.pozostale_pliki && !b.zdjecie && !b.poprawiony_recznie)
+      .map((b) => ({ klucz: b.klucz, idWBazie: b.id })),
     przed,
     po: {
       rodzaje: przed.rodzaje + ile(wszystkieRodzaje, 'dodany'),
@@ -362,7 +430,7 @@ export function jestCoZapisac(plan: PlanImportu): boolean {
   const zmiany = [...plan.rodzaje, ...plan.produkty].some(
     (p) => p.dzialanie === 'dodany' || p.dzialanie === 'zmieniony',
   );
-  return zmiany || plan.produkty.some((p) => p.pobierzZdjecie);
+  return zmiany || plan.pozostalePliki.length > 0 || plan.produkty.some((p) => p.pobierzZdjecie);
 }
 
 // --- Raport ---------------------------------------------------------------------------------------
@@ -421,6 +489,9 @@ export function raportProbny(plan: PlanImportu): string {
     `W bazie teraz: rodzaje ${plan.przed.rodzaje}, produkty ${plan.przed.produkty}.`,
     `W bazie po zapisie: rodzaje ${plan.po.rodzaje}, produkty ${plan.po.produkty}.`,
     `Zdjęcia do pobrania ze źródła: ${zdjecia}.`,
+    ...(plan.pozostalePliki.length > 0
+      ? [`Pliki starych zdjęć do skasowania: ${plan.pozostalePliki.map((p) => p.klucz).join(', ')}.`]
+      : []),
     ...(bezZdjecia.length > 0 ? ['', ...listaBezZdjecia(bezZdjecia)] : []),
   ].join('\n');
 }

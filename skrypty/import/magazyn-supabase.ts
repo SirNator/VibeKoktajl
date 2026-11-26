@@ -1,6 +1,7 @@
 // Zapis katalogu do Supabase kluczem z pełnymi uprawnieniami (N2, N3: tylko w skrypcie).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ProduktWBazie, RodzajWBazie } from '../../src/domena/import-katalogu.ts';
+import { sciezkiZdjecia } from '../../src/domena/zdjecia-produktow.ts';
 import { BladZapisu, KUBELEK_ZDJEC, type MagazynKatalogu, type ZapisProduktu } from './magazyn.ts';
 
 const STRONA = 1000;
@@ -23,6 +24,27 @@ async function wszystko<T>(baza: SupabaseClient, tabela: string, kolejnosc: stri
     wiersze.push(...(data as T[]));
     if (data!.length < STRONA) return wiersze;
   }
+}
+
+/**
+ * Które z produktów bez zdjęcia mają w magazynie jego pliki (np. po nieudanym kasowaniu).
+ * Zawartość folderu sprawdzamy tylko dla produktów, które w ogóle mają folder.
+ */
+async function zPozostalymiPlikami(baza: SupabaseClient, bezZdjecia: string[]): Promise<Set<string>> {
+  const magazyn = baza.storage.from(KUBELEK_ZDJEC);
+  const foldery = new Set<string>();
+  for (let od = 0; ; od += STRONA) {
+    const { data } = sprawdz(await magazyn.list('', { limit: STRONA, offset: od }));
+    for (const wpis of data!) foldery.add(wpis.name);
+    if (data!.length < STRONA) break;
+  }
+  const wynik = new Set<string>();
+  for (const id of bezZdjecia.filter((id) => foldery.has(id))) {
+    const { data } = sprawdz(await magazyn.list(id));
+    const sciezki = sciezkiZdjecia(id);
+    if (data!.some((plik) => sciezki.includes(`${id}/${plik.name}`))) wynik.add(id);
+  }
+  return wynik;
 }
 
 const poleWewnetrzne = (id: string, zapis: ZapisProduktu) => ({
@@ -49,6 +71,10 @@ export function magazynSupabase(baza: SupabaseClient): MagazynKatalogu {
         'produkt_id',
       );
       const wedlugProduktu = new Map(wewnetrzne.map((w) => [w.produkt_id, w]));
+      const pozostale = await zPozostalymiPlikami(
+        baza,
+        produkty.filter((p) => !p.zdjecie).map((p) => p.id),
+      );
       return {
         rodzaje,
         produkty: produkty.map((produkt) => {
@@ -60,6 +86,7 @@ export function magazynSupabase(baza: SupabaseClient): MagazynKatalogu {
             licencja_zdjecia: w?.licencja_zdjecia ?? null,
             zrodlo: w?.zrodlo ?? null,
             poprawiony_recznie: w?.poprawiony_recznie ?? false,
+            ...(pozostale.has(produkt.id) ? { pozostale_pliki: true } : {}),
           };
         }),
       };
@@ -101,6 +128,24 @@ export function magazynSupabase(baza: SupabaseClient): MagazynKatalogu {
       await zapiszWewnetrzne(id, zapis);
     },
 
+    async zwolnijKod(id) {
+      // Najpierw zdjęcie: nie może zostać przy produkcie bez kodu, po którym je pobrano.
+      sprawdz(await baza.from('produkty').update({ zdjecie: null }).eq('id', id));
+      sprawdz(
+        await baza
+          .from('produkty_wewn')
+          .update({ kod_kreskowy: null, licencja_zdjecia: null })
+          .eq('produkt_id', id),
+      );
+    },
+
+    async czyPoprawiony(id) {
+      const { data } = sprawdz(
+        await baza.from('produkty_wewn').select('poprawiony_recznie').eq('produkt_id', id).maybeSingle(),
+      );
+      return (data as { poprawiony_recznie: boolean } | null)?.poprawiony_recznie ?? false;
+    },
+
     async zapiszPlik(sciezka, dane) {
       sprawdz(
         await baza.storage
@@ -123,8 +168,11 @@ export function magazynSupabase(baza: SupabaseClient): MagazynKatalogu {
   };
 }
 
-/** Czy migracja F03 utworzyła magazyn zdjęć. */
+/** Czy migracja F03 utworzyła magazyn zdjęć. Inny błąd niż „nie ma” (np. sieć) jest zgłaszany. */
 export async function jestMagazynZdjec(baza: SupabaseClient): Promise<boolean> {
   const { error } = await baza.storage.getBucket(KUBELEK_ZDJEC);
-  return !error;
+  if (!error) return true;
+  const kod = (error as { statusCode?: string }).statusCode;
+  if (kod === '404') return false;
+  throw new BladZapisu(kod || 'brak');
 }

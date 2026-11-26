@@ -26,6 +26,10 @@ export interface MagazynKatalogu {
   /** Nigdy nie ustawia „poprawiony ręcznie” ani „wycofany” – to należy do właściciela treści. */
   dodajProdukt(zapis: ZapisProduktu): Promise<string>;
   zmienProdukt(id: string, zapis: ZapisProduktu): Promise<void>;
+  /** Odbiera produktowi kod kreskowy i pobrane po nim zdjęcie, zanim kod dostanie inny produkt. */
+  zwolnijKod(idProduktu: string): Promise<void>;
+  /** Czy produkt jest teraz oznaczony „poprawiony ręcznie”. */
+  czyPoprawiony(idProduktu: string): Promise<boolean>;
   zapiszPlik(sciezka: string, dane: Uint8Array): Promise<void>;
   usunPliki(sciezki: string[]): Promise<void>;
   ustawZdjecie(idProduktu: string, sciezka: string, licencja: string): Promise<void>;
