@@ -18,7 +18,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
-| F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C przed nami |
+| F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 do poprawy przy F06 (decyzja 26.11.2026) |
 | F06 | Dodawanie produktu do barku | MVP-1 | do zrobienia | — |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
