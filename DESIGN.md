@@ -5,6 +5,7 @@ Wersja 2 — kierunek wybrany po testach designu (wariant 1 z folderu `design te
 Wersja 1 (ciemny ze złotym akcentem) jest w historii gita.
 Poprawki z 16.11.2026 (DEC-22): etykiety, znaczniki i nawigacja mają 14 px zamiast 11–12 px; fonty są serwowane z własnej domeny aplikacji, nie z serwerów Google.
 Poprawki z 26.11.2026 (F01, za zgodą właściciela): dopisany wygląd logowania i rejestracji; doprecyzowana nawigacja na ekranie powitalnym.
+Poprawka z 26.11.2026 (wybór właściciela, PA-2): zamiast gradientu z sylwetką szklanki — realistyczne ilustracje drinków.
 
 Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
@@ -71,7 +72,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Nawigacja:** zakładki-pigułki z obrysem; aktywna ma biały obrys i tekst. Zakładki są ukryte na ekranie powitalnym; przycisk „Konto” w nagłówku jest na każdym ekranie poza logowaniem (specyfikacja, sekcja 5). Po podaniu imienia w nagłówku „CZEŚĆ, {IMIĘ}!”.
 - **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px, jedno zdanie, pole imienia i przycisk główny.
 - **Logowanie i rejestracja:** karta jak na ekranie powitalnym, dwie zakładki-pigułki, pola z linią na dole, błąd pod polem w kolorze błędu (`--err`), jeden przycisk główny.
-- **„Zdjęcia” drinków:** gradient w kolorach drinka z sylwetką szklanki, 0 px zaokrąglenia — jedyny element z kolorem.
+- **„Zdjęcia” drinków:** realistyczne ilustracje w jednym stylu, nie fotografie — czarne tło, poświata w kolorze drinka, blat z odbiciem, szkło z odblaskami, lód i dekoracja; proporcje 4:3, 0 px zaokrąglenia — jedyny element z kolorem. Wzór (zaakceptowany 26.11.2026): `docs/wzor-grafik/` (Mojito, Negroni i generator `rysuj.mjs`). Cienie i gradienty wewnątrz ilustracji nie podlegają zasadzie „bez cieni i gradientów w interfejsie”.
 - **Stopka „Prototyp — dane fikcyjne”:** mono 11 px, wersaliki, na czarnym tle.
 
 ## Odstępstwa od źródła (świadome)
