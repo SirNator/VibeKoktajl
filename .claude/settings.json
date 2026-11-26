@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(!.env.example)",
+      "Bash(*.env)",
+      "Bash(*.env *)",
+      "Bash(*.env\"*)",
+      "Bash(*.env'*)",
+      "Bash(*.env;*)",
+      "Bash(*.env)*)",
+      "Bash(*.env.local*)",
+      "Bash(*.env.production*)",
+      "Bash(*.env.development*)",
+      "Bash(*.env.test*)",
+      "PowerShell(*.env)",
+      "PowerShell(*.env *)",
+      "PowerShell(*.env\"*)",
+      "PowerShell(*.env'*)",
+      "PowerShell(*.env;*)",
+      "PowerShell(*.env)*)",
+      "PowerShell(*.env.local*)",
+      "PowerShell(*.env.production*)",
+      "PowerShell(*.env.development*)",
+      "PowerShell(*.env.test*)"
+    ]
+  }
+}

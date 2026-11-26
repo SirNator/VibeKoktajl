@@ -12,7 +12,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 ## Stan funkcji
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
-| F00 | Fundament i zabezpieczenia | MVP-1 | do zrobienia | — |
+| F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 77/77; sprawdzenie ręczne i Faza C przed nami |
 | F15 | Treści startowe z researchu | MVP-1 | do zrobienia | — |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | do zrobienia | — |
 | F02 | Powitanie i imię w profilu | MVP-1 | do zrobienia | — |
@@ -45,7 +45,77 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Weryfikacja całego MVP: [uzupełnia: Faza C — link do docs/weryfikacja/MVP.md]
 
 ## Jak uruchomić lokalnie
-[uzupełnia: F00 — kroki od pobrania repozytorium, skopiowania .env.example do .env i wpisania kluczy deweloperskich, przez załadowanie danych startowych, po uruchomienie aplikacji i testów]
+Polecenia wpisujesz w terminalu (PowerShell), w folderze projektu. Potrzebujesz: Node.js 22.18 lub nowszy (najlepiej wersja LTS 24+), git i deweloperskiego projektu Supabase w regionie UE. Docker nie jest potrzebny.
+
+Jeśli Windows odpowie, że uruchamianie skryptów jest wyłączone (`running scripts is disabled`), pisz `npm.cmd` zamiast `npm` i `npx.cmd` zamiast `npx`. Ustawień zabezpieczeń nie trzeba zmieniać.
+
+**1. Pobierz projekt i pakiety** (pierwsze polecenie pomiń, jeśli folder już masz):
+
+```powershell
+git clone https://github.com/SirNator/VibeKoktajl.git
+```
+
+```powershell
+npm ci
+```
+
+**2. Ustaw logowanie w panelu Supabase** (Authentication → Sign In / Providers): włączone tylko logowanie e-mailem, rejestracja włączona, „Confirm email” wyłączone, logowanie anonimowe, telefon i zewnętrzni dostawcy wyłączone, minimalna długość hasła 8.
+
+**3. Utwórz plik z kluczami** i wypełnij go według opisów w środku. Pliku `.env` nikomu nie wysyłaj i nie wklejaj do rozmowy z agentem.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```powershell
+notepad .env
+```
+
+**4. Utwórz tabele w bazie** (tylko przy pierwszym uruchomieniu i po nowych migracjach). `IDENTYFIKATOR` to część adresu projektu przed `.supabase.co`. Jeśli polecenie zapyta o hasło bazy, wpisz je w terminalu.
+
+```powershell
+npx supabase login
+```
+
+```powershell
+npx supabase link --project-ref IDENTYFIKATOR
+```
+
+```powershell
+npx supabase db push --remote
+```
+
+Bez `--remote` polecenie celuje w lokalną bazę, której tu nie ma.
+
+`supabase login` daje dostęp do całego Twojego konta Supabase. Zanim powstanie projekt produkcyjny, wyloguj się (`npx supabase logout`), jeśli przy tym komputerze pracuje agent.
+
+**5. Sprawdź logowanie, załaduj dane startowe i uruchom aplikację:**
+
+```powershell
+npm run sprawdz:logowanie
+```
+
+```powershell
+npm run dane:startowe
+```
+
+```powershell
+npm run dev
+```
+
+Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env`, kilka produktów i 2 tymczasowe przepisy; można je ładować wielokrotnie.
+
+**Testy:**
+
+```powershell
+npm test
+```
+
+Sprawdza typy, styl kodu, testy lokalne, zbudowaną aplikację i bazę deweloperską (wymaga `.env`). Wersja bez sieci i bez `.env`:
+
+```powershell
+npm run test:szybkie
+```
 
 ## Dokumentacja
 - Brief, prototyp i testy prototypu: docs/brief.md, prototyp/, docs/plan-testu.md, docs/wnioski-z-testow.md

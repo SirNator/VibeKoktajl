@@ -1,0 +1,16 @@
+[
+  {
+    "kodKreskowy": "0000000000017",
+    "nazwa": "Produkt przykładowy ze zdjęciem",
+    "marka": "Marka testowa",
+    "adresZdjecia": "https://przyklad.invalid/zdjecie.jpg",
+    "licencjaZdjecia": "licencja przykładowa"
+  },
+  {
+    "kodKreskowy": "0000000000024",
+    "nazwa": "Produkt przykładowy bez zdjęcia",
+    "marka": null,
+    "adresZdjecia": null,
+    "licencjaZdjecia": null
+  }
+]

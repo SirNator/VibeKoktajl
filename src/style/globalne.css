@@ -1,0 +1,112 @@
+/* Style podstawowe według DESIGN.md. Style kolejnych komponentów dokładają karty, które je budują. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Bez pogrubień: wszystko w grubości 400. */
+* {
+  font-weight: 400;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-tekst);
+  font-size: var(--rozmiar-tekst);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-naglowki);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: var(--rozmiar-h1);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--rozmiar-h2);
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--rozmiar-h3);
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
+}
+
+.karta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--promien);
+  padding: var(--odstep-5);
+}
+
+.komunikat {
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--warn);
+  border-radius: var(--promien);
+  padding: var(--odstep-3) var(--odstep-4);
+  /* Długie nazwy zmiennych nie rozpychają wąskiego ekranu. */
+  overflow-wrap: anywhere;
+}
+
+.komunikat-blad {
+  border-left-color: var(--err);
+}
+
+/* Ekran powitalny: wyśrodkowana karta o szerokości do 520 px. */
+.powitanie {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--odstep-4);
+}
+
+.powitanie .karta {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--odstep-5);
+  text-align: center;
+}
+
+.powitanie h1 {
+  font-size: var(--rozmiar-nazwa);
+  letter-spacing: 3px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .powitanie h1 {
+    font-size: 40px;
+  }
+}

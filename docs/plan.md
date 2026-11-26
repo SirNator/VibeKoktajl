@@ -8,7 +8,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 
 | ID | Funkcja | Priorytet | Poziom | Kamień / dni | Zależy od | Status | Commit |
 |---|---|---|---|---|---|---|---|
-| F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | do zrobienia | — |
+| F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | do zrobienia | — |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | do zrobienia | — |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | do zrobienia | — |
@@ -29,10 +29,13 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-1. Odpowiedzi na pytania z sekcji 13.3 potrzebuję: PA-1 (hosting) przed pierwszym wdrożeniem, PA-2, PA-8, PA-9 przed odpowiednimi kartami, PA-7 przed F11. Żadne nie blokuje F00.
-2. Wykonaj zadania Z-1…Z-4 (sekcja 9). Poprowadzę Cię przez nie po jednym kroku, w sesji F00.
-3. Uruchom sesję: `Faza B · poziom Wysoki — Zbuduj funkcję F00 według docs/funkcje/F00-fundament.md i części F00 w docs/plan.md. Przestrzegaj AGENTS.md. Zacznij od planu w 3–5 punktach.`
-4. Równolegle, gdy czekasz na konto Supabase, można zacząć F15, porcję 1 (lista przepisów do Twojej akceptacji, DEC-19) — tego nie blokuje kod, tylko format z sekcji 7.
+F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim, `npm test` 77/77).
+1. Właściciel: sprawdzić ręcznie F00-KA1 (README, „Jak uruchomić lokalnie”) i w panelu Supabase konta `tester_a`, `tester_b` oraz włączone RLS; wylogować narzędzie (`npx.cmd supabase logout`).
+2. Faza C dla F00 w osobnej sesji (DEC-20).
+3. Potem F15, porcja 1 (lista przepisów do akceptacji), i F01. F01 zaczyna od próby z adresem `.invalid` i włącza wyzwalacz nicku (funkcja `sprawdz_nick_konta` jest już w bazie).
+4. Wysłanie commitów do GitHub: decyzja właściciela.
+
+Pytania z sekcji 13.3: PA-9 potrzebne przed F01; PA-2, PA-8, PA-1, PA-7 przed odpowiednimi etapami.
 
 ## 3. Przegląd specyfikacji (PASS / WARNING / FAIL)
 **Werdykt ogólny: WARNING.** Specyfikacja jest spójna i da się z niej budować; miała jedną sprzeczność wewnętrzną (FAIL: U-01), którą usuwa wersja 4 (DEC-16), i 19 uwag (WARNING: U-02…U-20), które da się zamknąć krótką decyzją właściciela — część zamknęły już decyzje z 16.11.2026 (patrz „Stan znalezisk po decyzjach” niżej). Sprawdziłem: kompletność modelu danych, zgodność kart ze specyfikacją i `AGENTS.md`, zależności między kartami, testowalność kryteriów, zgodność z `DESIGN.md`.
@@ -288,7 +291,8 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - skrypt właściciela do zmiany hasła użytkownika, jeśli panel Supabase tego nie umożliwia;
 - skrypt do wycofywania produktów z katalogu (oznaczenie „wycofany”, A20) — w MVP robi to właściciel w panelu;
 - test przejścia całej ścieżki w Playwright jako część rutynowych testów po K3;
-- po DEC-16: cofnięcie odjęcia z barku musiałoby przywracać także usunięte pozycje (nadal w „Później” z F16); dokupienie ilości w istniejącej pozycji — użytkownik usuwa i dodaje pozycję od nowa, ręczna edycja stanu zostaje w „Później” (F05).
+- po DEC-16: cofnięcie odjęcia z barku musiałoby przywracać także usunięte pozycje (nadal w „Później” z F16); dokupienie ilości w istniejącej pozycji — użytkownik usuwa i dodaje pozycję od nowa, ręczna edycja stanu zostaje w „Później” (F05);
+- usunięcie tymczasowych treści z F00 (klucze `tymcz-…`) po wgraniu prawdziwych (F03/F04): najpierw pozycje barku kont testowych, bo baza nie pozwala usunąć produktu z czyjegoś barku (A20); razem z tym dostosować dane startowe i testy, które z nich korzystają.
 
 ## 12. Wnioski
 - 16.11.2026 · Faza A: logowanie nickiem przez techniczny adres `.invalid` wynika z kodu Supabase Auth (tylko format adresu), nie z dokumentacji; potwierdza je pierwszy krok F01.
@@ -301,6 +305,15 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 16.11.2026 · Faza A: Faza C ograniczona do kart z danymi użytkownika i kluczami (DEC-20); F03 dołączona, bo skrypty importu używają klucza z pełnymi uprawnieniami i chronią N2 i N5.
 - 16.11.2026 · Faza A: rozmiary 11–12 px z `DESIGN.md` łamały zasadę z §9 (min. 16 px); rozwiązanie — treść 16–18 px, a etykiety, znaczniki, przyciski i nawigacja min. 14 px (DEC-22), więc F00 buduje tokeny od razu w tych rozmiarach.
 - 16.11.2026 · Faza A: w trybie „bez alkoholu” trzeba zastępować wszystkie składniki z alkoholem, nie tylko rolę „baza”, inaczej Margarita zostaje z likierem (decyzja odroczona, PA-7).
+- 26.11.2026 · F00: fonty pochodzą z paczek `@fontsource` zamiast `next/font/google` (zmiana mechanizmu z D-A6, efekt ten sam) — wszystko pobiera się z npm i budowanie nie łączy się z Google.
+- 26.11.2026 · F00: TypeScript 6.0.3 (typescript-eslint nie obsługuje jeszcze 7) i ESLint 9.39.5 mimo ostrzeżenia o wycofaniu (zgodności wtyczek Next z 10 nie sprawdzałem); w `next.config.ts` wyłączone `agentRules`, żeby Next nie dopisywał nic do `AGENTS.md`.
+- 26.11.2026 · F00: reguły `deny` dla `Read` zablokowały też `Get-Content` i `Remove-Item` na pliku próbnym; reguły dla poleceń blokują także polecenia, które tylko wymieniają `.env` w tekście (np. `git check-ignore`), więc sprawdza to test. Skrypty, które same otwierają pliki, nie są blokowane (według dokumentacji).
+- 26.11.2026 · F00: licencja zdjęcia przepisu ma być widoczna tylko dla właściciela treści (§6), a RLS nie ukrywa kolumn, więc doszła tabela `przepisy_wewn`, której nie było na liście w sekcji 6.
+- 26.11.2026 · F00: w Supabase CLI 3.4 `db push` celuje domyślnie w lokalną bazę; na projekt w chmurze potrzebne `--remote` (D-A7 i sekcja 4 opisują starsze zachowanie).
+- 26.11.2026 · F00: przy wyłączonym uruchamianiu skryptów w Windows działają `npm.cmd` i `npx.cmd`, bez zmiany ustawień systemu. CLI Supabase nazywa główną gałąź każdego projektu „production”, także deweloperskiego — przed `db push` warto potwierdzić nazwę i identyfikator projektu.
+- 26.11.2026 · F00: klucze publishable i secret działają z `@supabase/ssr` i `supabase-js`, a `db push --remote` bez Dockera (próby z planu); migracja sama włącza RLS i nadaje uprawnienia, więc nie zależy od domyślnych ustawień projektu.
+- 26.11.2026 · F00: pojemność dla kategorii „inne” baza sprawdza na razie jako przedział 200–1500 ml (A18); F06 zawęzi go po PA-8.
+- 26.11.2026 · F00: migrację przed wysłaniem sprawdziłem na bazie w pamięci (PGlite, poza repozytorium) z imitacją ról Supabase; nie zastępuje to testów na projekcie deweloperskim.
 
 ---
 

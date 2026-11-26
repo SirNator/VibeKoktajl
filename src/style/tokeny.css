@@ -1,0 +1,45 @@
+/* Wartości z DESIGN.md (wersja 2). Komponenty używają zmiennych, nie liczb wpisanych na sztywno. */
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #141414;
+  --surface2: #1f1f1f;
+  --border: #262626;
+  --border-strong: #3a3a3a;
+  /* „gold” to nazwa z wersji 1; w tym designie oznacza kolor główny (biel). */
+  --gold: #ffffff;
+  --on-gold: #000000;
+  --text: #ffffff;
+  --body: #cccccc;
+  --body-strong: #e6e6e6;
+  --muted: #999999;
+  --link: #c3d9f3;
+  --ok: #5fa657;
+  --warn: #d4a017;
+  --err: #ff8a80;
+
+  --font-naglowki: 'Saira Condensed', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-tekst: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --font-etykiety: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --rozmiar-nazwa: 48px;
+  --rozmiar-h1: 32px;
+  --rozmiar-h2: 24px;
+  --rozmiar-h3: 20px;
+  --rozmiar-tekst: 18px;
+  --rozmiar-tekst-maly: 16px;
+  /* Przyciski, nawigacja, etykiety i znaczniki: co najmniej 14 px (DEC-22). */
+  --rozmiar-etykiety: 14px;
+
+  --odstep-1: 4px;
+  --odstep-2: 8px;
+  --odstep-3: 12px;
+  --odstep-4: 16px;
+  --odstep-5: 24px;
+  --odstep-6: 40px;
+  --odstep-7: 64px;
+
+  --promien: 0px;
+  --promien-pigulka: 9999px;
+}

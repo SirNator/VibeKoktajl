@@ -1,0 +1,67 @@
+// F00-KA6 (N3): w tym, co trafia do przeglądarki, nie ma klucza z pełnymi uprawnieniami.
+// Dodatkowo: fonty są w aplikacji, bez odwołań do serwerów Google.
+// Test porównuje wartości w pamięci i nigdy ich nie wypisuje.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseEnv } from 'node:util';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+const KATALOG = fileURLToPath(new URL('../../', import.meta.url));
+// Zmyślony klucz podstawiony na czas budowania: gdyby kod przeniósł klucz do przeglądarki, tu go widać.
+const KLUCZ_KONTROLNY = 'sb_secret_KLUCZ_KONTROLNY_TESTU_N3';
+
+let pliki: { sciezka: string; tresc: string }[] = [];
+
+function wszystkiePliki(katalog: string): string[] {
+  if (!existsSync(katalog)) return [];
+  return readdirSync(katalog, { recursive: true, withFileTypes: true })
+    .filter((wpis) => wpis.isFile())
+    .map((wpis) => join(wpis.parentPath, wpis.name));
+}
+
+const plikiZawierajace = (szukane: string) =>
+  pliki.filter((plik) => plik.tresc.includes(szukane)).map((plik) => plik.sciezka);
+
+function prawdziwyKluczZEnv(): string | undefined {
+  const sciezka = join(KATALOG, '.env');
+  if (!existsSync(sciezka)) return undefined;
+  return parseEnv(readFileSync(sciezka, 'utf8')).SUPABASE_SECRET_KEY?.trim() || undefined;
+}
+
+beforeAll(() => {
+  execFileSync(process.execPath, [join(KATALOG, 'node_modules/next/dist/bin/next'), 'build'], {
+    cwd: KATALOG,
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      NEXT_TELEMETRY_DISABLED: '1',
+      SUPABASE_SECRET_KEY: KLUCZ_KONTROLNY,
+    },
+    stdio: 'pipe',
+  });
+  pliki = [...wszystkiePliki(join(KATALOG, '.next/static')), ...wszystkiePliki(join(KATALOG, 'public'))].map(
+    (sciezka) => ({ sciezka, tresc: readFileSync(sciezka, 'utf8') }),
+  );
+});
+
+describe('kod wysyłany do przeglądarki', () => {
+  it('został zbudowany i przeszukany (kontrola, że test patrzy we właściwe miejsce)', () => {
+    expect(pliki.length).toBeGreaterThan(0);
+    expect(plikiZawierajace('EB Garamond').length).toBeGreaterThan(0);
+  });
+
+  it('nie zawiera klucza z pełnymi uprawnieniami', () => {
+    expect(plikiZawierajace('sb_secret_')).toEqual([]);
+    expect(plikiZawierajace('SUPABASE_SECRET_KEY')).toEqual([]);
+    const prawdziwy = prawdziwyKluczZEnv();
+    if (prawdziwy) expect(plikiZawierajace(prawdziwy).length).toBe(0);
+  });
+
+  it('ma własne pliki fontów i nie odwołuje się do serwerów Google', () => {
+    expect(pliki.some((plik) => plik.sciezka.endsWith('.woff2'))).toBe(true);
+    expect(plikiZawierajace('fonts.googleapis.com')).toEqual([]);
+    expect(plikiZawierajace('fonts.gstatic.com')).toEqual([]);
+  });
+});
