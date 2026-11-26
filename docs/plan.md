@@ -13,7 +13,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING, Z1–Z5 poprawione; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
-| F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | zrobione (Faza C i sprawdzenie ręczne przed nami) | „F05: Barek: przegląd i usuwanie” |
+| F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | zrobione (sprawdzone ręcznie; Faza C przed nami) | „F05: Barek: przegląd i usuwanie” |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | do zrobienia | — |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** Faza C dla F05 w osobnej sesji (DEC-20) i sprawdzenie ręczne barku przez właściciela (README, „Sprawdzenie ręczne barku”). Potem F04 — tak zapisano po F03; tabela w sekcji 1 stawia przed nią F06, więc kolejność potwierdza właściciel. Przy F06 i F16 uwzględnić informację F03-Z7 z `docs/weryfikacja/F03.md` (import może zmienić produkt, który jest w czyimś barku), a przy F07 jej drugą część (adres wymienionego zdjęcia się nie zmienia).
+**Teraz:** Faza C dla F05 w osobnej sesji (DEC-20). Potem F04 — tak zapisano po F03; tabela w sekcji 1 stawia przed nią F06, więc kolejność potwierdza właściciel. Przy F06 i F16 uwzględnić informację F03-Z7 z `docs/weryfikacja/F03.md` (import może zmienić produkt, który jest w czyimś barku), a przy F07 jej drugą część (adres wymienionego zdjęcia się nie zmienia).
+
+26.11.2026 właściciel sprawdził barek ręcznie na prawdziwej usłudze deweloperskiej: po zalogowaniu `tester_a` i usunięciu pozycji nie ma jej po odświeżeniu, pusty barek (F05-KA5), osobny barek `tester_b`, usunięcie na komputerze widoczne na telefonie po odświeżeniu (F05-KA4) i brak sieci przy usuwaniu — bez uwag. Układu z F05-KA1 (5 pozycji w 3 kategoriach) nie dało się sprawdzić ręcznie, bo dane startowe mają mniej pozycji, a dodawanie powstaje w F06 (sprawdza go test).
 
 F05 zbudowana 26.11.2026, bez zmian w bazie. Decyzje właściciela przed budową: barek to lista bez zdjęć (jak w karcie i prototypie); grafika zastępcza i ramka zdjęć przechodzą do F07; pasek kroków do F08; zgoda na biblioteki testowe `@testing-library/react`, `@testing-library/dom` i `jsdom`. Przyciski „+ Dodaj do barku” i „Dalej: wybierz okazję →” oraz „Szczegóły →” są widoczne, nieaktywne, z dopiskiem „wkrótce”. Testy komponentów obejmują też logowanie, wylogowanie i ekrany z imieniem (zamyka F01-Z1 i F02-Z1). `npm test` 367/367; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px), nie na prawdziwej usłudze i nie na telefonie.
 
