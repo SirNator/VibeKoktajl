@@ -1,5 +1,5 @@
 # Specyfikacja MVP: VibeKoktajl
-Wersja 4 · 16.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3), DEC-16–DEC-22 po Fazie A: sztuki bez %, zużyte produkty znikają z barku, grafika zastępcza, TheCocktailDB wyłączona, F15 w porcjach, Faza C, pola techniczne, rozmiary tekstu (v4) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
+Wersja 5 · 26.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3), DEC-16–DEC-22 po Fazie A: sztuki bez %, zużyte produkty znikają z barku, grafika zastępcza, TheCocktailDB wyłączona, F15 w porcjach, Faza C, pola techniczne, rozmiary tekstu (v4), DEC-23 ilustracje drinków zamiast zdjęć (v5) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
 
 ## 1. Cel i użytkownicy
 VibeKoktajl jest dla osób w wieku ok. 30–50 lat, które planują spotkanie i chcą przygotować drinka dopasowanego do okazji. Znają podstawowe drinki, szukają inspiracji i niestandardowych smaków. Dziś muszą same szukać przepisów i proporcji, sprawdzać, co mają w domu, i zgadywać, jaki tańszy produkt zastąpi drogi. Aplikacja dobiera co najmniej 5 propozycji na podstawie wirtualnego barku, przelicza składniki na liczbę gości, podaje konkretne produkty premium i dyskontowe oraz listę zakupów do sklepu. Barek i ustawienia są zapisane i dostępne na komputerze i telefonie.
@@ -332,6 +332,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 - DEC-20 · 16.11.2026: Faza C (weryfikacja w osobnej sesji) jest obowiązkowa po kartach F00, F01, F02, F03, F05, F14 i F16, a dla pozostałych kart zbiorcza po każdym kamieniu; przed publikacją weryfikacja całego MVP — odrzucone: Faza C po każdej karcie, Faza C tylko na końcu — źródło: właściciel („wybierz najoptymalniejszą opcję”, PA-11); wariant wybrany przez agenta. Zmienia sekcję 13.
 - DEC-21 · 16.11.2026: Model danych dostaje pola techniczne: `klucz` (Rodzaj składnika, Produkt, Przepis, Okazja), `wycofany` i `źródło informacji` (Produkt), `rodzina bazy` (Rodzaj składnika), `licencja zdjęcia` (Przepis); artykuły bez marki (lód, woda, cytrusy, mięta, cukier) mają markę „bez marki” i ten sam produkt jako premium i dyskontowy — źródło: właściciel (akceptacja propozycji PA-5 z Fazy A). Zmienia sekcję 6 i F15-KA1.
 - DEC-22 · 16.11.2026: Tekst treści ma co najmniej 16 px (w `DESIGN.md` 18 px), a etykiety, znaczniki, przyciski i nawigacja co najmniej 14 px; fonty serwowane z własnej domeny aplikacji, nie z serwerów Google; pozostałe propozycje zmian `DESIGN.md` z sekcji 9 właściciel rozstrzyga przy odpowiednich kartach — odrzucone: etykiety 11–12 px, wszystko dokładnie 16 px — źródło: właściciel (akceptacja propozycji PA-6 z Fazy A). Zmienia sekcję 9 i `DESIGN.md`.
+- DEC-23 · 26.11.2026: Zamiast zdjęć drinków aplikacja pokazuje realistyczne ilustracje w jednym stylu, tworzone w projekcie, bez zewnętrznych zdjęć (opis w `DESIGN.md`, wzór w `docs/wzor-grafik/`) — odrzucone na MVP: zdjęcia z Unsplash/Pexels, gradient z sylwetką szklanki z prototypu — źródło: właściciel (odpowiedź na Q7; PA-2 w planie).
 - A2: Imię 1–30 znaków, bez spacji na początku i końcu — zaakceptowane: 16.11.2026.
 - A3: 1 drink na osobę; liczba osób 1–10 — zaakceptowane: 16.11.2026.
 - A6: Własny opis okazji dopasowany regułą słów kluczowych, bez AI — zaakceptowane: 16.11.2026.
@@ -352,7 +353,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 12. Pytania otwarte i ryzyka
 - Q6: Liczba i przebieg testów prototypu — blokuje: nic (sekcja 2 zostaje z oznaczeniem) — termin: przed testami aplikacji — kto: właściciel.
-- Q7: Skąd zdjęcia drinków (Open Food Facts ich nie ma; TheCocktailDB wyłączona — DEC-18; do wyboru: własne grafiki jak w prototypie albo zdjęcia z Unsplash/Pexels) — blokuje: F04 (zdjęcia przepisów), F15 — termin: przed F15 — kto: Faza A + właściciel.
+- Q7: rozstrzygnięte 26.11.2026 → DEC-23.
 - Q8: rozstrzygnięte 16.11.2026 → DEC-15.
 - Q9: Hosting Vercel (propozycja) — potwierdzenie — blokuje: pierwsze wdrożenie (blokada przesunięta z F00 za zgodą właściciela, 16.11.2026; F00 działa lokalnie) — termin: przed pierwszym wdrożeniem — kto: właściciel. Uwaga z Fazy A: Vercel Hobby jest tylko do użytku niekomercyjnego, a przed prawdziwymi użytkownikami potrzebna jest decyzja o planie (`docs/plan.md`, PA-1).
 - R1: Ścieżka sprawdzona tylko na prototypie, bez zapisanych liczb z testów — skutek: niezauważone problemy z obsługą — test aplikacji z 3–5 osobami w wieku 30–50 lat przed publikacją.
@@ -364,7 +365,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 
 ## 13. Jak budować z tą specyfikacją
 **Zadania właściciela poza kodem:**
-1. Odpowiedź na Q7 — przed F15; na Q9 — przed pierwszym wdrożeniem (przesunięte z F00 za zgodą właściciela, 16.11.2026) (A12–A20 zaakceptowane, Q8 rozstrzygnięte 16.11.2026).
+1. Odpowiedź na Q9 — przed pierwszym wdrożeniem (przesunięte z F00 za zgodą właściciela, 16.11.2026) (A12–A20 zaakceptowane, Q8 rozstrzygnięte 16.11.2026, Q7 rozstrzygnięte 26.11.2026).
 2. Prywatne repozytorium na GitHub (konto właściciel już ma); przegląd, czy w historii nie ma kluczy i prawdziwych danych — przed pierwszym wysłaniem kodu.
 3. Projekt deweloperski w Supabase z regionem w UE — przed F00 (późniejsza zmiana regionu jest kosztowna).
 4. Wpisanie kluczy deweloperskich do `.env` (agent podaje nazwy w `.env.example`) — przed F00.
