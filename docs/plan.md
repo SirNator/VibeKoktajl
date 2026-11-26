@@ -10,7 +10,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 |---|---|---|---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcja 1 z 4 zaakceptowana | „F15: porcja 1 – lista przepisów” |
-| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (przed sprawdzeniem ręcznym i Fazą C) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | do zrobienia | — |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
@@ -32,7 +32,7 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
-2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Właściciel: sprawdzić ręcznie (README, „Sprawdzenie ręczne konta”) i wylogować narzędzie (`npx.cmd supabase logout`). Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela (26.11.2026). Potem Faza C dla F01 w osobnej sesji, następnie F02.
+2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Do decyzji właściciela przed F02: uwagi F01-Z1…Z5 (najpilniej Z4) oraz czy panel Supabase pozwala ustawić hasło użytkownika (A15). Następnie F02.
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
