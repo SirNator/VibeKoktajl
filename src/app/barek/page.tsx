@@ -1,21 +1,53 @@
-// E2: na razie tylko miejsce docelowe przycisku „Przejdź do barku”. Barek buduje F05.
+// E2: barek zalogowanego użytkownika. Czytany z bazy przy każdym otwarciu, więc zmiany
+// z innego urządzenia widać po odświeżeniu.
 import type { Metadata } from 'next';
-import { wymagajUzytkownika } from '../../dane/serwer.ts';
-import { NaglowekZImieniem } from '../../komponenty/NaglowekZImieniem.tsx';
+import { odczytajBarek } from '../../dane/barek.ts';
+import { odczytajImie } from '../../dane/profil.ts';
+import { klientSerwera, wymagajUzytkownika } from '../../dane/serwer.ts';
+import { KOMUNIKATY_BARKU } from '../../domena/barek.ts';
+import { EKRAN_BARKU } from '../../domena/dostep.ts';
+import { ListaBarku } from '../../komponenty/ListaBarku.tsx';
+import { Naglowek } from '../../komponenty/Naglowek.tsx';
 
+// Stały tytuł: imię nie trafia do tytułu strony.
 export const metadata: Metadata = { title: 'Twój barek — VibeKoktajl' };
 
 export default async function EkranBarku() {
   await wymagajUzytkownika();
+  const supabase = await klientSerwera();
+  const [profil, barek] = await Promise.all([odczytajImie(supabase), odczytajBarek(supabase)]);
+  // Bez profilu albo przy błędzie odczytu ekran jest po prostu bez imienia.
+  const imie = profil.ok ? profil.imie : null;
 
   return (
     <>
-      <NaglowekZImieniem />
-      <main className="strona">
-        <div className="karta">
-          <h1>Twój barek</h1>
-          <p>Barek pojawi się tu wkrótce.</p>
-        </div>
+      <Naglowek imie={imie} />
+      <main className="strona barek">
+        <h1>{imie ? `${imie}, to Twój barek` : 'Twój barek'}</h1>
+        <p>Tu widzisz, co masz w domu. Na tej podstawie dobierzemy drinki i policzymy, czego brakuje.</p>
+        {barek.ok ? (
+          <>
+            {/* Dodawanie buduje F06. */}
+            <button type="button" className="przycisk-dodaj" disabled>
+              + Dodaj do barku <span className="wkrotce">wkrótce</span>
+            </button>
+            <ListaBarku pozycje={barek.pozycje} />
+            {/* Ekran okazji buduje F08. */}
+            <button type="button" className="przycisk-glowny przycisk-dalej" disabled>
+              Dalej: wybierz okazję → <span className="wkrotce">wkrótce</span>
+            </button>
+          </>
+        ) : (
+          // Przy błędzie nie pokazujemy pustego barku, bo to wyglądałoby na utratę produktów.
+          <>
+            <p className="komunikat komunikat-blad" role="alert">
+              {KOMUNIKATY_BARKU.bladOdczytu}
+            </p>
+            <a className="przycisk-drugorzedny" href={EKRAN_BARKU}>
+              Odśwież
+            </a>
+          </>
+        )}
       </main>
     </>
   );

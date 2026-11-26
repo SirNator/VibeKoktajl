@@ -18,7 +18,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
-| F05 | Barek: przegląd i usuwanie | MVP-1 | do zrobienia | — |
+| F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); sprawdzenie ręczne i Faza C przed nami |
 | F06 | Dodawanie produktu do barku | MVP-1 | do zrobienia | — |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
@@ -39,7 +39,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
-- Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje z barkiem, F05). Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
+- Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
+- Do barku nie da się jeszcze dodawać produktów (F06); przyciski „Dodaj do barku”, „Szczegóły” i „Dalej” są nieaktywne z dopiskiem „wkrótce”. Do tego czasu w barku są tylko dane startowe kont testowych.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -157,6 +158,15 @@ npm run start
 3. Kliknij „Przejdź do barku” — w nagłówku widać „Cześć, Ania!”. Kliknij nazwę aplikacji, żeby wrócić.
 4. Kliknij „Zmień imię”, zapisz `Ola` i przejdź do barku — nagłówek pokazuje „Cześć, Ola!”.
 5. Zaloguj się tym kontem na telefonie (jak w kroku 4 sprawdzenia konta; po zmianach w kodzie najpierw znów `npm run build`): od razu widać „Cześć, Ola!”, bez pytania o imię.
+
+**Sprawdzenie ręczne barku (F05):**
+
+1. Uruchom `npm run dane:startowe`, potem `npm run dev`. Zaloguj się jako `tester_a` (hasło z Twojego `.env`) i kliknij „Przejdź do barku”. Widzisz nagłówek z imieniem i karty „Mocne alkohole” oraz „Inne”: rum z pojemnością i paskiem, limonki jako „6 szt.” bez paska, wodę z paskiem.
+2. W prywatnym oknie przeglądarki zaloguj się jako `tester_b` — widzisz inny barek (gin ze stanem 35% i żółtym paskiem oraz tonik).
+3. Dwa urządzenia: zatrzymaj `npm run dev`, uruchom `npm run build` i `npm run start`, otwórz na telefonie adres z linii „Network” i zaloguj się jako `tester_a`. Na komputerze usuń jedną pozycję przyciskiem „✕” — pojawia się „Usunięto: …”. Odśwież telefon: pozycji nie ma.
+4. Błąd: na komputerze w narzędziach przeglądarki (klawisz F12 → karta „Network”/„Sieć”) włącz tryb „Offline” i kliknij „✕” — pojawia się komunikat o braku połączenia, a pozycja zostaje. Potem wyłącz „Offline”.
+5. Pusty barek: usuń wszystkie pozycje — widzisz „Nie masz jeszcze produktów” i wskazówkę.
+6. Usunięte pozycje kont testowych przywraca ponowne `npm run dane:startowe`.
 
 **Testy:**
 

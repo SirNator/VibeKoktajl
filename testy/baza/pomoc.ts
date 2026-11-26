@@ -49,6 +49,8 @@ export async function idPoKluczu(tabela: 'produkty' | 'przepisy', klucz: string)
 export interface KontoTymczasowe {
   id: string;
   klient: SupabaseClient;
+  /** Osobne logowanie na to samo konto, jak z drugiego urządzenia. */
+  nowaSesja(): Promise<SupabaseClient>;
   usun(): Promise<void>;
 }
 
@@ -62,13 +64,17 @@ export async function kontoTymczasowe(): Promise<KontoTymczasowe> {
   if (utworzone.error) throw new Error(`Nie założono konta tymczasowego (kod: ${utworzone.error.code})`);
   const id = utworzone.data.user.id;
 
-  const zalogowany = gosc();
-  const sesja = await zalogowany.auth.signInWithPassword({ email, password: haslo });
-  if (sesja.error) throw new Error(`Nie zalogowano konta tymczasowego (kod: ${sesja.error.code})`);
+  async function nowaSesja() {
+    const zalogowany = gosc();
+    const sesja = await zalogowany.auth.signInWithPassword({ email, password: haslo });
+    if (sesja.error) throw new Error(`Nie zalogowano konta tymczasowego (kod: ${sesja.error.code})`);
+    return zalogowany;
+  }
 
   return {
     id,
-    klient: zalogowany,
+    klient: await nowaSesja(),
+    nowaSesja,
     async usun() {
       const { error } = await admin.auth.admin.deleteUser(id);
       if (error) throw new Error(`Nie usunięto konta tymczasowego (kod: ${error.code})`);

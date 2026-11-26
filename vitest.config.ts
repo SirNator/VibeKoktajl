@@ -10,6 +10,15 @@ export default defineConfig({
         test: { name: 'jednostkowe', include: ['testy/jednostkowe/**/*.test.ts'] },
       },
       {
+        // Ekrany w udawanej przeglądarce (jsdom). Bez sieci i bez pliku .env.
+        test: {
+          name: 'komponenty',
+          include: ['testy/komponenty/**/*.test.tsx'],
+          environment: 'jsdom',
+          setupFiles: ['testy/komponenty/przygotowanie.ts'],
+        },
+      },
+      {
         // Buduje aplikację i przeszukuje to, co trafia do przeglądarki.
         test: {
           name: 'build',

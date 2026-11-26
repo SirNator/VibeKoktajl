@@ -148,8 +148,9 @@ a {
   cursor: pointer;
 }
 
-/* Przycisk główny bywa też linkiem. */
-a.przycisk-glowny {
+/* Przycisk bywa też linkiem. */
+a.przycisk-glowny,
+a.przycisk-drugorzedny {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -343,4 +344,182 @@ a.przycisk-glowny {
   margin: 0;
   color: var(--text);
   overflow-wrap: anywhere;
+}
+
+/* Barek (E2). */
+.barek {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-5);
+}
+
+.barek h1 {
+  overflow-wrap: anywhere;
+}
+
+/* Duży przycisk dodawania: pełna szerokość, obrys. */
+.przycisk-dodaj {
+  width: 100%;
+  min-height: 64px;
+  padding: var(--odstep-3) var(--odstep-4);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: var(--promien-pigulka);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.przycisk-dodaj:disabled,
+.przycisk-drugorzedny:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.przycisk-drugorzedny:disabled:hover {
+  color: var(--muted);
+  border-color: var(--border-strong);
+}
+
+.przycisk-dalej {
+  align-self: flex-end;
+}
+
+/* Dopisek przy przyciskach, których działanie jeszcze powstaje. */
+.wkrotce {
+  display: block;
+  letter-spacing: 2px;
+  text-transform: none;
+}
+
+.lista-barku {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-5);
+}
+
+.strona .karta.karta-kategorii {
+  align-items: stretch;
+  gap: var(--odstep-2);
+}
+
+.strona .karta-kategorii ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Opis, stan i „✕” w jednym wierszu; na telefonie stan schodzi pod opis. */
+.pozycja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  grid-template-areas: 'opis stan usun';
+  align-items: center;
+  column-gap: var(--odstep-4);
+  row-gap: var(--odstep-2);
+  padding: var(--odstep-4) 0;
+}
+
+.pozycja + .pozycja {
+  border-top: 1px solid var(--border);
+}
+
+.pozycja-opis {
+  grid-area: opis;
+  overflow-wrap: anywhere;
+}
+
+.pozycja-nazwa {
+  color: var(--text);
+}
+
+.znacznik {
+  color: var(--muted);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.znacznik-uwaga {
+  color: var(--warn);
+}
+
+.pozycja-stan {
+  grid-area: stan;
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-3);
+}
+
+.pasek {
+  display: block;
+  width: 120px;
+  height: 8px;
+  background: var(--surface2);
+  border-radius: var(--promien);
+}
+
+.pasek-wypelnienie {
+  display: block;
+  height: 100%;
+  background: var(--text);
+}
+
+.pasek-wypelnienie.pasek-niski {
+  background: var(--warn);
+}
+
+.pasek-procent {
+  min-width: 5ch;
+  color: var(--muted);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  text-align: right;
+}
+
+.przycisk-usun {
+  grid-area: usun;
+  width: 44px;
+  padding: 0;
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  .pozycja {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      'opis usun'
+      'stan stan';
+  }
+
+  .pasek {
+    flex: 1;
+  }
+}
+
+/* Komunikat po usunięciu zostaje widoczny przy dolnej krawędzi także przy długiej liście. */
+.komunikat-dolny {
+  position: sticky;
+  bottom: var(--odstep-4);
+}
+
+.komunikat-dolny .komunikat {
+  background: var(--bg);
+}
+
+.komunikat-ok {
+  border-left-color: var(--ok);
+}
+
+.tylko-dla-czytnika {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
