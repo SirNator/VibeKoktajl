@@ -11,7 +11,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcje 1–2 z 4 zaakceptowane | „F15: porcja 2 – rodzaje i produkty” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
-| F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (sprawdzone ręcznie; przed Fazą C) | „F02: Powitanie i imię w profilu” |
+| F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
@@ -33,7 +33,7 @@ F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperski
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2 zaakceptowana 26.11.2026 (partie A–D): 58 rodzajów w `tresci/rodzaje.yaml` i 87 produktów w `tresci/produkty/`, źródła w `tresci/zrodla.yaml`; F03 ma już produkty do importu. Polecenie `tresci:sprawdz` jeszcze nie istnieje (pliki sprawdził jednorazowy skrypt). Dalej w F15: porcja 3 (przepisy, po decyzji PA-2) i porcja 4 (okazje i zamienniki).
 2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Panel Supabase nie ma opcji wpisania nowego hasła (sprawdził właściciel); skrypt do zmiany hasła odłożony, jest warunkiem przed prawdziwymi danymi.
-   F02 zbudowana 26.11.2026 (bez zmian w bazie; na życzenie właściciela w tej samej sesji co F01), `npm test` 206/206. 26.11.2026 właściciel sprawdził powitanie ręcznie na komputerze i telefonie (F02-KA1 i KA5). Teraz Faza C dla F02 w osobnej sesji, następnie F03 (po produktach z F15).
+   F02 zbudowana 26.11.2026 (bez zmian w bazie; na życzenie właściciela w tej samej sesji co F01), `npm test` 206/206. 26.11.2026 właściciel sprawdził powitanie ręcznie na komputerze i telefonie (F02-KA1 i KA5). Faza C: WARNING (`docs/weryfikacja/F02.md`); za zgodą właściciela poprawione Z3 i Z4, Z1 przy F05, Z2 i Z6 w „Później”, Z5 bez zmian. Następnie F03 (po produktach z F15).
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
@@ -261,7 +261,7 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 
 **F04 · Przepisy i okazje (Średni).** Ten sam mechanizm; rozpoznawanie po `klucz`. F04-KA4 zależy od kompletności F15. Zdjęcia przepisów według PA-2.
 
-**F05 · Barek (Wysoki).** E2 jako strona serwerowa czytająca pozycje z RLS; pasek stanu (tylko produkty w ml) w kolorze ostrzeżenia poniżej 40%, a przy sztukach sama liczba bez paska (KA7); przy tej karcie dochodzą testy komponentów dla logowania i wylogowania (F01-Z1; wymagają zainstalowania React Testing Library); „✕” z blokadą podwójnego kliknięcia i komunikatem po zapisie; oznaczenie „wycofany”. Testy: KA2/KA3 (N1) na dwóch kontach z pominięciem interfejsu; KA6 jako test komponentu; KA4 przepływ z dwiema sesjami.
+**F05 · Barek (Wysoki).** E2 jako strona serwerowa czytająca pozycje z RLS; pasek stanu (tylko produkty w ml) w kolorze ostrzeżenia poniżej 40%, a przy sztukach sama liczba bez paska (KA7); przy tej karcie dochodzą testy komponentów dla logowania i wylogowania (F01-Z1) oraz ekranów z imieniem (F02-Z1: pytanie, powitanie po zapisie, „Zmień imię”, nagłówek, błąd odczytu); wymagają zainstalowania React Testing Library; „✕” z blokadą podwójnego kliknięcia i komunikatem po zapisie; oznaczenie „wycofany”. Testy: KA2/KA3 (N1) na dwóch kontach z pominięciem interfejsu; KA6 jako test komponentu; KA4 przepływ z dwiema sesjami.
 
 **F06 · Dodawanie (Średni).** Formularz zależny od kategorii; walidacja pojemności z listy w bazie (U-15), unikalność produktu w barku, `wlasciciel` z sesji; pozycje na sztuki bez stanu w % (DEC-16). Testy: KA2–KA6 na bazie.
 
@@ -287,7 +287,8 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do jedzenia”, historia zużycia, reset hasła e-mailem, tryb offline, ekran administratora, propozycje agenta). Dopisane w Fazie A:
 - blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — poza MVP (decyzja PA-9);
 - nagłówek polityki treści (CSP) z ograniczeniem `font-src` do własnej domeny;
-- imię z samych niewidocznych znaków (np. U+200B) jest przyjmowane i daje puste powitanie; blokada wymaga zmiany w formularzu i w bazie;
+- imię z samych niewidocznych znaków (np. U+200B) jest przyjmowane i daje puste powitanie; blokada wymaga zmiany w formularzu i w bazie; poprawić razem ze znakiem U+FEFF, który formularz uznaje za spację, a baza nie (F02-Z2), przy najbliższej migracji;
+- polska strona „nie znaleziono” z nagłówkiem zamiast domyślnej angielskiej (specyfikacja §9; F02-Z6);
 - pasek kroków „Barek → Okazja → Propozycje → Drink” (spec §5): żadna karta nie opisuje jego budowy — decyzja właściciela przy F05;
 - wejście po adresie na barek lub konto przed podaniem imienia pokazuje nagłówek bez powitania i nie odsyła na ekran powitalny (karta F02 tego nie wymaga);
 - własne zdjęcia właściciela dla produktów bez zdjęcia z OFF (format w `tresci/zdjecia/` już przewidziany);

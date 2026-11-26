@@ -4,7 +4,7 @@
 // prosto do bazy; powitanie pojawia się dopiero po udanym zapisie.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { zapiszImie } from '../dane/profil.ts';
 import { klientPrzegladarki } from '../dane/przegladarka.ts';
 import { EKRAN_BARKU } from '../domena/dostep.ts';
@@ -20,6 +20,8 @@ export function Powitanie({ imie }: { imie: string | null }) {
   const [blad, ustawBlad] = useState<string>();
   const [zapisywanie, ustawZapisywanie] = useState(false);
   const [raz] = useState(pojedynczo);
+  // Po udanym zapisie klawiatura i czytnik ekranu przechodzą na nowe powitanie.
+  const skupNaPowitaniu = useRef(false);
   const gotowy = useGotowy();
   const router = useRouter();
 
@@ -32,6 +34,7 @@ export function Powitanie({ imie }: { imie: string | null }) {
       if (wynik.ok) {
         ustawZapisane(wynik.imie);
         ustawWpisane(wynik.imie);
+        skupNaPowitaniu.current = true;
         ustawZmiane(false);
         // Kolejne ekrany mają pokazać w nagłówku nowe imię.
         router.refresh();
@@ -59,6 +62,8 @@ export function Powitanie({ imie }: { imie: string | null }) {
               autoComplete="given-name"
               autoCapitalize="words"
               placeholder="np. Ania"
+              // Tylko po „Zmień imię”; przy pierwszym wejściu klawiatura telefonu nie wyskakuje sama.
+              autoFocus={zapisane !== null}
               value={wpisane}
               onChange={(z) => ustawWpisane(z.target.value)}
               blad={blad}
@@ -70,7 +75,18 @@ export function Powitanie({ imie }: { imie: string | null }) {
         </>
       ) : (
         <>
-          <h2 className="imie">Cześć, {zapisane}!</h2>
+          <h2
+            className="imie"
+            tabIndex={-1}
+            ref={(element) => {
+              if (element && skupNaPowitaniu.current) {
+                skupNaPowitaniu.current = false;
+                element.focus();
+              }
+            }}
+          >
+            Cześć, {zapisane}!
+          </h2>
           <p>Miło Cię widzieć. Zacznijmy od sprawdzenia, co masz w barku.</p>
           <Link className="przycisk-glowny" href={EKRAN_BARKU}>
             Przejdź do barku

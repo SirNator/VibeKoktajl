@@ -281,12 +281,14 @@ a.przycisk-glowny {
   text-decoration: none;
 }
 
-/* Długie imię zawija się, zamiast rozpychać wąski ekran. */
+/* Powitanie zajmuje miejsce między nazwą a „Konto”; długie imię zawija się i nie spycha przycisku. */
 .naglowek-powitanie {
+  flex: 1 1 0;
   min-width: 0;
   color: var(--text);
   letter-spacing: 2px;
   overflow-wrap: anywhere;
+  text-align: center;
 }
 
 /* Na telefonie nazwa i „Konto” zostają w pierwszym wierszu, a powitanie pod nimi. */
@@ -294,6 +296,7 @@ a.przycisk-glowny {
   .naglowek-powitanie {
     order: 1;
     flex-basis: 100%;
+    text-align: left;
   }
 }
 
