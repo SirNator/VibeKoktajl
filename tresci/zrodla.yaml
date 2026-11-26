@@ -1,0 +1,251 @@
+# Lista źródeł i licencji treści (F15). To samo źródło pokaże ekran "Źródła danych" (E8).
+# Dokładne adresy i daty odczytu są przy każdym rekordzie.
+# Ze sklepów, serwisów i recenzji bierzemy tylko fakty; opisy są napisane własnymi słowami,
+# a zdjęć z tych stron nie używamy. TheCocktailDB nie jest źródłem (DEC-18).
+
+- klucz: open-food-facts
+  nazwa: Open Food Facts
+  adres: https://world.openfoodfacts.org
+  uzycie: kody kreskowe i zdjęcia produktów
+  licencja: baza ODbL, wpisy DbCL, zdjęcia CC BY-SA 3.0; wymagane wskazanie źródła
+  adres_licencji: https://world.openfoodfacts.org/terms-of-use
+
+- klucz: diffords-guide
+  nazwa: Difford's Guide
+  adres: https://www.diffordsguide.com
+  uzycie: dane i smak alkoholi
+
+- klucz: winnica-lidla
+  nazwa: Winnica Lidla
+  adres: https://winnicalidla.pl
+  uzycie: dane produktów sprzedawanych w Lidlu
+
+- klucz: lidl-de
+  nazwa: Lidl (Niemcy)
+  adres: https://www.lidl.de
+  uzycie: opis smaku rumu James Cook
+
+- klucz: mionetto
+  nazwa: Mionetto
+  adres: https://be.mionetto.com
+  uzycie: dane producenta
+
+- klucz: dom-whisky
+  nazwa: Dom Whisky
+  adres: https://sklep-domwhisky.pl
+  uzycie: dane produktu
+
+- klucz: sklep-impuls
+  nazwa: Sklep Impuls
+  adres: https://sklepimpuls.pl
+  uzycie: dane produktu
+
+- klucz: galeria-alkoholi
+  nazwa: Galeria Alkoholi
+  adres: https://www.galeriaalkoholi.pl
+  uzycie: dane produktu
+
+- klucz: rohlik
+  nazwa: Rohlik
+  adres: https://www.rohlik.cz
+  uzycie: dane produktów
+
+- klucz: vino-com
+  nazwa: Vino.com
+  adres: https://www.vino.com
+  uzycie: dane i smak produktu
+
+- klucz: knuspr
+  nazwa: Knuspr
+  adres: https://www.knuspr.de
+  uzycie: dane produktu
+
+- klucz: bondston
+  nazwa: Bondston
+  adres: https://bondston.com
+  uzycie: kod kreskowy i dane produktu
+
+- klucz: gazetki-pl
+  nazwa: Gazetki.pl
+  adres: https://www.gazetki.pl
+  uzycie: obecność produktów w sieciach sklepów
+
+- klucz: ding
+  nazwa: Ding.pl
+  adres: https://ding.pl
+  uzycie: obecność produktów w sieciach sklepów i opis
+
+- klucz: rumfanatic
+  nazwa: RumFanatic
+  adres: https://rumfanatic.pl
+  uzycie: recenzja produktu
+
+- klucz: miler-pije
+  nazwa: milerpije.pl
+  adres: https://www.milerpije.pl
+  uzycie: recenzja produktu
+
+- klucz: the-exchange
+  nazwa: The Exchange
+  adres: https://the-exchange.pl
+  uzycie: artykuł o produkcie
+
+- klucz: fever-tree
+  nazwa: Fever-Tree
+  adres: https://fever-tree.com
+  uzycie: dane producenta
+
+- klucz: coca-cola
+  nazwa: Coca-Cola (Kanada)
+  adres: https://www.coca-cola.com
+  uzycie: skład i opis napoju
+
+- klucz: blix
+  nazwa: Blix.pl
+  adres: https://blix.pl
+  uzycie: obecność produktów w sieciach sklepów i opinie
+
+- klucz: the-gin-is-in
+  nazwa: The Gin is In
+  adres: https://theginisin.com
+  uzycie: recenzja toniku
+
+- klucz: supermarktcheck
+  nazwa: Supermarktcheck
+  adres: https://www.supermarktcheck.de
+  uzycie: pojemność i opinie o napoju
+
+- klucz: kespro
+  nazwa: Kespro
+  adres: https://www.kespro.com
+  uzycie: dane produktów
+
+- klucz: delio
+  nazwa: Delio
+  adres: https://delio.com.pl
+  uzycie: dane produktów
+
+- klucz: lidl-pl
+  nazwa: Lidl Polska
+  adres: https://www.lidl.pl
+  uzycie: dane produktów
+
+- klucz: supervalu
+  nazwa: SuperValu
+  adres: https://shop.supervalu.ie
+  uzycie: dane produktów
+
+- klucz: biedronka
+  nazwa: Biedronka
+  adres: https://www.biedronka.pl
+  uzycie: dane produktów
+
+- klucz: biedronka-zakupy
+  nazwa: Biedronka – sklep internetowy
+  adres: https://zakupy.biedronka.pl
+  uzycie: dane produktów
+
+- klucz: crema
+  nazwa: Crema
+  adres: https://www.crema.fi
+  uzycie: dane produktów
+
+- klucz: essential-utensil
+  nazwa: Essential Utensil
+  adres: https://www.essentialutensil.au
+  uzycie: dane produktów
+
+- klucz: inpost-fresh
+  nazwa: InPost Fresh
+  adres: https://inpostfresh.pl
+  uzycie: dane produktów
+
+- klucz: ocado
+  nazwa: Ocado
+  adres: https://www.ocado.com
+  uzycie: dane produktów
+
+- klucz: leclerc
+  nazwa: E.Leclerc
+  adres: https://leclerc.com.pl
+  uzycie: dane produktów
+
+- klucz: pitne-miody
+  nazwa: Pitne Miody
+  adres: https://pitnemiody.pl
+  uzycie: dane produktów
+
+- klucz: mlekpol
+  nazwa: Mlekpol
+  adres: https://mlekpol.com.pl
+  uzycie: dane produktów
+
+- klucz: pepper
+  nazwa: Pepper.pl
+  adres: https://www.pepper.pl
+  uzycie: dane produktów
+
+- klucz: wikipedia
+  nazwa: Wikipedia
+  adres: https://en.wikipedia.org
+  uzycie: dane produktów
+
+- klucz: souschef
+  nazwa: Sous Chef
+  adres: https://www.souschef.co.uk
+  uzycie: dane produktów
+
+- klucz: mybionic
+  nazwa: MyBionic
+  adres: https://mybionic.pl
+  uzycie: dane produktów
+
+- klucz: lavazza
+  nazwa: Lavazza
+  adres: https://lavazza.com
+  uzycie: dane produktów
+
+- klucz: kb-pl
+  nazwa: KB.pl
+  adres: https://kb.pl
+  uzycie: dane produktów
+
+- klucz: natural-expert
+  nazwa: Natural Expert
+  adres: https://www.naturalexpert.pl
+  uzycie: dane produktów
+
+- klucz: prymat
+  nazwa: Prymat
+  adres: https://prymat.pl
+  uzycie: dane produktów
+
+- klucz: open-food-facts-uk
+  nazwa: Open Food Facts (UK)
+  adres: https://uk.openfoodfacts.org
+  uzycie: dane produktów
+
+- klucz: tesco
+  nazwa: Tesco
+  adres: https://www.tesco.com
+  uzycie: dane produktów
+
+- klucz: moje-produkty
+  nazwa: mojeprodukty.pl
+  adres: https://mojeprodukty.pl
+  uzycie: dane produktów
+
+- klucz: kuchnie-swiata
+  nazwa: Kuchnie Świata
+  adres: https://b2b.kuchnieswiata.com.pl
+  uzycie: dane produktów
+
+- klucz: deligro
+  nazwa: DeliGro
+  adres: https://deligro.pl
+  uzycie: dane produktów
+
+- klucz: morele
+  nazwa: Morele.net
+  adres: https://www.morele.net
+  uzycie: dane produktów

@@ -1,0 +1,115 @@
+# F15, porcja 2: produkty z kategorii "wino". Format: docs/plan.md, sekcja 7.
+# Moc w % obj. (kropka dziesiętna), pojemność w ml, kod kreskowy zawsze w cudzysłowie.
+# "zdjecie" to propozycja źródła; brak pola = grafika zastępcza (DEC-17).
+
+# Partia 2A
+- klucz: mionetto-treviso-brut
+  marka: Mionetto
+  nazwa: Prosecco DOC Treviso Brut Prestige
+  rodzaj: prosecco
+  poziom: premium
+  pojemnosc_standardowa: 750
+  moc: 11
+  pochodzenie: Włochy
+  opis: Słomkowożółte, wytrawne prosecco z drobnymi bąbelkami. Aromat jabłka, w smaku miód, lukrecja i kwiat akacji.
+  cechy_smaku: [wytrawne, jabłko, miód, kwiatowe]
+  zrodla:
+    - adres: https://be.mionetto.com/en/products/prestige-collection/prosecco-doc-treviso-brut-2
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: allini-prosecco-extra-dry
+  marka: Allini
+  nazwa: Prosecco Extra Dry
+  rodzaj: prosecco
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 750
+  moc: 11
+  pochodzenie: Włochy
+  opis: Lekkie, owocowe wino musujące o aromacie jabłka, grejpfruta, mango i ananasa. Świeże, z delikatną słodyczą.
+  cechy_smaku: [owocowe, jabłko, grejpfrut, lekko słodkie]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/prosecco-extra-dry-allini
+      odczyt: "2026-11-26"
+  uwagi: Źródła podają różną moc, zależnie od rocznika i oferty (10.5%, 11%, 11.5%); przyjęte 11% z aktualnej karty produktu.
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: martini-rosso
+  marka: Martini
+  nazwa: Rosso
+  rodzaj: wermut-czerwony-slodki
+  poziom: premium
+  pojemnosc_standardowa: 750
+  moc: 15
+  pochodzenie: Włochy
+  opis: Słodko-gorzki czerwony wermut o średniej budowie. Nuty tytoniu, kawy, cynamonu, lukrecji i anyżu, owocowość przypominająca colę.
+  cechy_smaku: [słodko-gorzki, korzenny, lukrecja, kawa]
+  kod_kreskowy: "5010677914000"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5010677914000
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/223/martini-rosso-vermouth
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5010677914000
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: martini-extra-dry
+  marka: Martini
+  nazwa: Extra Dry
+  rodzaj: wermut-bialy-wytrawny
+  poziom: premium
+  pojemnosc_standardowa: 750
+  moc: 15
+  pochodzenie: Włochy
+  opis: Wytrawny, lekki wermut o zrównoważonej kwasowości. Skórka jabłka i cytryny, malina, delikatne drewno i odrobina cynamonu.
+  cechy_smaku: [wytrawny, jabłko, cytryna, ziołowy]
+  kod_kreskowy: "7630040402019"
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/2877/martini-extra-dry-vermouth
+      odczyt: "2026-11-26"
+    - adres: https://www.galeriaalkoholi.pl/martini-extra-dry-1-0l-18,id53.html
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/7630040402019
+      odczyt: "2026-11-26"
+  uwagi: Difford's podaje 15%, polski sklep Galeria Alkoholi 18% (butelka 1 l). Właściciel zaakceptował 15% (26.11.2026).
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: campo-viejo-reserva
+  marka: Campo Viejo
+  nazwa: Rioja Reserva
+  rodzaj: wino-czerwone-wytrawne
+  poziom: premium
+  pojemnosc_standardowa: 750
+  moc: 13.5
+  pochodzenie: Hiszpania
+  opis: Wytrawne wino z Riojy, dojrzewające w beczce i butelce. Wanilia, toffi, jeżyna, śliwka i wiśnia, żywa kwasowość i wyraźne taniny.
+  cechy_smaku: [wytrawne, wiśnia, śliwka, wanilia]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/rioja-reserva-campo-viejo
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: las-guaridas-tempranillo
+  marka: Las Guaridas
+  nazwa: Tempranillo Ribera del Guadiana
+  rodzaj: wino-czerwone-wytrawne
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 750
+  moc: 14
+  pochodzenie: Hiszpania
+  opis: Wytrawne czerwone wino z Tempranillo. Wiśnia, czarna porzeczka i śliwka, nuty lukrecji i wanilii, miękkie taniny.
+  cechy_smaku: [wytrawne, wiśnia, porzeczka, lukrecja]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/las-guaridas-ribera-del-guardiana-do
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane

@@ -1,0 +1,568 @@
+# F15, porcja 2: produkty z kategorii "mocne alkohole". Format: docs/plan.md, sekcja 7.
+# Moc w % obj. (kropka dziesiętna), pojemność w ml, kod kreskowy zawsze w cudzysłowie.
+# "zdjecie" to propozycja źródła; brak pola = grafika zastępcza (DEC-17).
+
+# Partia 2A
+- klucz: tanqueray-london-dry
+  marka: Tanqueray
+  nazwa: London Dry Gin
+  rodzaj: gin
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 43.1
+  pochodzenie: Szkocja
+  opis: Wytrawny gin typu London Dry. Na pierwszym planie jałowiec i korzeń lukrecji, finisz długi i rozgrzewający.
+  cechy_smaku: [jałowiec, lukrecja, wytrawny, rozgrzewający]
+  kod_kreskowy: "5000281015248"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5000281015248
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://sklep-domwhisky.pl/product-eng-7329-Tanqueray-London-Dry-Gin-43-1-0-7l.html
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5000281015248
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: castelgy-london-dry
+  marka: Castelgy
+  nazwa: London Dry Gin
+  rodzaj: gin
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  pochodzenie: Wielka Brytania
+  opis: Czysty, wytrawny gin z wyraźnym jałowcem, lekką nutą cytrusów i ziół. Do prostych, klasycznych drinków.
+  cechy_smaku: [jałowiec, cytrusy, ziołowy, wytrawny]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/london-dry-gin-37-5
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: bacardi-carta-blanca
+  marka: Bacardí
+  nazwa: Carta Blanca
+  rodzaj: rum-bialy
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  pochodzenie: Portoryko
+  opis: Lekki, wytrawny biały rum z delikatną nutą przypraw, migdałów, moreli i wanilii. Częsta baza Mojito i Daiquiri.
+  cechy_smaku: [lekki, wanilia, migdał, morela]
+  kod_kreskowy: "5010677012638"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5010677012638
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.rohlik.cz/en-CZ/1372181-bacardi-carta-blanca-37-5-vol
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5010677012638
+      odczyt: "2026-11-26"
+  uwagi: Open Food Facts podaje przy tym kodzie moc 30%; przyjęte 37.5% ze sklepu Rohlik.
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: james-cook-bialy
+  marka: James Cook
+  nazwa: Rum biały
+  rodzaj: rum-bialy
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  opis: Przejrzysty, łagodny rum o lekkiej słodyczy i delikatnej nucie słodu. Pomyślany do long drinków i koktajli.
+  cechy_smaku: [łagodny, lekko słodki, słodowy]
+  zrodla:
+    - adres: https://winnicalidla.pl/rum-bialy-37-5-alk.html
+      odczyt: "2026-11-26"
+    - adres: https://www.lidl.de/p/james-cook-weisser-uebersee-rum-37-5-vol/p100186896
+      odczyt: "2026-11-26"
+  uwagi: Pochodzenie niepewne i dlatego puste. Winnica Lidla przypisuje go do Wielkiej Brytanii i pisze o trzcinie z Reunionu; Lidl w Niemczech podaje tylko niemieckiego producenta.
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: havana-club-7
+  marka: Havana Club
+  nazwa: Añejo 7 Años
+  rodzaj: rum-ciemny
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Kuba
+  opis: Dojrzewający rum o dość wytrawnym charakterze. Cynamon i gałka muszkatołowa, skórka pomarańczy, wanilia, czekolada i kawa.
+  cechy_smaku: [przyprawy, wanilia, czekolada, pomarańcza]
+  kod_kreskowy: "8501110080439"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/8501110080439
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/1487/havana-club-anejo-7-anos
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/8501110080439
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: gran-imperio-ciemny
+  marka: Gran Imperio
+  nazwa: Rum ciemny
+  rodzaj: rum-ciemny
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 700
+  moc: 38
+  pochodzenie: Włochy
+  opis: Niedrogi ciemny rum o lekkim aromacie karmelu i ananasa, z nutą toffi i krótkim, ostrym finiszem. Lepszy do mieszania niż solo.
+  cechy_smaku: [karmel, toffi, ananas, ostry finisz]
+  zrodla:
+    - adres: https://rumfanatic.pl/2017/12/14/rum-gran-imperio-rhum-superior-biedronka-recenzja/
+      odczyt: "2026-11-26"
+    - adres: https://www.gazetki.pl/oferty/rum/biedronka
+      odczyt: "2026-11-26"
+  uwagi: Moc, pochodzenie i smak z recenzji z 2017 roku; obecność w Biedronce potwierdza oferta z listopada 2026.
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: makers-mark
+  marka: Maker's Mark
+  nazwa: Kentucky Straight Bourbon
+  rodzaj: bourbon
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 45
+  pochodzenie: USA
+  opis: Zrównoważony, łatwy w piciu bourbon. Słodka kukurydza, tost, syrop klonowy, wanilia i gorzka czekolada, na końcu sucho i orzechowo.
+  cechy_smaku: [wanilia, klonowy, czekolada, orzechy]
+  kod_kreskowy: "0085246502310"
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/69/makers-mark-bourbon
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: western-gold-bourbon
+  marka: Western Gold
+  nazwa: Bourbon Whiskey
+  rodzaj: bourbon
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: USA
+  opis: Łagodny, klasyczny bourbon o dębowym aromacie, z nutami owoców i wanilii oraz finiszem w stronę toffi.
+  cechy_smaku: [dąb, owoce, wanilia, toffi]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/bourbon-whiskey-40
+      odczyt: "2026-11-26"
+    - adres: https://the-exchange.pl/pl/blog/western-gold-bourbon-whiskey/
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: jameson
+  marka: Jameson
+  nazwa: Irish Whiskey
+  rodzaj: whisky-irlandzka
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Irlandia
+  opis: Łagodna, potrójnie destylowana whiskey. Kremowy jęczmień, wanilia, miód, lekki cynamon i orzechowa nuta sherry.
+  cechy_smaku: [łagodna, wanilia, miód, przyprawy]
+  kod_kreskowy: "5011007003005"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5011007003005
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/1335/jameson-irish-whiskey
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5011007003005
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: dublins-own
+  marka: Dublin's Own
+  nazwa: Irish Whiskey
+  rodzaj: whisky-irlandzka
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Irlandia
+  opis: Potrójnie destylowana irlandzka whiskey, dojrzewająca co najmniej trzy lata. Sprzedawana jako gładka i przystępna.
+  cechy_smaku: [gładka, łagodna]
+  zrodla:
+    - adres: https://ding.pl/oferta/whiskey-dublins-own,1108973
+      odczyt: "2026-11-26"
+  uwagi: Jedyne źródło to opis reklamowy z archiwalnej oferty.
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: johnnie-walker-black-label
+  marka: Johnnie Walker
+  nazwa: Black Label 12
+  rodzaj: whisky-szkocka
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Szkocja
+  opis: Mocno zbudowana mieszana whisky. Lekki dym torfowy, odrobina soli i miodu, wanilia, toffi i suszone owoce.
+  cechy_smaku: [dymna, miód, toffi, suszone owoce]
+  kod_kreskowy: "5000267024233"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5000267024233
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/306/johnnie-walker-black-label
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5000267024233
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: queen-margot-3
+  marka: Queen Margot
+  nazwa: Blended Scotch Whisky 3-letnia
+  rodzaj: whisky-szkocka
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Szkocja
+  opis: Prosta mieszana whisky szkocka o słodkim, karmelowym aromacie i lekkiej pieprznej nucie. Dobra do mieszania.
+  cechy_smaku: [słodka, karmel, pieprzna]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/queen-margot-scotch-whisky-40-alk-3-letnia
+      odczyt: "2026-11-26"
+    - adres: https://www.milerpije.pl/alkohol-wieczoru-185-queen-margot-nas-z-lidla.html
+      odczyt: "2026-11-26"
+  uwagi: Opis smaku z recenzji starszej wersji bez podanego wieku (2013–2019).
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: belvedere
+  marka: Belvedere
+  nazwa: Vodka
+  rodzaj: wodka-czysta
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Polska
+  opis: Wódka żytnia z Żyrardowa. Delikatny zapach wanilii i śmietanki, pełny, aksamitny smak z białym pieprzem i migdałem.
+  cechy_smaku: [aksamitna, wanilia, migdał, biały pieprz]
+  zrodla:
+    - adres: https://www.vino.com/en/dettaglio/vodka-belvedere.html
+      odczyt: "2026-11-26"
+    - adres: https://www.rohlik.cz/1437732-belvedere-pure-40-vol
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: czarnoleska-czysta
+  marka: Czarnoleska
+  nazwa: Wódka czysta
+  rodzaj: wodka-czysta
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 500
+  moc: 40
+  pochodzenie: Polska
+  opis: Czysta wódka wielokrotnie filtrowana, opisywana jako bardzo łagodna.
+  cechy_smaku: [łagodna, czysta]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/czarnoleska-wodka-czysta-0-5l-40
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: zubrowka-bison-grass
+  marka: Żubrówka
+  nazwa: Bison Grass
+  rodzaj: wodka-zubrowa
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  pochodzenie: Polska
+  opis: Wódka aromatyzowana trawą żubrową. Zielny, trawiasty charakter z nutami cytrusów, wanilii i herbaty jaśminowej.
+  cechy_smaku: [ziołowa, trawiasta, wanilia, cytrusy]
+  kod_kreskowy: "5900343005296"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900343005296
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/348/zubrowka-bison-grass-vodka
+      odczyt: "2026-11-26"
+    - adres: https://bondston.com/zubrowka-bison-grass-vodka-p17181
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5900343005296
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: olmeca-altos-plata
+  marka: Olmeca Altos
+  nazwa: Plata 100% agave
+  rodzaj: tequila
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 38
+  pochodzenie: Meksyk
+  opis: Srebrna tequila w całości z agawy. Miękka, z nutami mineralnymi, białym pieprzem, solą morską, agawą i skórką limonki.
+  cechy_smaku: [agawa, limonka, biały pieprz, mineralna]
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/694/olmeca-altos-plata
+      odczyt: "2026-11-26"
+    - adres: https://www.knuspr.de/en-DE/330049-olmeca-altos-plata-38-vol-0-7-l-tequila
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+- klucz: sierra-blanco
+  marka: Sierra
+  nazwa: Tequila Blanco (Silver)
+  rodzaj: tequila
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 700
+  moc: 38
+  pochodzenie: Meksyk
+  opis: Przejrzysta, bardzo aromatyczna tequila z lekko ostrym finiszem przypominającym chili.
+  cechy_smaku: [aromatyczna, pikantna]
+  kod_kreskowy: "4062400115483"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/4062400115483
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://sklepimpuls.pl/en/?p=415084
+      odczyt: "2026-11-26"
+    - adres: https://ding.pl/oferta/tequila-sierra,1056378
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/4062400115483
+      odczyt: "2026-11-26"
+  porcja: "2A"
+  status: zaakceptowane
+
+# Partia 2B: likiery i aperitify
+- klucz: campari
+  marka: Campari
+  nazwa: Bitter
+  rodzaj: campari
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 25
+  pochodzenie: Włochy
+  opis: Intensywnie czerwony włoski aperitif o ziołowo-owocowym smaku z wyraźną goryczką.
+  cechy_smaku: [gorzkie, ziołowe, owocowe]
+  kod_kreskowy: "3057770000508"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/3057770000508
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/campari-likier-25-alk
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/3057770000508
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: aperol
+  marka: Aperol
+  nazwa: Aperitivo
+  rodzaj: aperol
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 11
+  pochodzenie: Włochy
+  opis: Lekki słodko-gorzki aperitif o smaku pomarańczy, z delikatną ziołową goryczką i nutą słoności.
+  cechy_smaku: [słodko-gorzki, pomarańcza, ziołowy]
+  kod_kreskowy: "8002230000302"
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/70/aperol-aperitivo
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/8002230000302
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: bitterol
+  marka: Bitterol
+  nazwa: Aperitivo
+  rodzaj: aperol
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 11
+  pochodzenie: Włochy
+  opis: Słodkie aperitivo o pomarańczowo-ziołowym smaku z łagodnym gorzkim finiszem. Słodsze i mniej gorzkie niż Aperol.
+  cechy_smaku: [słodki, pomarańcza, ziołowy]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/likier-gorzki-11-alk
+      odczyt: "2026-11-26"
+    - adres: https://blix.pl/blog/recenzje/tanie-zamienniki-aperola-w-lidlu-biedronce-i-auchan-co-wybrac/
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: cointreau
+  marka: Cointreau
+  nazwa: L'Unique
+  rodzaj: likier-pomaranczowy
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 40
+  pochodzenie: Francja
+  opis: Przejrzysty likier typu triple sec. Świeża pomarańcza i cytryna, odrobina przypraw i wytrawny, lekko gorzki finisz.
+  cechy_smaku: [pomarańcza, cytrusy, lekko gorzki]
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/868/cointreau-lunique
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: volare-triple-sec
+  marka: Volare
+  nazwa: Triple Sec
+  rodzaj: likier-pomaranczowy
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 38
+  pochodzenie: Włochy
+  opis: Likier o smaku słodkiej skórki pomarańczowej z lekkim aromatem kwiatu pomarańczy.
+  cechy_smaku: [słodki, pomarańcza, kwiatowy]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/volare-triple-sec-0-7l-38
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: kahlua
+  marka: Kahlúa
+  nazwa: Coffee Liqueur
+  rodzaj: likier-kawowy
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 16
+  pochodzenie: Meksyk
+  opis: Likier kawowy z mocną nutą wanilii, ciemną czekoladą i lekkim dymnym akcentem.
+  cechy_smaku: [kawa, wanilia, czekolada, słodki]
+  kod_kreskowy: "7610594252155"
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/248/kahlua-coffee-liqueur
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/7610594252155
+      odczyt: "2026-11-26"
+  uwagi: Moc zależy od rynku. Difford's opisuje wersję 16%, a na tej samej stronie widnieje też handlowy kod butelki 20%; przyjęte 16%.
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: volare-espresso
+  marka: Volare
+  nazwa: Espresso Coffee
+  rodzaj: likier-kawowy
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 20
+  pochodzenie: Włochy
+  opis: Likier z kawy brazylijskiej i afrykańskiej, parzonej na gorąco, macerowanej na zimno w alkoholu i destylowanej.
+  cechy_smaku: [kawa, espresso]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/volare-espress-coffee-0-7l-20
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: giffard-creme-de-mure
+  marka: Giffard
+  nazwa: Crème de Mûre
+  rodzaj: likier-jezynowy
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 16
+  pochodzenie: Francja
+  opis: Gęsty likier o bogatym smaku jeżyn z nutą czarnego pieprzu, lekką kwaskowością i cieniem mlecznej czekolady.
+  cechy_smaku: [jeżyna, słodki, lekko kwaskowy, pieprzny]
+  kod_kreskowy: "3180290505700"
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/1615/giffard-creme-de-mure
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/3180290505700
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: de-kuyper-peachtree
+  marka: De Kuyper
+  nazwa: Peachtree
+  rodzaj: likier-brzoskwiniowy
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 20
+  pochodzenie: Holandia
+  opis: Przezroczysty likier o smaku dojrzałej, lekko słodkiej brzoskwini z pieprzną nutą alkoholu.
+  cechy_smaku: [brzoskwinia, słodki, pieprzny]
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/2399/peachtree-liqueur
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: st-germain
+  marka: St-Germain
+  nazwa: Elderflower Liqueur
+  rodzaj: likier-z-czarnego-bzu
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 20
+  pochodzenie: Francja
+  opis: Kwiatowy likier z czarnego bzu z cytrynową kwasowością oraz nutami gruszki i marakui.
+  cechy_smaku: [kwiatowy, czarny bez, cytrynowy, gruszka]
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/182/st-germain-elderflower-liqueur
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: volare-elderflower
+  marka: Volare
+  nazwa: Elderflower
+  rodzaj: likier-z-czarnego-bzu
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 700
+  moc: 22
+  pochodzenie: Włochy
+  opis: Likier z kwiatów czarnego bzu macerowanych w alkoholu i destylowanych, o wyraźnym aromacie bzu.
+  cechy_smaku: [kwiatowy, czarny bez]
+  zrodla:
+    - adres: https://winnicalidla.pl/produkt/volare-elderflower-0-7l-22
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: angostura-aromatic-bitters
+  marka: Angostura
+  nazwa: Aromatic Bitters
+  rodzaj: angostura
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 44.7
+  pochodzenie: Trynidad i Tobago
+  opis: Skoncentrowany korzenny bitter dodawany kroplami. Suszona skórka pomarańczy, kardamon, goździki, cynamon i mięta.
+  cechy_smaku: [gorzki, korzenny, pomarańcza, goździki]
+  kod_kreskowy: "0075496002005"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/0075496002005
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/145/angostura-aromatic-bitters
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/0075496002005
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane

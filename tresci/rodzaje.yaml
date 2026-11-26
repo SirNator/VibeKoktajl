@@ -1,0 +1,751 @@
+# F15, porcja 2: rodzaje składników. Format: docs/plan.md, sekcja 7.
+# Nazwy i lista rodzajów pochodzą z zaakceptowanej porcji 1 (lista-przepisow.md);
+# kategoria, jednostka, alkohol i rodzina bazy to propozycje agenta do akceptacji.
+# Brak pola "produkt_dyskont" = nie znaleziono tańszego odpowiednika.
+# Zamienniki (z alkoholem i bez) dopiszemy w porcji 4.
+
+# Partia 2A: mocne alkohole i wina
+- klucz: gin
+  nazwa: Gin
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: gin
+  produkt_premium: tanqueray-london-dry
+  produkt_dyskont: castelgy-london-dry
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: rum-bialy
+  nazwa: Rum biały
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: rum
+  produkt_premium: bacardi-carta-blanca
+  produkt_dyskont: james-cook-bialy
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: rum-ciemny
+  nazwa: Rum ciemny
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: rum
+  produkt_premium: havana-club-7
+  produkt_dyskont: gran-imperio-ciemny
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: bourbon
+  nazwa: Bourbon
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: whisky
+  produkt_premium: makers-mark
+  produkt_dyskont: western-gold-bourbon
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: whisky-irlandzka
+  nazwa: Whisky irlandzka
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: whisky
+  produkt_premium: jameson
+  produkt_dyskont: dublins-own
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: whisky-szkocka
+  nazwa: Whisky szkocka
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: whisky
+  produkt_premium: johnnie-walker-black-label
+  produkt_dyskont: queen-margot-3
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: wodka-czysta
+  nazwa: Wódka czysta
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: belvedere
+  produkt_dyskont: czarnoleska-czysta
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: wodka-zubrowa
+  nazwa: Wódka z trawą żubrową
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: zubrowka-bison-grass
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: tequila
+  nazwa: Tequila
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: olmeca-altos-plata
+  produkt_dyskont: sierra-blanco
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: prosecco
+  nazwa: Prosecco
+  kategoria: wino
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: prosecco
+  produkt_premium: mionetto-treviso-brut
+  produkt_dyskont: allini-prosecco-extra-dry
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: wermut-czerwony-slodki
+  nazwa: Wermut czerwony słodki
+  kategoria: wino
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: wermut
+  produkt_premium: martini-rosso
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: wermut-bialy-wytrawny
+  nazwa: Wermut biały wytrawny
+  kategoria: wino
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: wermut
+  produkt_premium: martini-extra-dry
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: wino-czerwone-wytrawne
+  nazwa: Wino czerwone wytrawne
+  kategoria: wino
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: campo-viejo-reserva
+  produkt_dyskont: las-guaridas-tempranillo
+  porcja: "2A"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+# Partia 2B: likiery, aperitify i napoje
+- klucz: campari
+  nazwa: Campari
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: campari
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: aperol
+  nazwa: Aperol
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: aperol
+  produkt_dyskont: bitterol
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: likier-pomaranczowy
+  nazwa: Likier pomarańczowy
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: cointreau
+  produkt_dyskont: volare-triple-sec
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: likier-kawowy
+  nazwa: Likier kawowy
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: kahlua
+  produkt_dyskont: volare-espresso
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: likier-jezynowy
+  nazwa: Likier jeżynowy
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: giffard-creme-de-mure
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: likier-brzoskwiniowy
+  nazwa: Likier brzoskwiniowy
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: de-kuyper-peachtree
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: likier-z-czarnego-bzu
+  nazwa: Likier z czarnego bzu
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  produkt_premium: st-germain
+  produkt_dyskont: volare-elderflower
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: angostura
+  nazwa: Angostura
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: angostura-aromatic-bitters
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: woda-gazowana
+  nazwa: Woda gazowana
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: woda-gazowana-bez-marki
+  produkt_dyskont: woda-gazowana-bez-marki
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: woda
+  nazwa: Woda
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: woda-bez-marki
+  produkt_dyskont: woda-bez-marki
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: tonik
+  nazwa: Tonik
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: fever-tree-indian-tonic
+  produkt_dyskont: freeway-tonic
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: cola
+  nazwa: Cola
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: coca-cola
+  produkt_dyskont: freeway-cola
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: piwo-imbirowe
+  nazwa: Piwo imbirowe
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: fever-tree-ginger-beer
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: napoj-grejpfrutowy
+  nazwa: Napój grejpfrutowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: fever-tree-pink-grapefruit
+  produkt_dyskont: saguaro-grejpfrut
+  porcja: "2B"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+# Partia 2C: soki, puree, syropy i słodzidła
+- klucz: sok-z-limonki
+  nazwa: Sok z limonki
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: limmi-limonka
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-z-cytryny
+  nazwa: Sok z cytryny
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: limmi-cytryna
+  produkt_dyskont: solevita-cytryna
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-pomaranczowy
+  nazwa: Sok pomarańczowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: tymbark-pomarancza
+  produkt_dyskont: solevita-pomarancza
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-zurawinowy
+  nazwa: Sok żurawinowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: ocean-spray-cranberry
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-ananasowy
+  nazwa: Sok ananasowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: tymbark-ananas
+  produkt_dyskont: riviva-ananas
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-pomidorowy
+  nazwa: Sok pomidorowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: tymbark-pomidor
+  produkt_dyskont: riviva-pomidor
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sok-jablkowy
+  nazwa: Sok jabłkowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: tymbark-jablko
+  produkt_dyskont: riviva-jablko
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: puree-z-bialych-brzoskwin
+  nazwa: Puree z białych brzoskwiń
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: monin-puree-brzoskwinia
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: puree-truskawkowe
+  nazwa: Puree truskawkowe
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: monin-puree-truskawka
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: cukier
+  nazwa: Cukier
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: cukier-bez-marki
+  produkt_dyskont: cukier-bez-marki
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: syrop-cukrowy
+  nazwa: Syrop cukrowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: monin-cukier-trzcinowy
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: syrop-migdalowy
+  nazwa: Syrop migdałowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: monin-orgeat
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: syrop-limonkowy
+  nazwa: Syrop limonkowy
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: roses-lime-cordial
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: grenadyna
+  nazwa: Grenadyna
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: monin-grenadine
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: miod
+  nazwa: Miód
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: bartnik-miod-wielokwiatowy
+  produkt_dyskont: zlota-pasieka-miod
+  porcja: "2C"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+# Partia 2D: świeże, nabiał, przyprawy, lód i cytrusy
+- klucz: mieta
+  nazwa: Mięta
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: mieta-bez-marki
+  produkt_dyskont: mieta-bez-marki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: pomarancza
+  nazwa: Pomarańcza
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: pomarancza-bez-marki
+  produkt_dyskont: pomarancza-bez-marki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: smietanka
+  nazwa: Śmietanka
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: laciata-smietanka-30
+  produkt_dyskont: mleczna-dolina-smietanka-30
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: krem-kokosowy
+  nazwa: Krem kokosowy
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: coco-lopez
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: bialko-jaja
+  nazwa: Białko jaja
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: farma-bialka
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: kawa
+  nazwa: Kawa
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: lavazza-qualita-oro
+  produkt_dyskont: bellarom-gold
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sol
+  nazwa: Sól
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: maldon-sol-morska
+  produkt_dyskont: lidl-sol-jodowana
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sol-selerowa
+  nazwa: Sól selerowa
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: natural-expert-sol-selerowa
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: pieprz
+  nazwa: Pieprz
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: prymat-pieprz-czarny
+  produkt_dyskont: kania-pieprz-czarny
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: sos-worcestershire
+  nazwa: Sos Worcestershire
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: lea-perrins
+  produkt_dyskont: hatherwood-worcestershire
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: ostry-sos-paprykowy
+  nazwa: Ostry sos paprykowy
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: tabasco-red
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: gozdziki
+  nazwa: Goździki
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: prymat-gozdziki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: cynamon
+  nazwa: Cynamon
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: prymat-cynamon
+  produkt_dyskont: kuchnia-lidla-cynamon
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: lod
+  nazwa: Lód
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: lod-bez-marki
+  produkt_dyskont: lod-bez-marki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: limonka
+  nazwa: Limonka
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: limonka-bez-marki
+  produkt_dyskont: limonka-bez-marki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"
+
+- klucz: cytryna
+  nazwa: Cytryna
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: cytryna-bez-marki
+  produkt_dyskont: cytryna-bez-marki
+  porcja: "2D"
+  status: zaakceptowane
+  zrodla:
+    - adres: tresci/lista-przepisow.md
+      odczyt: "2026-11-26"

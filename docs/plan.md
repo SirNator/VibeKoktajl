@@ -9,7 +9,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | ID | Funkcja | Priorytet | Poziom | Kamień / dni | Zależy od | Status | Commit |
 |---|---|---|---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
-| F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcja 1 z 4 zaakceptowana | „F15: porcja 1 – lista przepisów” |
+| F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcje 1–2 z 4 zaakceptowane | „F15: porcja 2 – rodzaje i produkty” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (sprawdzone ręcznie; przed Fazą C) | „F02: Powitanie i imię w profilu” |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
@@ -31,7 +31,7 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 ## 2. Następny krok
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
-1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
+1. F15, porcja 2 zaakceptowana 26.11.2026 (partie A–D): 58 rodzajów w `tresci/rodzaje.yaml` i 87 produktów w `tresci/produkty/`, źródła w `tresci/zrodla.yaml`; F03 ma już produkty do importu. Polecenie `tresci:sprawdz` jeszcze nie istnieje (pliki sprawdził jednorazowy skrypt). Dalej w F15: porcja 3 (przepisy, po decyzji PA-2) i porcja 4 (okazje i zamienniki).
 2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Panel Supabase nie ma opcji wpisania nowego hasła (sprawdził właściciel); skrypt do zmiany hasła odłożony, jest warunkiem przed prawdziwymi danymi.
    F02 zbudowana 26.11.2026 (bez zmian w bazie; na życzenie właściciela w tej samej sesji co F01), `npm test` 206/206. 26.11.2026 właściciel sprawdził powitanie ręcznie na komputerze i telefonie (F02-KA1 i KA5). Teraz Faza C dla F02 w osobnej sesji, następnie F03 (po produktach z F15).
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
@@ -297,7 +297,9 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - skrypt do wycofywania produktów z katalogu (oznaczenie „wycofany”, A20) — w MVP robi to właściciel w panelu;
 - test przejścia całej ścieżki w Playwright jako część rutynowych testów po K3;
 - po DEC-16: cofnięcie odjęcia z barku musiałoby przywracać także usunięte pozycje (nadal w „Później” z F16); dokupienie ilości w istniejącej pozycji — użytkownik usuwa i dodaje pozycję od nowa, ręczna edycja stanu zostaje w „Później” (F05);
-- usunięcie tymczasowych treści z F00 (klucze `tymcz-…`) po wgraniu prawdziwych (F03/F04): najpierw pozycje barku kont testowych, bo baza nie pozwala usunąć produktu z czyjegoś barku (A20); razem z tym dostosować dane startowe i testy, które z nich korzystają.
+- usunięcie tymczasowych treści z F00 (klucze `tymcz-…`) po wgraniu prawdziwych (F03/F04): najpierw pozycje barku kont testowych, bo baza nie pozwala usunąć produktu z czyjegoś barku (A20); razem z tym dostosować dane startowe i testy, które z nich korzystają;
+- (F15, porcja 2) lista pojemności z A18 nie obejmuje butelek spotykanych w sklepach: litrowego wermutu (kategoria „wino”: 375, 750, 1500 ml) i syropów 700 ml (kategoria „inne”); poszerzenie listy to zmiana specyfikacji za zgodą właściciela, najlepiej przy F06 razem z PA-8;
+- (F15, porcja 2) przed publikacją sprawdzić na etykietach lub w sklepach produkty z polem `uwagi` i słabymi źródłami (np. pojemność Freeway Tonic i Tymbark pomarańczowego, sól selerowa, dostępność Coco López).
 
 ## 12. Wnioski
 - 16.11.2026 · Faza A: logowanie nickiem przez techniczny adres `.invalid` wynika z kodu Supabase Auth (tylko format adresu), nie z dokumentacji; potwierdza je pierwszy krok F01.
@@ -330,6 +332,8 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F01, po weryfikacji (Z5): przy zmianie adresu konta usługa sama odrzuca końcówkę `.invalid` (`email_address_invalid`), więc nicku nie da się dziś zmienić z pominięciem aplikacji; to zachowanie usługi, nie nasza reguła. Gdyby tak samo zaczęła sprawdzać rejestrację, nowe konta nie powstaną (wykryją to testy bazy; wariant zapasowy w D-A1).
 - 26.11.2026 · F01: w panelu Supabase właściciel nie znalazł ustawiania hasła, więc A15 („zmienia hasło w panelu usługi”) nie ma dziś działającej drogi. Specyfikacja zostaje bez zmian do czasu skryptu (sekcje 8 i 11).
 - 26.11.2026 · F02: imię zapisuje przeglądarka jednym zapisem „dodaj lub zmień” bez identyfikatora konta (baza bierze go z sesji), więc podwójny zapis daje jeden profil. Błąd odczytu profilu pokazuje komunikat zamiast pytania o imię, żeby nie nadpisać istniejącego.
+- 26.11.2026 · F15, porcja 2, format dla F03: pola produktu to `klucz`, `marka`, `nazwa`, `rodzaj`, `poziom`, `siec_sklepow`, `pojemnosc_standardowa` (0 przy sztukach), `moc`, `pochodzenie`, `opis`, `cechy_smaku`, `kod_kreskowy`, `zdjecie` (`adres`, `licencja`), `zrodla`, `uwagi`, `porcja`, `status`. Produkt „bez marki” ma poziom `standard` i jest wskazany w rodzaju jako premium i dyskontowy; źródłem bywa plik projektu zamiast adresu. `zdjecie.adres` to strona produktu w Open Food Facts, nie sam plik zdjęcia.
+- 26.11.2026 · F15, porcja 2, research: z 58 rodzajów wyszło 87 produktów, a 21 rodzajów nie ma tańszego (nie znaleziono go, co nie dowodzi, że nie istnieje). O polskich markach dyskontowych dane są słabe (Winnica Lidla, Open Food Facts, serwisy z gazetkami); wyszukiwarka Open Food Facts szybko zwraca błąd 503 (odczyt po kodzie działa lepiej), a strony produktów lidl.pl nie otwierają się narzędziem agenta („Header overflow”).
 
 ---
 

@@ -1,0 +1,971 @@
+# F15, porcja 2: produkty z kategorii "inne". Format: docs/plan.md, sekcja 7.
+# Moc w % obj. (kropka dziesiętna), pojemność w ml, kod kreskowy zawsze w cudzysłowie.
+# "zdjecie" to propozycja źródła; brak pola = grafika zastępcza (DEC-17).
+# Artykuły bez marki (DEC-21) są jednym produktem wskazanym jako premium i tańszy.
+
+# Partia 2B: napoje
+- klucz: woda-gazowana-bez-marki
+  marka: bez marki
+  nazwa: Woda gazowana
+  rodzaj: woda-gazowana
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 1500
+  moc: 0
+  opis: Dowolna woda gazowana. Dodaje drinkom bąbelków i rozcieńcza je bez zmiany smaku.
+  cechy_smaku: [gazowana, neutralna]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: woda-bez-marki
+  marka: bez marki
+  nazwa: Woda
+  rodzaj: woda
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 1500
+  moc: 0
+  opis: Dowolna woda niegazowana do rozcieńczania drinków i przygotowania gorących napojów.
+  cechy_smaku: [neutralna]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: fever-tree-indian-tonic
+  marka: Fever-Tree
+  nazwa: Premium Indian Tonic Water
+  rodzaj: tonik
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 0
+  opis: Tonik z chininą i olejkami z gorzkiej pomarańczy, o czystym, orzeźwiającym smaku.
+  cechy_smaku: [gorzkawy, cytrusowy, orzeźwiający]
+  zrodla:
+    - adres: https://fever-tree.com/en-gb/products/premium-indian-tonic-water
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: freeway-tonic
+  marka: Freeway
+  nazwa: Tonic Water
+  rodzaj: tonik
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Prosty, rześki tonik z lekką nutą cytryny i słabo wyczuwalną goryczką.
+  cechy_smaku: [rześki, cytrynowy, lekko gorzki]
+  zrodla:
+    - adres: https://theginisin.com/tonic-water-review/freeway-tonic-water/
+      odczyt: "2026-11-26"
+    - adres: https://blix.pl/produkt/tonic-freeway,9d6888896
+      odczyt: "2026-11-26"
+    - adres: https://www.lidl.de/p/freeway-freeway-tonic-water-1-l/p17892150
+      odczyt: "2026-11-26"
+  uwagi: Pojemność niepotwierdzona dla Polski. 1 l pochodzi z tytułu strony Lidl w Niemczech widocznego w wyszukiwarce; sama strona nie otworzyła się.
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: coca-cola
+  marka: Coca-Cola
+  nazwa: Original Taste
+  rodzaj: cola
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Klasyczna cola z karmelowym kolorem i kofeiną, rześka i mocno gazowana.
+  cechy_smaku: [słodka, karmelowa, gazowana]
+  kod_kreskowy: "5449000054227"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5449000054227
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.coca-cola.com/ca/en/brands/coca-cola/coca-cola-original-taste
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5449000054227
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: freeway-cola
+  marka: Freeway
+  nazwa: Cola
+  rodzaj: cola
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 1500
+  moc: 0
+  opis: Cola marki Lidla o wyważonej słodyczy, kwasowości i nagazowaniu, w smaku zbliżona do klasycznej.
+  cechy_smaku: [słodka, gazowana]
+  zrodla:
+    - adres: https://www.supermarktcheck.de/product/56120-freeway-cola-15l
+      odczyt: "2026-11-26"
+    - adres: https://ding.pl/oferta/napoj-freeway,1096887
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: fever-tree-ginger-beer
+  marka: Fever-Tree
+  nazwa: Ginger Beer
+  rodzaj: piwo-imbirowe
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 0
+  opis: Bezalkoholowy napój z trzech rodzajów imbiru. Świeży, niezbyt słodki, z ciepłym finiszem.
+  cechy_smaku: [imbir, rozgrzewający, orzeźwiający]
+  kod_kreskowy: "5060108450348"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5060108450348
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://fever-tree.com/en-gb/products/ginger-beer
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5060108450348
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: fever-tree-pink-grapefruit
+  marka: Fever-Tree
+  nazwa: Sparkling Pink Grapefruit
+  rodzaj: napoj-grejpfrutowy
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 0
+  opis: Gazowany napój z sokiem z różowego grejpfruta. Świeży, cytrusowy, z delikatną kwiatową nutą.
+  cechy_smaku: [grejpfrut, orzeźwiający, słodko-gorzki]
+  zrodla:
+    - adres: https://fever-tree.com/en-ca/products/sparkling-pink-grapefruit
+      odczyt: "2026-11-26"
+    - adres: https://www.rohlik.cz/en-CZ/1478801-fever-tree-sparkling-pink-grapefruit-soft-drink
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+- klucz: saguaro-grejpfrut
+  marka: Saguaro
+  nazwa: Napój gazowany o smaku grejpfrutowym
+  rodzaj: napoj-grejpfrutowy
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 1500
+  moc: 0
+  opis: Gazowany napój o smaku grejpfruta, z cukrem, kwaskiem cytrynowym i naturalnym aromatem.
+  cechy_smaku: [grejpfrut, słodki, gazowany]
+  kod_kreskowy: "20411640"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/20411640
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/20411640
+      odczyt: "2026-11-26"
+  porcja: "2B"
+  status: zaakceptowane
+
+# Partia 2C: soki, puree, syropy i słodzidła
+- klucz: limmi-limonka
+  marka: Limmi
+  nazwa: Sok z limonki
+  rodzaj: sok-z-limonki
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 0
+  opis: Sok z limonki z zagęszczonego soku. Ostry, świeży kwas i cytrusowy aromat.
+  cechy_smaku: [kwaśny, świeży, limonka]
+  kod_kreskowy: "8020542112018"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/8020542112018
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.kespro.com/en/products/limmi-juice-200ml-lime-8020542112018
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/8020542112018
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: limmi-cytryna
+  marka: Limmi
+  nazwa: Sok z cytryny 100%
+  rodzaj: sok-z-cytryny
+  poziom: premium
+  pojemnosc_standardowa: 200
+  moc: 0
+  pochodzenie: Włochy
+  opis: Sok z cytryny z dodatkiem olejku ze skórki. Ostry, czysty smak cytryny.
+  cechy_smaku: [kwaśny, cytryna]
+  zrodla:
+    - adres: https://delio.com.pl/products/A0006929-sok-z-cytryny-100-limmi
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: solevita-cytryna
+  marka: Solevita
+  nazwa: Sok cytrynowy 100%
+  rodzaj: sok-z-cytryny
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 200
+  moc: 0
+  opis: Sok cytrynowy marki sprzedawanej w Lidlu, do drinków i kuchni.
+  cechy_smaku: [kwaśny, cytryna]
+  zrodla:
+    - adres: https://www.lidl.pl/pl/Oferta-spozywcza.htm?articleId=56555
+      odczyt: "2026-11-26"
+  uwagi: Strona Lidla nie otworzyła się; nazwa i pojemność pochodzą z jej opisu w wyszukiwarce.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: tymbark-pomarancza
+  marka: Tymbark
+  nazwa: Sok pomarańczowy 100%
+  rodzaj: sok-pomaranczowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Sok pomarańczowy z zagęszczonego soku z dodatkiem witaminy C.
+  cechy_smaku: [pomarańcza, słodko-kwaśny]
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5900334001733
+      odczyt: "2026-11-26"
+  uwagi: Potwierdzona jest tylko butelka 0.3 l; 1 l przyjęty jako najczęstsza pojemność.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: solevita-pomarancza
+  marka: Solevita
+  nazwa: Sok pomarańczowy 100%
+  rodzaj: sok-pomaranczowy
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Sok pomarańczowy z zagęszczonego soku z witaminą C.
+  cechy_smaku: [pomarańcza, słodko-kwaśny]
+  kod_kreskowy: "20933449"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/20933449
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/20933449
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: ocean-spray-cranberry
+  marka: Ocean Spray
+  nazwa: Cranberry Classic
+  rodzaj: sok-zurawinowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Napój z sokiem żurawinowym, słodzony. Orzeźwiający, o czystym smaku żurawiny.
+  cechy_smaku: [żurawina, orzeźwiający, słodko-kwaśny]
+  zrodla:
+    - adres: https://shop.supervalu.ie/product/ocean-spray-cranberry-classic-1-l-id-1017091002
+      odczyt: "2026-11-26"
+  uwagi: To napój, nie czysty sok. Zawartość soku zależy od rynku (24–27% w sklepach zagranicznych); wersji polskiej nie sprawdzono.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: tymbark-ananas
+  marka: Tymbark
+  nazwa: Nektar ananasowy
+  rodzaj: sok-ananasowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Nektar z 50% soku ananasowego z zagęszczonego soku, słodzony.
+  cechy_smaku: [ananas, słodki]
+  kod_kreskowy: "5900334006363"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900334006363
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5900334006363
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: riviva-ananas
+  marka: Riviva
+  nazwa: Nektar ananasowy
+  rodzaj: sok-ananasowy
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Nektar ananasowy marki sprzedawanej w Biedronce.
+  cechy_smaku: [ananas, słodki]
+  zrodla:
+    - adres: https://www.biedronka.pl/pl/product,id,162247,name,nektar-ananasowy-riviva-1-l
+      odczyt: "2026-11-26"
+  uwagi: Biedronka oznaczała produkt jako chwilowo niedostępny; na stronie potwierdzony jest tylko adres z nazwą i pojemnością.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: tymbark-pomidor
+  marka: Tymbark
+  nazwa: Sok pomidorowy 100%
+  rodzaj: sok-pomidorowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Sok pomidorowy z solą morską.
+  cechy_smaku: [pomidor, słony, wytrawny]
+  kod_kreskowy: "5900334012869"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900334012869
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5900334012869
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: riviva-pomidor
+  marka: Riviva
+  nazwa: Sok pomidorowy
+  rodzaj: sok-pomidorowy
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Sok pomidorowy z zagęszczonego soku z solą morską.
+  cechy_smaku: [pomidor, słony]
+  kod_kreskowy: "5901886038253"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5901886038253
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5901886038253
+      odczyt: "2026-11-26"
+    - adres: https://www.biedronka.pl/pl/product,id,220500,name,sok-pomidorowy-riviva-1-l
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: tymbark-jablko
+  marka: Tymbark
+  nazwa: Sok jabłkowy 100%
+  rodzaj: sok-jablkowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  pochodzenie: Polska
+  opis: Sok jabłkowy z zagęszczonego soku z witaminą C.
+  cechy_smaku: [jabłko, słodki]
+  kod_kreskowy: "5900334012753"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900334012753
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5900334012753
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: riviva-jablko
+  marka: Riviva
+  nazwa: Sok jabłkowy 100%
+  rodzaj: sok-jablkowy
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Sok jabłkowy marki sprzedawanej w Biedronce.
+  cechy_smaku: [jabłko, słodki]
+  kod_kreskowy: "5908312137573"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5908312137573
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5908312137573
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5908312137658
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: monin-puree-brzoskwinia
+  marka: Monin
+  nazwa: Le Fruit Purée Peach
+  rodzaj: puree-z-bialych-brzoskwin
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Puree z 50% zawartością brzoskwini. Aromat świeżej białej brzoskwini, słodki, aksamitny smak.
+  cechy_smaku: [brzoskwinia, słodki, aksamitny]
+  kod_kreskowy: "3052910033088"
+  zrodla:
+    - adres: https://www.crema.fi/en/products/monin/puree-peach
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/3052910033088
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: monin-puree-truskawka
+  marka: Monin
+  nazwa: Le Fruit Purée Strawberry
+  rodzaj: puree-truskawkowe
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Puree z 50% zawartością truskawek. Mocny aromat dojrzałych truskawek, soczysty smak.
+  cechy_smaku: [truskawka, słodki, soczysty]
+  kod_kreskowy: "3052910033125"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/3052910033125
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.crema.fi/en/products/monin/puree-strawberry/3742
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/3052910033125
+      odczyt: "2026-11-26"
+  uwagi: Open Food Facts ma też drugi kod tego puree (3052910033071); przyjęty ten ze sklepu Crema.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: cukier-bez-marki
+  marka: bez marki
+  nazwa: Cukier
+  rodzaj: cukier
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Dowolny cukier. Słodzi drinki i równoważy kwaśny smak soków.
+  cechy_smaku: [słodki]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: monin-cukier-trzcinowy
+  marka: Monin
+  nazwa: Cane Sugar
+  rodzaj: syrop-cukrowy
+  poziom: premium
+  pojemnosc_standardowa: 250
+  moc: 0
+  opis: Syrop z cukru trzcinowego rozpuszczonego w wodzie. Czysta słodycz, dobrze miesza się z zimnymi napojami.
+  cechy_smaku: [słodki, trzcinowy]
+  zrodla:
+    - adres: https://www.essentialutensil.au/products/monin-cane-sugar-syrup-700ml
+      odczyt: "2026-11-26"
+    - adres: https://inpostfresh.pl/sprzedawca/whiskeyrocksroksanahabigier201/produkt/monin-syrop-barmanski-trzcina-cukrowa-cane-sugar-250-ml-301756
+      odczyt: "2026-11-26"
+  uwagi: "Butelka 0.25 l: dane smaku pochodzą z opisu wersji 0.7 l; mniejsza pojemność widziana w ofertach w wyszukiwarce."
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: monin-orgeat
+  marka: Monin
+  nazwa: Almond (Orgeat)
+  rodzaj: syrop-migdalowy
+  poziom: premium
+  pojemnosc_standardowa: 250
+  moc: 0
+  opis: Syrop migdałowy z ekstraktem gorzkiego migdała, o marcepanowym aromacie. Do klasycznych koktajli tiki.
+  cechy_smaku: [migdał, marcepan, słodki]
+  zrodla:
+    - adres: https://www.crema.fi/en/products/monin/orgeat
+      odczyt: "2026-11-26"
+  uwagi: Źródło opisuje butelkę 0.7 l, której nie ma na liście pojemności; wpisano 0.25 l.
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: roses-lime-cordial
+  marka: "Rose's"
+  nazwa: Lime Juice Cordial
+  rodzaj: syrop-limonkowy
+  poziom: premium
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Słodzony koncentrat z sokiem z limonki, słodko-kwaśny. Klasyczny dodatek do Gimleta.
+  cechy_smaku: [limonka, słodko-kwaśny]
+  zrodla:
+    - adres: https://www.ocado.com/products/rose-s-lime-juice-cordial-16233011
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: monin-grenadine
+  marka: Monin
+  nazwa: Grenadine
+  rodzaj: grenadyna
+  poziom: premium
+  pojemnosc_standardowa: 250
+  moc: 0
+  opis: Syrop o słodkim smaku czerwonych owoców z nutą wanilii, z 10% soku z porzeczki, maliny i czarnego bzu.
+  cechy_smaku: [słodki, czerwone owoce, wanilia]
+  kod_kreskowy: "3052910013738"
+  zrodla:
+    - adres: https://www.crema.fi/en/products/monin/grenadine/585
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: bartnik-miod-wielokwiatowy
+  marka: Sądecki Bartnik
+  nazwa: Miód wielokwiatowy 400 g
+  rodzaj: miod
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Polska
+  opis: Polski miód nektarowy z wyczuwalnym aromatem mniszka, kwiatu maliny lub rzepaku, lekko oleisty.
+  cechy_smaku: [kwiatowy, słodki]
+  kod_kreskowy: "5900597000016"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900597000016
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://leclerc.com.pl/sadecki-bartnik-miod-wielokwiatowy-pszczeli-nektarowy
+      odczyt: "2026-11-26"
+    - adres: https://pitnemiody.pl/miod-wielokwiatowy-sadecki-bartnik-400-g
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5900597000016
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+- klucz: zlota-pasieka-miod
+  marka: Złota Pasieka
+  nazwa: Polski miód wielokwiatowy 500 g
+  rodzaj: miod
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Polska
+  opis: Polski miód wielokwiatowy sprzedawany w Biedronce.
+  cechy_smaku: [kwiatowy, słodki]
+  zrodla:
+    - adres: https://zakupy.biedronka.pl/artykuly-spozywcze/produkty-w-sloikach/miod/
+      odczyt: "2026-11-26"
+  porcja: "2C"
+  status: zaakceptowane
+
+# Partia 2D: świeże, nabiał, przyprawy, lód i cytrusy
+- klucz: mieta-bez-marki
+  marka: bez marki
+  nazwa: Mięta
+  rodzaj: mieta
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Świeża mięta w pęczku lub doniczce. Orzeźwia i daje chłodny, ziołowy aromat.
+  cechy_smaku: [świeża, ziołowa]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: pomarancza-bez-marki
+  marka: bez marki
+  nazwa: Pomarańcza
+  rodzaj: pomarancza
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Świeża pomarańcza do plasterków, skórki i soku.
+  cechy_smaku: [słodka, cytrusowa]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: laciata-smietanka-30
+  marka: Łaciata
+  nazwa: Śmietanka UHT 30%
+  rodzaj: smietanka
+  poziom: premium
+  pojemnosc_standardowa: 500
+  moc: 0
+  pochodzenie: Polska
+  opis: Śmietanka 30% tłuszczu w kartonie. Po schłodzeniu ubija się na gęstą pianę.
+  cechy_smaku: [kremowa, łagodna]
+  kod_kreskowy: "5900820000455"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900820000455
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://mlekpol.com.pl/?p=4793
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5900820000455
+      odczyt: "2026-11-26"
+  uwagi: Kraj przyjęty z informacji producenta o mleku z Polski.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: mleczna-dolina-smietanka-30
+  marka: Mleczna Dolina
+  nazwa: Śmietanka 30%
+  rodzaj: smietanka
+  poziom: dyskont
+  siec_sklepow: Biedronka
+  pojemnosc_standardowa: 330
+  moc: 0
+  opis: Śmietanka 30% tłuszczu z białkami mleka i stabilizatorem.
+  cechy_smaku: [kremowa]
+  kod_kreskowy: "5900820024109"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5900820024109
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/5900820024109
+      odczyt: "2026-11-26"
+    - adres: https://www.pepper.pl/promocje/smietanka-30-mleczna-dolina-200-ml-099-zl-biedronka-1357723
+      odczyt: "2026-11-26"
+  uwagi: Obecność w Biedronce potwierdza promocja butelki 0.2 l tej marki.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: coco-lopez
+  marka: Coco López
+  nazwa: Cream of Coconut 425 g
+  rodzaj: krem-kokosowy
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Portoryko
+  opis: Słodzony krem kokosowy ze śmietanki kokosowej i cukru. Klasyczny składnik Piña Colady.
+  cechy_smaku: [kokos, słodki, kremowy]
+  zrodla:
+    - adres: https://en.wikipedia.org/wiki/Coco_L%C3%B3pez
+      odczyt: "2026-11-26"
+    - adres: https://www.souschef.co.uk/products/coco-lopez-cream-of-coconut
+      odczyt: "2026-11-26"
+  uwagi: Pochodzenie to siedziba producenta. Dostępności w polskich sklepach nie potwierdzono.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: farma-bialka
+  marka: Farma Białka
+  nazwa: Płynne białko jaj
+  rodzaj: bialko-jaja
+  poziom: premium
+  pojemnosc_standardowa: 500
+  moc: 0
+  opis: Pasteryzowane płynne białko jaj kurzych z 3% dodatkiem żółtka. Bezpieczniejsze niż surowe jajko.
+  cechy_smaku: [neutralne]
+  zrodla:
+    - adres: https://mybionic.pl/farma-bialka-100-plynne-czyste-bialka-jaj-kurzych-500-g
+      odczyt: "2026-11-26"
+  uwagi: Źródło podaje 500 g i 500 ml.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: lavazza-qualita-oro
+  marka: Lavazza
+  nazwa: Qualità Oro mielona 250 g
+  rodzaj: kawa
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Mielona arabika średnio palona. Gładka i aromatyczna, z kwiatowo-owocowymi nutami.
+  cechy_smaku: [gładka, kwiatowa, owocowa]
+  kod_kreskowy: "8000070019911"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/8000070019911
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://lavazza.com/en/roast-and-ground-coffee/qualita-oro
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/8000070019911
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: bellarom-gold
+  marka: Bellarom
+  nazwa: Gold mielona 250 g
+  rodzaj: kawa
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Klasyczna, zrównoważona kawa mielona z lekką goryczką, bez kwaśnego posmaku.
+  cechy_smaku: [klasyczna, lekko gorzka]
+  zrodla:
+    - adres: https://kb.pl/aktualnosci/promocje/kawa-mielona-w-lidlu-gratis/
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: maldon-sol-morska
+  marka: Maldon
+  nazwa: Sól morska w płatkach 250 g
+  rodzaj: sol
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Wielka Brytania
+  opis: Sól morska w płatkach o czystym, delikatnym smaku. Dobra na brzeg kieliszka.
+  cechy_smaku: [słona, delikatna]
+  kod_kreskowy: "5011428100048"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5011428100048
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://shop.supervalu.ie/product/maldon-sea-salt-250-g-1020156000
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5011428100048
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: lidl-sol-jodowana
+  marka: Lidl
+  nazwa: Sól jodowana 1 kg
+  rodzaj: sol
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Zwykła jodowana sól kuchenna.
+  cechy_smaku: [słona]
+  kod_kreskowy: "20052669"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/20052669
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/20052669
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: natural-expert-sol-selerowa
+  marka: Natural Expert
+  nazwa: Sól selerowa 100 g
+  rodzaj: sol-selerowa
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Polska
+  opis: Sól z korzeniem, liściem i nasionami selera oraz barwnikiem z kurkumy.
+  cechy_smaku: [słona, seler]
+  zrodla:
+    - adres: https://www.naturalexpert.pl/sol-selerowa-100g-p-1812.html
+      odczyt: "2026-11-26"
+  uwagi: Strona nie otworzyła się; dane pochodzą z jej opisu w wyszukiwarce.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: prymat-pieprz-czarny
+  marka: Prymat
+  nazwa: Pieprz czarny ziarnisty 20 g
+  rodzaj: pieprz
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Czarny pieprz w ziarnach do świeżego mielenia.
+  cechy_smaku: [ostry, korzenny]
+  zrodla:
+    - adres: https://prymat.pl/assets/uploads/Katalog-Prymat_2023.pdf
+      odczyt: "2026-11-26"
+  uwagi: Katalog potwierdza nazwę i wagę; cechy smaku to ogólne cechy pieprzu.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: kania-pieprz-czarny
+  marka: Kania
+  nazwa: Pieprz czarny ziarnisty 35 g
+  rodzaj: pieprz
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Czarny pieprz w ziarnach marki sprzedawanej w Lidlu.
+  cechy_smaku: [ostry, korzenny]
+  kod_kreskowy: "20107772"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/20107772
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://world.openfoodfacts.org/product/20107772
+      odczyt: "2026-11-26"
+    - adres: https://uk.openfoodfacts.org/product/20107772/black-peppercorns-kania
+      odczyt: "2026-11-26"
+  uwagi: Cechy smaku to ogólne cechy pieprzu.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: lea-perrins
+  marka: Lea & Perrins
+  nazwa: Worcestershire Sauce 150 ml
+  rodzaj: sos-worcestershire
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Wielka Brytania
+  opis: Klasyczny sos na occie słodowym z melasą, anchois, tamaryndowcem i przyprawami.
+  cechy_smaku: [pikantny, słony, umami]
+  kod_kreskowy: "5000111041836"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5000111041836
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://www.tesco.com/groceries/en-GB/products/250179532
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5000111041836
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: hatherwood-worcestershire
+  marka: Hatherwood
+  nazwa: Sos Worcestershire 150 ml
+  rodzaj: sos-worcestershire
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Intensywny, lekko dymny sos o octowym, słono-słodkim smaku z nutą cebuli i czosnku.
+  cechy_smaku: [pikantny, słono-słodki, dymny]
+  zrodla:
+    - adres: https://mojeprodukty.pl/p/sos-worcestershire-lidl/
+      odczyt: "2026-11-26"
+  uwagi: Według innych źródeł w Lidlu dostępny głównie w tygodniach tematycznych.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: tabasco-red
+  marka: Tabasco
+  nazwa: Red Pepper Sauce 60 ml
+  rodzaj: ostry-sos-paprykowy
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: USA
+  opis: Bardzo ostry sos z czerwonej papryki, octu i soli.
+  cechy_smaku: [ostry, kwaśny]
+  kod_kreskowy: "0011210000872"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/0011210000872
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://b2b.kuchnieswiata.com.pl/tabasco-red-60ml-12
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/0011210000872
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: prymat-gozdziki
+  marka: Prymat
+  nazwa: Goździki całe 10 g
+  rodzaj: gozdziki
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Całe suszone pąki goździkowca do napojów grzanych i dań słodkich lub wytrawnych.
+  cechy_smaku: [korzenny, aromatyczny]
+  kod_kreskowy: "5901135000185"
+  zdjecie:
+    adres: https://world.openfoodfacts.org/product/5901135000185
+    licencja: CC BY-SA 3.0 (Open Food Facts)
+  zrodla:
+    - adres: https://deligro.pl/przyprawy/gozdziki-cale-10-g-prymat-3396
+      odczyt: "2026-11-26"
+    - adres: https://world.openfoodfacts.org/product/5901135000185
+      odczyt: "2026-11-26"
+  uwagi: Cechy smaku to ogólne cechy goździków.
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: prymat-cynamon
+  marka: Prymat
+  nazwa: Cynamon mielony 15 g
+  rodzaj: cynamon
+  poziom: premium
+  pojemnosc_standardowa: 0
+  moc: 0
+  pochodzenie: Indonezja
+  opis: Mielony cynamon o słodkim, korzennym aromacie i ciepłym, lekko szczypiącym smaku.
+  cechy_smaku: [słodki, korzenny, ciepły]
+  kod_kreskowy: "5901135000178"
+  zrodla:
+    - adres: https://www.morele.net/prymat-cynamon-mielony-prymat-15g-11707736/
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: kuchnia-lidla-cynamon
+  marka: Kuchnia Lidla
+  nazwa: Cynamon mielony 20 g
+  rodzaj: cynamon
+  poziom: dyskont
+  siec_sklepow: Lidl
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Mielony cynamon o słodkim, ciepłym smaku z lekką ostrością i mocnym aromacie.
+  cechy_smaku: [słodki, ciepły, aromatyczny]
+  zrodla:
+    - adres: https://mojeprodukty.pl/p/cynamon-lidl/
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: lod-bez-marki
+  marka: bez marki
+  nazwa: Lód
+  rodzaj: lod
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Dowolny lód w kostkach lub kruszony. Chłodzi i lekko rozcieńcza drinka.
+  cechy_smaku: [neutralny]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: limonka-bez-marki
+  marka: bez marki
+  nazwa: Limonka
+  rodzaj: limonka
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Świeża limonka do dekoracji, cząstek i soku.
+  cechy_smaku: [kwaśna, cytrusowa]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
+
+- klucz: cytryna-bez-marki
+  marka: bez marki
+  nazwa: Cytryna
+  rodzaj: cytryna
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Świeża cytryna do dekoracji, skórki i soku.
+  cechy_smaku: [kwaśna, cytrusowa]
+  zrodla:
+    - adres: docs/specyfikacja.md (DEC-21)
+      odczyt: "2026-11-26"
+  porcja: "2D"
+  status: zaakceptowane
