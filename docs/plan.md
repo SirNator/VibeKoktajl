@@ -32,7 +32,7 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
-2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Właściciel: sprawdzić ręcznie (README, „Sprawdzenie ręczne konta”), zdecydować o dopisaniu wyglądu logowania do `DESIGN.md` i wylogować narzędzie (`npx.cmd supabase logout`). Potem Faza C dla F01 w osobnej sesji, następnie F02.
+2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Właściciel: sprawdzić ręcznie (README, „Sprawdzenie ręczne konta”) i wylogować narzędzie (`npx.cmd supabase logout`). Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela (26.11.2026). Potem Faza C dla F01 w osobnej sesji, następnie F02.
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 

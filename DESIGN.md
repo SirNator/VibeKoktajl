@@ -4,6 +4,7 @@ Wersja 2 — kierunek wybrany po testach designu (wariant 1 z folderu `design te
 Źródło: `design testy/DESIGN-bugatti.md` (kolory, typografia, kształty), z poprawkami czytelności opisanymi niżej.
 Wersja 1 (ciemny ze złotym akcentem) jest w historii gita.
 Poprawki z 16.11.2026 (DEC-22): etykiety, znaczniki i nawigacja mają 14 px zamiast 11–12 px; fonty są serwowane z własnej domeny aplikacji, nie z serwerów Google.
+Poprawka z 26.11.2026 (F01, za zgodą właściciela): dopisany wygląd logowania i rejestracji.
 
 Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
@@ -69,6 +70,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Licznik osób:** okrągłe przyciski „−” / „+” 44 px i wartość w foncie nagłówków 20 px.
 - **Nawigacja:** zakładki-pigułki z obrysem; aktywna ma biały obrys i tekst. Ukryta na ekranie powitalnym; po podaniu imienia w nagłówku „CZEŚĆ, {IMIĘ}!”.
 - **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px, jedno zdanie, pole imienia i przycisk główny.
+- **Logowanie i rejestracja:** karta jak na ekranie powitalnym, dwie zakładki-pigułki, pola z linią na dole, błąd pod polem w kolorze błędu (`--err`), jeden przycisk główny.
 - **„Zdjęcia” drinków:** gradient w kolorach drinka z sylwetką szklanki, 0 px zaokrąglenia — jedyny element z kolorem.
 - **Stopka „Prototyp — dane fikcyjne”:** mono 11 px, wersaliki, na czarnym tle.
 
