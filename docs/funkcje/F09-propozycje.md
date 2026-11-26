@@ -1,6 +1,6 @@
 # F09 · Propozycje z brakami i przeliczeniem
 **Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** średnia → poziom Średni — wyświetlanie wyników F08 z obliczeniem braków względem stanu barku
-**Zależy od:** F08 · **Źródło:** brief §5, W4, DEC-12, A3
+**Zależy od:** F08 · **Źródło:** brief §5, W4, DEC-12, DEC-24, A3
 
 ## Do przeczytania
 AGENTS.md · docs/specyfikacja.md: sekcja 6 (Pozycja w barku: pojemność, stan; Składnik przepisu) · DESIGN.md: karta drinka, znaczniki, komunikat · prototyp: `#propozycje`, funkcje `status()`, `need()`, `avail()`
@@ -11,7 +11,7 @@ Użytkownik widzi co najmniej 5 kart drinków i od razu wie, czego brakuje albo 
 ## Zachowanie
 1. E5: nagłówek „Propozycje dla Ciebie”, linia kryteriów (okazja, opis, liczba osób, smak, moc, baza).
 2. Karta: zdjęcie (brak → grafika), nazwa, opis, „Podanie: …”, znaczniki składników: „✓ {rodzaj}”, „za mało: {rodzaj}”, „brakuje: {rodzaj}”; znacznik „Podobne” przy uzupełnieniach (A13); podsumowanie „Do dokupienia na {N} osób: {k} składniki” albo „Masz wszystko na {N} osób”; przycisk „Zobacz szczegóły”.
-3. Obliczenie: potrzeba = ilość ml na 1 drink × liczba osób; dostępne = suma (pojemność × stan%) pozycji tego rodzaju w barku; „za mało”, gdy potrzeba > dostępne; produkty na sztuki — „✓”, jeśli są w barku.
+3. Obliczenie: potrzeba = ilość ml na 1 drink × liczba osób; dostępne = suma (pojemność × stan%) pozycji tego rodzaju w barku; „za mało”, gdy potrzeba > dostępne; produkty na sztuki — „✓”, jeśli są w barku, także gdy przepis podaje je w innej jednostce (np. cukier w łyżeczkach, kawa w ml), bez „za mało” (DEC-24).
 4. Bez wyników z F08 (wejście bezpośrednie): „Nie wybrano jeszcze okazji” z przyciskiem do E4.
 
 ## Dane
@@ -23,6 +23,7 @@ Czyta wynik F08, Pozycje w barku, Składniki przepisu. Bez zapisu.
 - F09-KA3 [test]: Gdy mam dwa produkty tego samego rodzaju (dwa giny), to dostępne ml to suma obu.
 - F09-KA4 [ręcznie]: Gdy dobór zwrócił 5 wyników, to widzę 5 kart w kolejności z F08, karty „Podobne” na końcu.
 - F09-KA5 [test]: Gdy w barku nie ma pozycji tego rodzaju (np. została zużyta w całości i zniknęła z barku, DEC-16), to składnik ma „brakuje”.
+- F09-KA6 [test]: Gdy na 6 osób przepis podaje cukier w łyżeczkach, a w barku jest 1 sztuka cukru, to składnik ma „✓”; bez cukru w barku — „brakuje” (DEC-24).
 
 ## Przypadki brzegowe i błędy
 - Składnik „do uzupełnienia”: liczony jak sztuki (jest / brakuje).
