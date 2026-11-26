@@ -11,7 +11,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F00 | Fundament i zabezpieczenia | MVP-1 | Wysoki | K1 / 1 | — | zrobione (przed Fazą C) | „F00: Fundament i zabezpieczenia” |
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | w trakcie: porcja 1 z 4 zaakceptowana | „F15: porcja 1 – lista przepisów” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
-| F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | do zrobienia | — |
+| F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (przed sprawdzeniem ręcznym i Fazą C) | „F02: Powitanie i imię w profilu” |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
@@ -32,7 +32,8 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
-2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Panel Supabase nie ma opcji wpisania nowego hasła (sprawdził właściciel); skrypt do zmiany hasła odłożony, jest warunkiem przed prawdziwymi danymi. Następnie F02.
+2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Panel Supabase nie ma opcji wpisania nowego hasła (sprawdził właściciel); skrypt do zmiany hasła odłożony, jest warunkiem przed prawdziwymi danymi.
+   F02 zbudowana 26.11.2026 (bez zmian w bazie; na życzenie właściciela w tej samej sesji co F01), `npm test` 206/206. Właściciel: sprawdzić ręcznie (README, „Sprawdzenie ręczne powitania”). Potem Faza C dla F02 w osobnej sesji, następnie F03 (po produktach z F15).
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
@@ -286,6 +287,9 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do jedzenia”, historia zużycia, reset hasła e-mailem, tryb offline, ekran administratora, propozycje agenta). Dopisane w Fazie A:
 - blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — poza MVP (decyzja PA-9);
 - nagłówek polityki treści (CSP) z ograniczeniem `font-src` do własnej domeny;
+- imię z samych niewidocznych znaków (np. U+200B) jest przyjmowane i daje puste powitanie; blokada wymaga zmiany w formularzu i w bazie;
+- pasek kroków „Barek → Okazja → Propozycje → Drink” (spec §5): żadna karta nie opisuje jego budowy — decyzja właściciela przy F05;
+- wejście po adresie na barek lub konto przed podaniem imienia pokazuje nagłówek bez powitania i nie odsyła na ekran powitalny (karta F02 tego nie wymaga);
 - własne zdjęcia właściciela dla produktów bez zdjęcia z OFF (format w `tresci/zdjecia/` już przewidziany);
 - zdjęcia drinków z licencją (jeśli PA-2 = grafiki);
 - cykliczny zrzut bazy poza repozytorium i sposób utrzymania projektu przy planie darmowym (R7);
@@ -325,6 +329,7 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F01: testy bazy robią ok. 12 publicznych rejestracji na przebieg, a usługa pozwala na 30 w 5 minut z jednego adresu — częste uruchamianie `npm test` (także z dwóch sesji naraz) może dać fałszywe błędy.
 - 26.11.2026 · F01, po weryfikacji (Z5): przy zmianie adresu konta usługa sama odrzuca końcówkę `.invalid` (`email_address_invalid`), więc nicku nie da się dziś zmienić z pominięciem aplikacji; to zachowanie usługi, nie nasza reguła. Gdyby tak samo zaczęła sprawdzać rejestrację, nowe konta nie powstaną (wykryją to testy bazy; wariant zapasowy w D-A1).
 - 26.11.2026 · F01: w panelu Supabase właściciel nie znalazł ustawiania hasła, więc A15 („zmienia hasło w panelu usługi”) nie ma dziś działającej drogi. Specyfikacja zostaje bez zmian do czasu skryptu (sekcje 8 i 11).
+- 26.11.2026 · F02: imię zapisuje przeglądarka jednym zapisem „dodaj lub zmień” bez identyfikatora konta (baza bierze go z sesji), więc podwójny zapis daje jeden profil. Błąd odczytu profilu pokazuje komunikat zamiast pytania o imię, żeby nie nadpisać istniejącego.
 
 ---
 

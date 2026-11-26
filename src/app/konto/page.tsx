@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { wymagajUzytkownika } from '../../dane/serwer.ts';
 import { EKRAN_O_DANYCH } from '../../domena/dostep.ts';
 import { nickZAdresu } from '../../domena/konto.ts';
-import { Naglowek } from '../../komponenty/Naglowek.tsx';
+import { NaglowekZImieniem } from '../../komponenty/NaglowekZImieniem.tsx';
 import { PrzyciskWyloguj } from '../../komponenty/PrzyciskWyloguj.tsx';
 
 // Stały tytuł: nick nie trafia do tytułu strony ani do adresu.
@@ -15,7 +15,7 @@ export default async function EkranKonta() {
 
   return (
     <>
-      <Naglowek aktywne="konto" />
+      <NaglowekZImieniem aktywne="konto" />
       <main className="strona">
         <div className="karta">
           <h1>Konto</h1>

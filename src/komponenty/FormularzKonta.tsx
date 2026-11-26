@@ -2,12 +2,14 @@
 
 // E0: zakładki „Zaloguj się” i „Załóż konto”. Hasło trafia prosto z przeglądarki do usługi logowania.
 import Link from 'next/link';
-import { useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { zaloguj, zarejestruj } from '../dane/konto.ts';
 import { klientPrzegladarki } from '../dane/przegladarka.ts';
 import { EKRAN_O_DANYCH, EKRAN_PO_ZALOGOWANIU } from '../domena/dostep.ts';
 import { KOMUNIKATY, type BledyKonta } from '../domena/konto.ts';
 import { pojedynczo } from '../domena/pojedynczo.ts';
+import { Pole } from './Pole.tsx';
+import { useGotowy } from './useGotowy.ts';
 
 const ZAKLADKI = [
   { id: 'logowanie', nazwa: 'Zaloguj się' },
@@ -16,46 +18,7 @@ const ZAKLADKI = [
 
 type Zakladka = (typeof ZAKLADKI)[number]['id'];
 
-const bezZmian = () => () => {};
-
-/** Fałsz, dopóki kod nie działa w przeglądarce. */
-const useGotowy = () => useSyncExternalStore(bezZmian, () => true, () => false);
-
-function Pole({
-  id,
-  etykieta,
-  blad,
-  ...pole
-}: {
-  id: string;
-  etykieta: string;
-  blad?: string;
-  type: 'text' | 'password';
-  autoComplete: string;
-  value: string;
-  onChange: (zdarzenie: { target: { value: string } }) => void;
-}) {
-  return (
-    <div className="pole">
-      <label htmlFor={id}>{etykieta}</label>
-      <input
-        id={id}
-        name={id}
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        aria-invalid={blad ? true : undefined}
-        aria-describedby={blad ? `${id}-blad` : undefined}
-        {...pole}
-      />
-      {blad && (
-        <p id={`${id}-blad`} className="blad-pola" role="alert">
-          {blad}
-        </p>
-      )}
-    </div>
-  );
-}
+const BEZ_POPRAWIANIA = { autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false } as const;
 
 export function FormularzKonta() {
   const [zakladka, ustawZakladke] = useState<Zakladka>('logowanie');
@@ -119,6 +82,7 @@ export function FormularzKonta() {
       {/* method="post": nawet bez działającego skryptu nick i hasło nie trafią do adresu strony. */}
       <form className="formularz" method="post" noValidate onSubmit={wyslij}>
         <Pole
+          {...BEZ_POPRAWIANIA}
           id="nick"
           etykieta="Nick"
           type="text"
@@ -128,6 +92,7 @@ export function FormularzKonta() {
           blad={bledy.nick}
         />
         <Pole
+          {...BEZ_POPRAWIANIA}
           id="haslo"
           etykieta="Hasło"
           type="password"
@@ -138,6 +103,7 @@ export function FormularzKonta() {
         />
         {rejestracja && (
           <Pole
+            {...BEZ_POPRAWIANIA}
             id="powtorzenie"
             etykieta="Powtórz hasło"
             type="password"

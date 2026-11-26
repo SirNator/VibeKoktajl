@@ -127,6 +127,8 @@ a {
 
 /* Przyciski, zakładki i etykiety: mono, wersaliki, 14 px. */
 .przycisk-glowny,
+.przycisk-drugorzedny,
+.naglowek-powitanie,
 .zakladka,
 .pole label,
 .dane-konta dt {
@@ -144,6 +146,30 @@ a {
   border-radius: var(--promien-pigulka);
   letter-spacing: 2.5px;
   cursor: pointer;
+}
+
+/* Przycisk główny bywa też linkiem. */
+a.przycisk-glowny {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.przycisk-drugorzedny {
+  min-height: 44px;
+  padding: var(--odstep-3) var(--odstep-5);
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--promien-pigulka);
+  letter-spacing: 2.5px;
+  cursor: pointer;
+}
+
+.przycisk-drugorzedny:hover {
+  color: var(--text);
+  border-color: var(--text);
 }
 
 .przycisk-glowny:disabled,
@@ -253,6 +279,33 @@ a {
   letter-spacing: 6px;
   text-transform: uppercase;
   text-decoration: none;
+}
+
+/* Długie imię zawija się, zamiast rozpychać wąski ekran. */
+.naglowek-powitanie {
+  min-width: 0;
+  color: var(--text);
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* Na telefonie nazwa i „Konto” zostają w pierwszym wierszu, a powitanie pod nimi. */
+@media (max-width: 600px) {
+  .naglowek-powitanie {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+/* Ekran powitalny pod nagłówkiem nie zajmuje całej wysokości okna. */
+.powitanie.pod-naglowkiem {
+  min-height: 0;
+  padding-block: var(--odstep-6);
+}
+
+.powitanie .imie {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .strona {

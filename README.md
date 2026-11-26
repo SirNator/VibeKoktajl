@@ -15,7 +15,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; sprawdzenie ręczne przed nami |
 | F15 | Treści startowe z researchu | MVP-1 | w trakcie (porcja 1 z 4) | lista 40 przepisów zaakceptowana przez właściciela 26.11.2026; liczby na bazy i okazje sprawdzone jednorazowym skryptem |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
-| F02 | Powitanie i imię w profilu | MVP-1 | do zrobienia | — |
+| F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzenie ręczne i Faza C przed nami |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | do zrobienia | — |
@@ -120,6 +120,14 @@ npm run build
 ```powershell
 npm run start
 ```
+
+**Sprawdzenie ręczne powitania (F02):**
+
+1. Załóż nowe konto próbne (zmyślony nick). Powinno pojawić się pytanie „Jak masz na imię?”.
+2. Kliknij „Zaczynamy” przy pustym polu — pod polem zobaczysz „Wpisz imię.”. Potem wpisz zmyślone imię, np. `Ania`: powinno być „Cześć, Ania!”.
+3. Kliknij „Przejdź do barku” — w nagłówku widać „Cześć, Ania!”. Kliknij nazwę aplikacji, żeby wrócić.
+4. Kliknij „Zmień imię”, zapisz `Ola` i przejdź do barku — nagłówek pokazuje „Cześć, Ola!”.
+5. Zaloguj się tym kontem na telefonie (jak w kroku 4 sprawdzenia konta; po zmianach w kodzie najpierw znów `npm run build`): od razu widać „Cześć, Ola!”, bez pytania o imię.
 
 **Testy:**
 
