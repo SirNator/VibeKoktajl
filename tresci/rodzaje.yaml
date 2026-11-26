@@ -2,7 +2,7 @@
 # Nazwy i lista rodzajów pochodzą z zaakceptowanej porcji 1 (lista-przepisow.md);
 # kategoria, jednostka, alkohol i rodzina bazy to propozycje agenta do akceptacji.
 # Brak pola "produkt_dyskont" = nie znaleziono tańszego odpowiednika.
-# Zamienniki (z alkoholem i bez) dopiszemy w porcji 4.
+# Zamienniki (porcja 4) to teksty agenta na podstawie "zrodla_zamiennikow"; puste pole = brak zamiennika.
 
 # Partia 2A: mocne alkohole i wina
 - klucz: gin
@@ -13,6 +13,15 @@
   rodzina_bazy: gin
   produkt_premium: tanqueray-london-dry
   produkt_dyskont: castelgy-london-dry
+  zamiennik_alkoholowy: "Wódka (najlepiej ziołowa) albo biała tequila w tej samej ilości. Zwykła wódka też zadziała, ale drink straci aromat jałowca."
+  zamiennik_bezalkoholowy: "Gin bezalkoholowy albo zimna herbata rumiankowa lub biała, najlepiej zaparzona z kilkoma owocami jałowca, w tej samej ilości."
+  zrodla_zamiennikow:
+    - adres: https://thekitchencommunity.org/gin-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/1518977/substitutes-for-vodka-cocktails-cooking/
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -27,6 +36,13 @@
   rodzina_bazy: rum
   produkt_premium: bacardi-carta-blanca
   produkt_dyskont: james-cook-bialy
+  zamiennik_alkoholowy: "Cachaça albo biała tequila w tej samej ilości. Wódka też pasuje, ale daje bardziej neutralny smak."
+  zamiennik_bezalkoholowy: "Sok jabłkowy lub z białych winogron w tej samej ilości. W lekkich, kwaśnych drinkach warto dodać trochę soku z limonki."
+  zrodla_zamiennikow:
+    - adres: https://tastylicious.com/rum-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/1518977/substitutes-for-vodka-cocktails-cooking/
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -41,6 +57,13 @@
   rodzina_bazy: rum
   produkt_premium: havana-club-7
   produkt_dyskont: gran-imperio-ciemny
+  zamiennik_alkoholowy: "Złota tequila, bourbon lub brandy w tej samej ilości. Bourbon jest słodki, więc można dać mniej syropu lub cukru."
+  zamiennik_bezalkoholowy: "Mocna, zimna herbata chai lub czarna w tej samej ilości. Do drinków owocowych pasuje też sok ananasowy."
+  zrodla_zamiennikow:
+    - adres: https://tastylicious.com/rum-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -55,6 +78,15 @@
   rodzina_bazy: whisky
   produkt_premium: makers-mark
   produkt_dyskont: western-gold-bourbon
+  zamiennik_alkoholowy: "Whisky żytnia (rye) w tej samej ilości. Może być też whisky mieszana lub szkocka (drink wyjdzie wytrawniejszy), ciemny rum albo brandy."
+  zamiennik_bezalkoholowy: "Bardzo mocna, schłodzona czarna herbata w tej samej ilości. Wędzona herbata lapsang souchong doda dymnej nuty."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/943349/best-bourbon-substitutes-ranked
+      odczyt: "2026-11-26"
+    - adres: https://tastingtable.com/1620703/swap-bourbon-black-tea-mocktail
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -69,6 +101,13 @@
   rodzina_bazy: whisky
   produkt_premium: jameson
   produkt_dyskont: dublins-own
+  zamiennik_alkoholowy: "Mieszana (blended) whisky szkocka w tej samej ilości. Może wnieść lekką dymną nutę."
+  zamiennik_bezalkoholowy: "Mocna czarna herbata w tej samej ilości, gorąca lub zimna, zależnie od drinka. W drinkach kawowych wystarczy więcej kawy."
+  zrodla_zamiennikow:
+    - adres: https://survivalfreedom.com/the-9-most-similar-substitutes-for-irish-whiskey
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -83,6 +122,15 @@
   rodzina_bazy: whisky
   produkt_premium: johnnie-walker-black-label
   produkt_dyskont: queen-margot-3
+  zamiennik_alkoholowy: "Whisky irlandzka w tej samej ilości (łagodniejsza, zwykle bez dymu) albo bourbon, który jest słodszy, więc można mniej dosłodzić."
+  zamiennik_bezalkoholowy: "Mocna czarna herbata w tej samej ilości, gorąca lub zimna. Dymny charakter da herbata lapsang souchong."
+  zrodla_zamiennikow:
+    - adres: https://survivalfreedom.com/the-9-most-similar-substitutes-for-irish-whiskey
+      odczyt: "2026-11-26"
+    - adres: https://www.mashed.com/943349/best-bourbon-substitutes-ranked
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -96,6 +144,11 @@
   alkohol: tak
   produkt_premium: belvedere
   produkt_dyskont: czarnoleska-czysta
+  zamiennik_alkoholowy: "Biały rum, gin lub biała tequila w tej samej ilości. Rum zmieni smak najmniej, gin doda ziołowego aromatu."
+  zamiennik_bezalkoholowy: "Sok z białych winogron lub jabłkowy w tej samej ilości, z odrobiną soku z limonki. Sama woda uzupełni objętość, ale nie doda smaku."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1518977/substitutes-for-vodka-cocktails-cooking/
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -108,6 +161,13 @@
   jednostka: ml
   alkohol: tak
   produkt_premium: zubrowka-bison-grass
+  zamiennik_alkoholowy: "Inna wódka z trawą żubrową. Zwykła czysta wódka też zadziała, ale bez ziołowej, waniliowej nuty."
+  zamiennik_bezalkoholowy: "Sok jabłkowy w tej samej ilości, klasyczny partner żubrówki. Ziołową nutę może dodać odrobina zimnej herbaty jaśminowej."
+  zrodla_zamiennikow:
+    - adres: https://vinepair.com/articles/bison-grass-vodka-banned-in-united-states
+      odczyt: "2026-11-26"
+    - adres: https://www.diffordsguide.com/beer-wine-spirits/348/zubrowka-bison-grass-vodka
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -121,6 +181,13 @@
   alkohol: tak
   produkt_premium: olmeca-altos-plata
   produkt_dyskont: sierra-blanco
+  zamiennik_alkoholowy: "Mezcal w tej samej ilości: najbliższy krewny tequili, bardziej dymny. Biały rum lub wódka też zadziałają, ale smak będzie inny."
+  zamiennik_bezalkoholowy: "Tequila bezalkoholowa albo sok grejpfrutowy lub pomarańczowy z odrobiną soku z limonki."
+  zrodla_zamiennikow:
+    - adres: https://discover.texasrealfood.com/swap-and-savor/tequila-substitutes
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -135,6 +202,15 @@
   rodzina_bazy: prosecco
   produkt_premium: mionetto-treviso-brut
   produkt_dyskont: allini-prosecco-extra-dry
+  zamiennik_alkoholowy: "Cava (hiszpańskie wino musujące) lub inne wytrawne wino musujące w tej samej ilości."
+  zamiennik_bezalkoholowy: "Bezalkoholowe wino musujące w tej samej ilości. Prostsza wersja to sok jabłkowy z wodą gazowaną."
+  zrodla_zamiennikow:
+    - adres: https://www.irishtimes.com/life-and-style/food-and-drink/drink/pop-goes-prosecco-sparkling-alternatives-to-the-italian-favourite-1.2324239
+      odczyt: "2026-11-26"
+    - adres: https://www.olivemagazine.com/reviews/best-non-alcoholic-champagne-and-prosecco-alternatives
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -148,6 +224,15 @@
   alkohol: tak
   rodzina_bazy: wermut
   produkt_premium: martini-rosso
+  zamiennik_alkoholowy: "Czerwone porto w tej samej ilości albo czerwone wino wytrawne z odrobiną syropu cukrowego."
+  zamiennik_bezalkoholowy: "Wermut bezalkoholowy albo sok z czerwonych winogron. Sok jest słodszy, więc zacznij od połowy ilości."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/705139/best-substitutes-for-vermouth
+      odczyt: "2026-11-26"
+    - adres: https://mybartender.com/articles/sweet-vermouth-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -161,6 +246,13 @@
   alkohol: tak
   rodzina_bazy: wermut
   produkt_premium: martini-extra-dry
+  zamiennik_alkoholowy: "Wytrawne sherry, Lillet Blanc lub wytrawne białe wino w tej samej ilości."
+  zamiennik_bezalkoholowy: "Wermut bezalkoholowy albo sok z białych winogron z kilkoma kroplami soku z cytryny; zacznij od połowy ilości."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/705139/best-substitutes-for-vermouth
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/2004840/ways-to-replace-spirits-non-alcoholic-cocktails-experts
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -174,6 +266,13 @@
   alkohol: tak
   produkt_premium: campo-viejo-reserva
   produkt_dyskont: las-guaridas-tempranillo
+  zamiennik_alkoholowy: "Inne wytrawne, niezbyt cierpkie czerwone wino, np. merlot, grenache lub młode tempranillo. Do grzańca unikaj win mocno beczkowych."
+  zamiennik_bezalkoholowy: "Sok z czerwonych winogron lub niesłodzony sok żurawinowy w tej samej ilości."
+  zrodla_zamiennikow:
+    - adres: https://tastingtable.com/820858/the-best-types-of-wines-to-use-for-mulled-wine
+      odczyt: "2026-11-26"
+    - adres: https://www.healthline.com/nutrition/wine-substitutes
+      odczyt: "2026-11-26"
   porcja: "2A"
   status: zaakceptowane
   zrodla:
@@ -187,6 +286,13 @@
   jednostka: ml
   alkohol: tak
   produkt_premium: campari
+  zamiennik_alkoholowy: "Inny czerwony gorzki aperitif (np. Cappelletti) w tej samej ilości. Aperol też się nada, ale drink będzie słodszy i słabszy."
+  zamiennik_bezalkoholowy: "Bezalkoholowy gorzki aperitif albo sok z granatu w tej samej ilości (sok nie ma goryczki Campari)."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/727968/the-best-substitutes-for-campari
+      odczyt: "2026-11-26"
+    - adres: https://vinepair.com/articles/7-best-campari-alternatives-negroni
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -200,6 +306,15 @@
   alkohol: tak
   produkt_premium: aperol
   produkt_dyskont: bitterol
+  zamiennik_alkoholowy: "Inny pomarańczowy aperitif w tej samej ilości. Campari też zadziała, ale jest bardziej gorzkie i mocniejsze, więc daj go mniej."
+  zamiennik_bezalkoholowy: "Bezalkoholowy gorzko-pomarańczowy aperitif w tej samej ilości. Prościej: sok pomarańczowy (słodszy, bez goryczki)."
+  zrodla_zamiennikow:
+    - adres: https://www.insidehook.com/spirits/aperol-alternatives-spritz/amp
+      odczyt: "2026-11-26"
+    - adres: https://www.mashed.com/727968/the-best-substitutes-for-campari
+      odczyt: "2026-11-26"
+    - adres: https://www.chowhound.com/1679877/best-substitutes-non-alcoholic-spritz/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -213,6 +328,13 @@
   alkohol: tak
   produkt_premium: cointreau
   produkt_dyskont: volare-triple-sec
+  zamiennik_alkoholowy: "Cointreau, curaçao lub inny likier pomarańczowy w tej samej ilości. Grand Marnier też pasuje, ale jest słodszy."
+  zamiennik_bezalkoholowy: "Sok pomarańczowy, najlepiej niesłodzony, w tej samej lub nieco większej ilości. Skórka pomarańczy wzmocni aromat."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/613698/10-best-substitutes-for-triple-sec
+      odczyt: "2026-11-26"
+    - adres: https://www.tastingtable.com/1921329/substitute-orange-liqueurs/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -226,6 +348,13 @@
   alkohol: tak
   produkt_premium: kahlua
   produkt_dyskont: volare-espresso
+  zamiennik_alkoholowy: "Inny likier kawowy, np. Tia Maria (mocniej kawowy), w tej samej ilości. Ciemny rum pół na pół z syropem cukrowym też się nada, ale bez smaku kawy."
+  zamiennik_bezalkoholowy: "Syrop kawowy albo domowa mieszanka kawy, cukru i odrobiny wody."
+  zrodla_zamiennikow:
+    - adres: https://mybartender.com/articles/kahlua-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://tastylicious.com/coffee-liqueur-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -238,6 +367,11 @@
   jednostka: ml
   alkohol: tak
   produkt_premium: giffard-creme-de-mure
+  zamiennik_alkoholowy: "Crème de cassis (z czarnej porzeczki) lub Chambord (z czarnych malin). Chambord jest słodszy, więc można dać mniej syropu."
+  zamiennik_bezalkoholowy: "Syrop jeżynowy, mniej więcej o połowę mniej niż likieru, bo jest dużo słodszy."
+  zrodla_zamiennikow:
+    - adres: https://tastylicious.com/creme-de-mure-substitute/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -250,6 +384,11 @@
   jednostka: ml
   alkohol: tak
   produkt_premium: de-kuyper-peachtree
+  zamiennik_alkoholowy: "Brandy brzoskwiniowe lub morelowe w tej samej ilości, albo wódka brzoskwiniowa."
+  zamiennik_bezalkoholowy: "Nektar brzoskwiniowy lub syrop brzoskwiniowy. Syrop jest bardzo słodki, więc zacznij od mniejszej ilości."
+  zrodla_zamiennikow:
+    - adres: https://mybartender.com/articles/peach-schnapps-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -263,6 +402,13 @@
   alkohol: tak
   produkt_premium: st-germain
   produkt_dyskont: volare-elderflower
+  zamiennik_alkoholowy: "Inny likier z kwiatów czarnego bzu w tej samej ilości."
+  zamiennik_bezalkoholowy: "Syrop z kwiatów czarnego bzu. Zacznij od mniejszej ilości, bo jest słodki, i dopraw do smaku."
+  zrodla_zamiennikow:
+    - adres: https://substitutecooking.com/?p=9379
+      odczyt: "2026-11-26"
+    - adres: https://tastingtable.com/1168220/what-is-elderflower-liqueur-and-how-do-you-use-it
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -275,6 +421,11 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: angostura-aromatic-bitters
+  zamiennik_alkoholowy: "Inne bittersy, np. Peychaud’s (słodsze, bardziej kwiatowe) lub pomarańczowe. Zacznij od tej samej liczby kropli."
+  zamiennik_bezalkoholowy: "Mocny napar z gorzkich ziół albo odrobina cynamonu, goździków i ziela angielskiego."
+  zrodla_zamiennikow:
+    - adres: https://cookingchew.com/angostura-bitters-substitute.html
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -288,6 +439,12 @@
   alkohol: nie
   produkt_premium: woda-gazowana-bez-marki
   produkt_dyskont: woda-gazowana-bez-marki
+  zamiennik_bezalkoholowy: "Inna bezsmakowa woda gazowana. Napój cytrynowo-limonkowy lub ginger ale też pasują, ale drink wyjdzie słodszy."
+  zrodla_zamiennikow:
+    - adres: https://feastandwest.com/recipe-substitutions/
+      odczyt: "2026-11-26"
+    - adres: https://chowhound.com/1572279/seltzer-vs-tonic-water-club-soda-cocktail
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -314,6 +471,12 @@
   alkohol: nie
   produkt_premium: fever-tree-indian-tonic
   produkt_dyskont: freeway-tonic
+  zamiennik_bezalkoholowy: "Ginger ale lub napój cytrynowo-limonkowy (słodsze, bez goryczki). Woda gazowana z cytryną jest lżejsza, ale tonik zastępuje słabo."
+  zrodla_zamiennikow:
+    - adres: https://feastandwest.com/recipe-substitutions/
+      odczyt: "2026-11-26"
+    - adres: https://chowhound.com/1572279/seltzer-vs-tonic-water-club-soda-cocktail
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -327,6 +490,10 @@
   alkohol: nie
   produkt_premium: coca-cola
   produkt_dyskont: freeway-cola
+  zamiennik_bezalkoholowy: "Inna cola, np. Pepsi, w tej samej ilości. Cola bez cukru też zadziała, ale smakuje mniej pełnie."
+  zrodla_zamiennikow:
+    - adres: https://www.drinklab.org/ingredient/mixers/cola/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -339,6 +506,12 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: fever-tree-ginger-beer
+  zamiennik_bezalkoholowy: "Ginger ale w tej samej ilości. Jest słodszy i łagodniejszy, mniej ostry w smaku."
+  zrodla_zamiennikow:
+    - adres: https://feastandwest.com/recipe-substitutions/
+      odczyt: "2026-11-26"
+    - adres: https://goodiegodmother.com/ginger-paloma-cocktail/
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -352,6 +525,10 @@
   alkohol: nie
   produkt_premium: fever-tree-pink-grapefruit
   produkt_dyskont: saguaro-grejpfrut
+  zamiennik_bezalkoholowy: "Świeży sok grejpfrutowy z wodą gazowaną i odrobiną syropu cukrowego."
+  zrodla_zamiennikow:
+    - adres: https://www.themixer.com/en-us/learn/paloma-variations
+      odczyt: "2026-11-26"
   porcja: "2B"
   status: zaakceptowane
   zrodla:
@@ -365,6 +542,12 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: limmi-limonka
+  zamiennik_bezalkoholowy: "Sok z cytryny w tej samej ilości. Smak będzie trochę łagodniejszy."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1936593/substituting-lemon-for-lime-cocktails
+      odczyt: "2026-11-26"
+    - adres: https://feastandwest.com/recipe-substitutions/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -378,6 +561,12 @@
   alkohol: nie
   produkt_premium: limmi-cytryna
   produkt_dyskont: solevita-cytryna
+  zamiennik_bezalkoholowy: "Sok z limonki w tej samej ilości. Jest ostrzejszy i lekko gorzkawy, więc w razie potrzeby dosłódź."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1936593/substituting-lemon-for-lime-cocktails
+      odczyt: "2026-11-26"
+    - adres: https://feastandwest.com/recipe-substitutions/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -391,6 +580,10 @@
   alkohol: nie
   produkt_premium: tymbark-pomarancza
   produkt_dyskont: solevita-pomarancza
+  zamiennik_bezalkoholowy: "Sok ananasowy lub grejpfrutowy w tej samej ilości. Grejpfrutowy jest bardziej gorzki i kwaśny."
+  zrodla_zamiennikow:
+    - adres: https://www.peelwithzeal.com/orange-juice-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -403,6 +596,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: ocean-spray-cranberry
+  zamiennik_bezalkoholowy: "Sok z granatu, najlepiej niesłodzony, w tej samej ilości. Jest słodszy, a drink wyjdzie ciemniejszy."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1521856/cranberry-pomegranate-juice-swap-cosmopolitan/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -416,6 +613,10 @@
   alkohol: nie
   produkt_premium: tymbark-ananas
   produkt_dyskont: riviva-ananas
+  zamiennik_bezalkoholowy: "Sok pomarańczowy lub z marakui w tej samej ilości. Sok z mango też pasuje, ale daj go o połowę mniej."
+  zrodla_zamiennikow:
+    - adres: https://pantryandlarder.com/pineapple-juice-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -429,6 +630,12 @@
   alkohol: nie
   produkt_premium: tymbark-pomidor
   produkt_dyskont: riviva-pomidor
+  zamiennik_bezalkoholowy: "Passata rozcieńczona zimną wodą do gęstości soku albo koncentrat pomidorowy (1 część na 4 części wody). Pasuje też sok warzywny."
+  zrodla_zamiennikow:
+    - adres: https://www.americastestkitchen.com/recipes/14442-berbere-spiced-bloody-marys
+      odczyt: "2026-11-26"
+    - adres: https://survivalfreedom.com/the-13-most-suitable-substitutes-for-tomato-juice-in-recipes
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -442,6 +649,10 @@
   alkohol: nie
   produkt_premium: tymbark-jablko
   produkt_dyskont: riviva-jablko
+  zamiennik_bezalkoholowy: "Sok z białych winogron lub gruszkowy w tej samej ilości. Jeśli drink wyjdzie za słodki, dodaj kilka kropli soku z cytryny."
+  zrodla_zamiennikow:
+    - adres: https://www.chowhound.com/1432331/substitute-apple-juice/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -454,6 +665,14 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-puree-brzoskwinia
+  zamiennik_bezalkoholowy: "Nektar brzoskwiniowy w tej samej ilości (drink będzie lżejszy) albo dojrzałe brzoskwinie zmiksowane i przetarte przez sitko."
+  zrodla_zamiennikow:
+    - adres: https://en.wikipedia.org/wiki/Bellini_(cocktail)
+      odczyt: "2026-11-26"
+    - adres: https://www.chowhound.com/1950091/best-fruit-juices-for-mimosas/
+      odczyt: "2026-11-26"
+    - adres: https://lovetoknow.com/food-drink/cocktails/how-make-fruit-puree-drinks
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -466,6 +685,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-puree-truskawka
+  zamiennik_bezalkoholowy: "Truskawki świeże lub mrożone zmiksowane z odrobiną wody i cukru, w razie potrzeby przetarte przez sitko."
+  zrodla_zamiennikow:
+    - adres: https://lovetoknow.com/food-drink/cocktails/how-make-fruit-puree-drinks
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -479,6 +702,12 @@
   alkohol: nie
   produkt_premium: cukier-bez-marki
   produkt_dyskont: cukier-bez-marki
+  zamiennik_bezalkoholowy: "Syrop cukrowy, który łatwo miesza się z zimnym napojem, albo syrop z agawy. Dodawaj po trochu, do smaku."
+  zrodla_zamiennikow:
+    - adres: https://mybartender.com/articles/simple-syrup-substitutes/
+      odczyt: "2026-11-26"
+    - adres: https://vinepair.com/articles/simple-syrup-substitute-options/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -491,6 +720,12 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-cukier-trzcinowy
+  zamiennik_bezalkoholowy: "Domowy syrop: cukier i gorąca woda pół na pół. Można też użyć syropu z agawy w tej samej ilości albo miodu rozcieńczonego wodą pół na pół."
+  zrodla_zamiennikow:
+    - adres: https://vinepair.com/articles/simple-syrup-substitute-options/
+      odczyt: "2026-11-26"
+    - adres: https://mybartender.com/articles/simple-syrup-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -503,6 +738,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-orgeat
+  zamiennik_bezalkoholowy: "Syrop cukrowy z kilkoma kroplami ekstraktu migdałowego. Smak będzie trochę inny niż w oryginale."
+  zrodla_zamiennikow:
+    - adres: https://www.mixlybeverageco.com/blogs/news/best-orgeat-substitutes-brands-diy-recipes-to-try
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -515,6 +754,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: roses-lime-cordial
+  zamiennik_bezalkoholowy: "Świeży sok z limonki z syropem cukrowym, na początek pół na pół, potem do smaku. Drink będzie świeższy w smaku."
+  zrodla_zamiennikow:
+    - adres: https://www.loveandlemons.com/gimlet/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -527,6 +770,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-grenadine
+  zamiennik_bezalkoholowy: "Syrop malinowy w tej samej ilości albo domowa grenadyna: sok z granatu krótko gotowany z cukrem, z dodatkiem soku z cytryny."
+  zrodla_zamiennikow:
+    - adres: https://tastylicious.com/grenadine-substitutes/
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -540,6 +787,10 @@
   alkohol: nie
   produkt_premium: bartnik-miod-wielokwiatowy
   produkt_dyskont: zlota-pasieka-miod
+  zamiennik_bezalkoholowy: "Syrop klonowy lub syrop z agawy w tej samej ilości. Syrop klonowy ma wyraźny własny smak."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/202044/heres-what-you-can-substitute-for-honey
+      odczyt: "2026-11-26"
   porcja: "2C"
   status: zaakceptowane
   zrodla:
@@ -554,6 +805,10 @@
   alkohol: nie
   produkt_premium: mieta-bez-marki
   produkt_dyskont: mieta-bez-marki
+  zamiennik_bezalkoholowy: "Bazylia, najlepiej słodka, w podobnej liczbie liści. Smak będzie inny, lekko pieprzny."
+  zrodla_zamiennikow:
+    - adres: https://www.chowhound.com/1637677/swap-mint-basil-mojito/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -567,6 +822,10 @@
   alkohol: nie
   produkt_premium: pomarancza-bez-marki
   produkt_dyskont: pomarancza-bez-marki
+  zamiennik_bezalkoholowy: "Mandarynka lub klementynka. Jest słodsza i mniej kwaśna."
+  zrodla_zamiennikow:
+    - adres: https://www.pbs.org/food/recipes/mulled-wine
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -580,6 +839,12 @@
   alkohol: nie
   produkt_premium: laciata-smietanka-30
   produkt_dyskont: mleczna-dolina-smietanka-30
+  zamiennik_bezalkoholowy: "Śmietanka lub napój roślinny (kokosowy, owsiany) w tej samej ilości; pełne mleko da lżejszy drink. Rzadsze zamienniki nie utrzymają się na wierzchu kawy."
+  zrodla_zamiennikow:
+    - adres: https://www.foodrepublic.com/1762733/non-dairy-milk-white-russian-no-cream
+      odczyt: "2026-11-26"
+    - adres: https://www.homegrounds.co/white-russian-coffee-recipe/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -592,6 +857,12 @@
   jednostka: szt
   alkohol: nie
   produkt_premium: coco-lopez
+  zamiennik_bezalkoholowy: "Domowy: puszka mleczka kokosowego podgrzana z ok. 3/4 szklanki cukru, aż cukier się rozpuści. Sama śmietanka kokosowa nie wystarczy."
+  zrodla_zamiennikow:
+    - adres: https://thecoconutmama.com/cream-of-coconut/
+      odczyt: "2026-11-26"
+    - adres: https://cocktail-society.com/barkeeping/cream-of-coconut-vs-coconut-cream/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -604,6 +875,10 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: farma-bialka
+  zamiennik_bezalkoholowy: "Aquafaba (płyn z puszki ciecierzycy) w tej samej ilości. Wstrząśnij najpierw bez lodu. Białko można też pominąć, drink będzie bez pianki."
+  zrodla_zamiennikow:
+    - adres: https://feastandwest.com/aquafaba/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -617,6 +892,10 @@
   alkohol: nie
   produkt_premium: lavazza-qualita-oro
   produkt_dyskont: bellarom-gold
+  zamiennik_bezalkoholowy: "Mocna kawa z kawiarki albo koncentrat kawy parzonej na zimno (cold brew) w tej samej ilości."
+  zrodla_zamiennikow:
+    - adres: https://www.homegrounds.co/white-russian-coffee-recipe/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -642,6 +921,10 @@
   jednostka: szt
   alkohol: nie
   produkt_premium: natural-expert-sol-selerowa
+  zamiennik_bezalkoholowy: "Sól wymieszana ze zmielonymi nasionami selera (2 części soli na 1 część nasion). Sama sól też zadziała, ale bez smaku selera."
+  zrodla_zamiennikow:
+    - adres: https://www.mashed.com/749594/10-best-substitutes-for-celery-salt
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -655,6 +938,10 @@
   alkohol: nie
   produkt_premium: prymat-pieprz-czarny
   produkt_dyskont: kania-pieprz-czarny
+  zamiennik_bezalkoholowy: "Biały lub różowy pieprz (różowy jest łagodniejszy i słodszy). Pieprz cayenne tylko w maleńkiej ilości, bo jest dużo ostrzejszy."
+  zrodla_zamiennikow:
+    - adres: https://mashed.com/192457/heres-what-you-can-substitute-for-black-pepper
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -668,6 +955,10 @@
   alkohol: nie
   produkt_premium: lea-perrins
   produkt_dyskont: hatherwood-worcestershire
+  zamiennik_bezalkoholowy: "Sos rybny, na początek o połowę mniej. Jest mniej słodki i mocno pachnie rybą, więc dodawaj po trochu."
+  zrodla_zamiennikow:
+    - adres: https://tastingtable.com/1827671/worcestershire-sauce-swap-bloody-mary
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -680,6 +971,10 @@
   jednostka: szt
   alkohol: nie
   produkt_premium: tabasco-red
+  zamiennik_bezalkoholowy: "Inny ostry sos paprykowy, np. sriracha (słodsza, mniej kwaśna), albo szczypta pieprzu cayenne z kroplą octu."
+  zrodla_zamiennikow:
+    - adres: https://pepperscale.com/tabasco-substitute/
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -692,6 +987,10 @@
   jednostka: szt
   alkohol: nie
   produkt_premium: prymat-gozdziki
+  zamiennik_bezalkoholowy: "Ziele angielskie w podobnej ilości albo szczypta cynamonu z gałką muszkatołową."
+  zrodla_zamiennikow:
+    - adres: https://www.thespicehouse.com/blogs/news/substitute-for-cloves
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -705,6 +1004,10 @@
   alkohol: nie
   produkt_premium: prymat-cynamon
   produkt_dyskont: kuchnia-lidla-cynamon
+  zamiennik_bezalkoholowy: "Gałka muszkatołowa albo ziele angielskie. Ziela daj około trzy razy mniej, bo jest mocniejsze."
+  zrodla_zamiennikow:
+    - adres: https://mashed.com/287149/heres-what-you-can-substitute-for-cinnamon
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -731,6 +1034,10 @@
   alkohol: nie
   produkt_premium: limonka-bez-marki
   produkt_dyskont: limonka-bez-marki
+  zamiennik_bezalkoholowy: "Cytryna w podobnej ilości. Smak będzie łagodniejszy."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1936593/substituting-lemon-for-lime-cocktails
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:
@@ -744,6 +1051,10 @@
   alkohol: nie
   produkt_premium: cytryna-bez-marki
   produkt_dyskont: cytryna-bez-marki
+  zamiennik_bezalkoholowy: "Limonka w podobnej ilości. Smak będzie ostrzejszy i lekko gorzkawy."
+  zrodla_zamiennikow:
+    - adres: https://www.tastingtable.com/1936593/substituting-lemon-for-lime-cocktails
+      odczyt: "2026-11-26"
   porcja: "2D"
   status: zaakceptowane
   zrodla:

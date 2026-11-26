@@ -15,6 +15,7 @@
     "test:szybkie": "npm run typy && npm run lint && vitest run --project jednostkowe --project build",
     "test": "npm run typy && npm run lint && vitest run",
     "dane:startowe": "node skrypty/dane-startowe.ts",
+    "tresci:sprawdz": "node skrypty/sprawdz-tresci.ts",
     "sprawdz:logowanie": "node skrypty/sprawdz-logowanie.ts"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "js-yaml": "4.3.2",
     "supabase": "3.4.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

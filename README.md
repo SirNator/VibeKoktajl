@@ -13,7 +13,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; sprawdzenie ręczne przed nami |
-| F15 | Treści startowe z researchu | MVP-1 | w trakcie (porcje 1–3 z 4) | 58 rodzajów, 87 produktów i 40 przepisów zaakceptowane przez właściciela 26.11.2026; zostały okazje i zamienniki; pliki sprawdzone jednorazowymi skryptami; przy części produktów źródła są słabe (pole `uwagi`) |
+| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C przed nami (zbiorczo po F06); przy części produktów i zamienników źródła są słabe |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | do zrobienia | — |
@@ -139,6 +139,12 @@ Sprawdza typy, styl kodu, testy lokalne, zbudowaną aplikację i bazę deweloper
 
 ```powershell
 npm run test:szybkie
+```
+
+**Sprawdzenie treści (F15):** po zmianie plików w `tresci/` uruchom polecenie niżej (bez sieci i bez `.env`). Wypisze liczbę rekordów oraz przepisów na bazę i okazję, a na końcu „Treści są poprawne.” albo listę błędów z nazwą rekordu i pola.
+
+```powershell
+npm run tresci:sprawdz
 ```
 
 ## Dokumentacja

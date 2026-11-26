@@ -1,0 +1,64 @@
+# F15, porcja 4: okazje. Format: docs/plan.md, sekcja 7.
+# Nazwy i kolejność jak w prototypie; słowa kluczowe to propozycja agenta (A6).
+# Słowa to początki wyrazów, żeby łapały odmianę ("urodzin": urodziny, urodzinowy).
+# Reguła dopasowania (F08): bez polskich znaków i wielkich liter, co najmniej 4 znaki.
+
+- klucz: urodziny
+  nazwa: Urodziny
+  slowa_kluczowe: [urodzin, imienin, jubileusz, solenizant, osiemnastk]
+  kolejnosc: 1
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
+
+- klucz: swieta
+  nazwa: Święta
+  slowa_kluczowe: [święta, świątecz, wigili, narodzeni, choink, mikołajk, wielkanoc]
+  kolejnosc: 2
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
+
+- klucz: letni-wieczor
+  nazwa: Letni wieczór
+  slowa_kluczowe: [letni, lato, latem, wakacj, taras, balkon, ogród, ogrodzie, działk, grill, ognisk, plaż, upał]
+  kolejnosc: 3
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
+
+- klucz: wieczor-filmowy
+  nazwa: Wieczór filmowy
+  slowa_kluczowe: [film, kino, kinie, seans, serial, netflix, popcorn, chips, star wars]
+  kolejnosc: 4
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
+
+- klucz: randka
+  nazwa: Randka
+  slowa_kluczowe: [randk, randce, romant, walentynk, rocznic, ukochan, dwoje, dwojga, świece, świecach]
+  kolejnosc: 5
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
+
+- klucz: impreza-ze-znajomymi
+  nazwa: Impreza ze znajomymi
+  slowa_kluczowe: [impre, domówk, parapetów, znajom, przyjaci, ekip, party, karaoke, planszów, sylwest]
+  kolejnosc: 6
+  porcja: "4"
+  status: zaakceptowane
+  zrodla:
+    - adres: prototyp/index.html
+      odczyt: "2026-11-26"
