@@ -35,7 +35,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 
 ## Znane ograniczenia
 - Aplikacja działa tylko online.
-- Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło zmienia właściciel aplikacji.
+- Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło ma zmieniać właściciel aplikacji, ale panel Supabase tego nie umożliwia, a skrypt do tego jeszcze nie istnieje (wymagany przed prawdziwymi użytkownikami).
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
