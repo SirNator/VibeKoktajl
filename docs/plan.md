@@ -12,7 +12,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F15 | Treści startowe z researchu | MVP-1 | Wysoki | K1–K2 / 1–8 (porcjami, PA-10) | F00 (tylko format z tego planu) | zrobione (przed Fazą C): porcje 1–4 zaakceptowane | „F15: porcja 4 – okazje i zamienniki” |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | Wysoki | K1 / 2 | F00 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F01: Konto: rejestracja, logowanie, wylogowanie” |
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
-| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (przed Fazą C) | „F03: Katalog produktów: import i zdjęcia” |
+| F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | do zrobienia | — |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | do zrobienia | — |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | do zrobienia | — |
@@ -29,9 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** Faza C po F03 (osobna sesja, obowiązkowa według DEC-20), potem F05 i F04.
+**Teraz:** decyzja właściciela o znaleziskach z Fazy C po F03 (F03-Z1…Z5; propozycja: Z1 i Z2 poprawić w małej osobnej porcji), potem F05 i F04. Znaleziska nie blokują F05; Z1 trzeba poprawić przed pierwszą zmianą kodu kreskowego istniejącego produktu w plikach treści.
 
-F03 zbudowana 26.11.2026: właściciel wysłał migrację (kubełek `zdjecia-produktow`) i uruchomił import na projekcie deweloperskim — 58 rodzajów, 87 produktów, 31 z 31 zdjęć; w bazie razem z danymi tymczasowymi 63 i 92. Odczyt po imporcie: kody i wskazania premium/dyskont zgodne z plikami, ponowny przebieg próbny bez zmian, `npm test` 283/283. Sprawdzenie właściciela w panelu Supabase („Jak sprawdzić ręcznie” w README) przed nami.
+F03 zbudowana 26.11.2026: właściciel wysłał migrację (kubełek `zdjecia-produktow`) i uruchomił import na projekcie deweloperskim — 58 rodzajów, 87 produktów, 31 z 31 zdjęć; w bazie razem z danymi tymczasowymi 63 i 92. Odczyt po imporcie: kody i wskazania premium/dyskont zgodne z plikami, ponowny przebieg próbny bez zmian, `npm test` 283/283. Faza C: WARNING (`docs/weryfikacja/F03.md`) — F03-KA1…KA6 spełnione, znaleziska: 1 średnie (Z1), 4 drobne (Z2–Z5) i 4 informacje (Z6–Z9), kod bez zmian. 26.11.2026 właściciel sprawdził zdjęcia produktów w panelu Supabase — bez uwag.
 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
