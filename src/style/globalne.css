@@ -116,6 +116,15 @@ a {
   color: var(--link);
 }
 
+/* Pole kliknięcia co najmniej 44×44 px (specyfikacja, sekcja 9). */
+.link-dotykowy,
+.naglowek-nazwa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
 /* Przyciski, zakładki i etykiety: mono, wersaliki, 14 px. */
 .przycisk-glowny,
 .zakladka,

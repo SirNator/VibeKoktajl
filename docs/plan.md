@@ -32,7 +32,7 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 F00 zbudowana 26.11.2026 (Z-1…Z-4 wykonane, migracja na projekcie deweloperskim). Faza C zrobiona: WARNING (`docs/weryfikacja/F00.md`); znaleziska Z-02, Z-04 i Z-07 poprawione, `npm test` 92/92.
 Sprawdzenia ręczne F00 oraz decyzje o Z-01 i Z-03 są zapisane w `docs/weryfikacja/F00.md`. F15, porcja 1 zaakceptowana 26.11.2026: 40 przepisów i 58 rodzajów składników w `tresci/lista-przepisow.md`.
 1. F15, porcja 2: rodzaje składników i produkty w partiach po ok. 15, każda partia do akceptacji właściciela; od niej zależy F03.
-2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Do decyzji właściciela przed F02: uwagi F01-Z1…Z5 (najpilniej Z4) oraz czy panel Supabase pozwala ustawić hasło użytkownika (A15). Następnie F02.
+2. F01 zbudowana 26.11.2026: próba z adresem `.invalid` udana, wyzwalacz nicku włączony na projekcie deweloperskim, test Z-03 dodany, `npm test` 177/177. Wygląd logowania dopisany do `DESIGN.md` za zgodą właściciela. Faza C: WARNING (`docs/weryfikacja/F01.md`); 26.11.2026 właściciel sprawdził konto ręcznie na komputerze i telefonie i wylogował narzędzie Supabase. Uwagi z Fazy C za zgodą właściciela: Z2 i Z4 poprawione, Z3 dopisane do warunków przed prawdziwymi danymi, Z5 we „Wnioskach”, Z1 przy F05. Przed F02 właściciel sprawdza, czy panel Supabase pozwala ustawić hasło użytkownika (A15). Następnie F02.
 3. Przed F15, porcja 3: właściciel decyduje o zdjęciach drinków (PA-2). Specyfikacja (Q7) wyznacza termin „przed F15”, plan „przed F04 / porcją przepisów”.
 4. Wysłanie commitów do GitHub: decyzja właściciela.
 
@@ -228,7 +228,7 @@ Wąskie gardła: (1) F15 — czas na Twoje przeglądy; (2) konto Supabase i usta
 **Punkty kontrolne:**
 - Koniec dnia 5: K1 gotowy (F00, F01, F02, F03, F05, F06 oraz F15, porcje 1–2). Brak = od razu rozmowa o zakresie.
 - Koniec dnia 7: gotowych co najmniej 9 z 17 kart. Jeśli gotowych jest 8 lub mniej (zostaje więcej niż połowa), zgodnie z R5 do „Później” w kolejności: F07, F11, F13. F14 zostaje zawsze.
-- Przed bramką prawdziwych danych: F14 gotowa, Faza C dla MVP, Z-8.
+- Przed bramką prawdziwych danych: F14 gotowa, Faza C dla MVP, Z-8; w wersji wdrożonej ciasteczko sesji ze znacznikiem „Secure”, tak aby próba z telefonem po `http://` w sieci domowej nadal działała (F01-Z3).
 
 **Faza C (DEC-20):** osobna sesja weryfikacji po F00 (koniec dnia 1), F01 (dzień 2), F02 (dzień 3), F03 (dzień 4), F05 (dzień 5), F14 (dzień 13) i F16 (dzień 11); zbiorczo: K1 po F06 (obejmuje F06 i F15), K2 po F12 (F04, F08, F09, F10, F12), K3 po F13 (F11, F07, F13). Jeśli tempo spada (punkt kontrolny z dnia 7), zbiorcze weryfikacje można połączyć, ale weryfikacje obowiązkowe zostają.
 
@@ -260,7 +260,7 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 
 **F04 · Przepisy i okazje (Średni).** Ten sam mechanizm; rozpoznawanie po `klucz`. F04-KA4 zależy od kompletności F15. Zdjęcia przepisów według PA-2.
 
-**F05 · Barek (Wysoki).** E2 jako strona serwerowa czytająca pozycje z RLS; pasek stanu (tylko produkty w ml) w kolorze ostrzeżenia poniżej 40%, a przy sztukach sama liczba bez paska (KA7); „✕” z blokadą podwójnego kliknięcia i komunikatem po zapisie; oznaczenie „wycofany”. Testy: KA2/KA3 (N1) na dwóch kontach z pominięciem interfejsu; KA6 jako test komponentu; KA4 przepływ z dwiema sesjami.
+**F05 · Barek (Wysoki).** E2 jako strona serwerowa czytająca pozycje z RLS; pasek stanu (tylko produkty w ml) w kolorze ostrzeżenia poniżej 40%, a przy sztukach sama liczba bez paska (KA7); przy tej karcie dochodzą testy komponentów dla logowania i wylogowania (F01-Z1; wymagają zainstalowania React Testing Library); „✕” z blokadą podwójnego kliknięcia i komunikatem po zapisie; oznaczenie „wycofany”. Testy: KA2/KA3 (N1) na dwóch kontach z pominięciem interfejsu; KA6 jako test komponentu; KA4 przepływ z dwiema sesjami.
 
 **F06 · Dodawanie (Średni).** Formularz zależny od kategorii; walidacja pojemności z listy w bazie (U-15), unikalność produktu w barku, `wlasciciel` z sesji; pozycje na sztuki bez stanu w % (DEC-16). Testy: KA2–KA6 na bazie.
 
@@ -285,7 +285,6 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 ## 11. Później
 Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do jedzenia”, historia zużycia, reset hasła e-mailem, tryb offline, ekran administratora, propozycje agenta). Dopisane w Fazie A:
 - blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — poza MVP (decyzja PA-9);
-- sprawdzić, czy zalogowany może zapytaniem z pominięciem aplikacji zmienić swój nick (baza dopuszcza wtedy tylko adres zgodny z regułą), i zdecydować, czy to blokować;
 - nagłówek polityki treści (CSP) z ograniczeniem `font-src` do własnej domeny;
 - własne zdjęcia właściciela dla produktów bez zdjęcia z OFF (format w `tresci/zdjecia/` już przewidziany);
 - zdjęcia drinków z licencją (jeśli PA-2 = grafiki);
@@ -324,6 +323,7 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - 26.11.2026 · F01: biblioteka Supabase w przeglądarce zawiera sam napis `sb_secret_`, więc test N3 szuka teraz klucza (przedrostek i co najmniej 8 dalszych znaków) — zmiana za zgodą właściciela. Zły klucz w publicznej zmiennej przerywa budowanie i uruchomienie (`next.config.ts`).
 - 26.11.2026 · F01: wylogowanie w tej bibliotece domyślnie kończy sesje na wszystkich urządzeniach, dlatego używamy `scope: 'local'`. Formularz ma `method="post"` i nieaktywny przycisk do załadowania skryptu, żeby nick i hasło nigdy nie trafiły do adresu strony.
 - 26.11.2026 · F01: testy bazy robią ok. 12 publicznych rejestracji na przebieg, a usługa pozwala na 30 w 5 minut z jednego adresu — częste uruchamianie `npm test` (także z dwóch sesji naraz) może dać fałszywe błędy.
+- 26.11.2026 · F01, po weryfikacji (Z5): przy zmianie adresu konta usługa sama odrzuca końcówkę `.invalid` (`email_address_invalid`), więc nicku nie da się dziś zmienić z pominięciem aplikacji; to zachowanie usługi, nie nasza reguła. Gdyby tak samo zaczęła sprawdzać rejestrację, nowe konta nie powstaną (wykryją to testy bazy; wariant zapasowy w D-A1).
 
 ---
 

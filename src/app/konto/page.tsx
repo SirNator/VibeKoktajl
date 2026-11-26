@@ -25,7 +25,9 @@ export default async function EkranKonta() {
           </dl>
           <PrzyciskWyloguj />
           <p className="uwaga">
-            <Link href={EKRAN_O_DANYCH}>Informacja o danych</Link>
+            <Link className="link-dotykowy" href={EKRAN_O_DANYCH}>
+              Informacja o danych
+            </Link>
           </p>
         </div>
       </main>

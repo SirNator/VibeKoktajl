@@ -22,7 +22,9 @@ export default function EkranODanych() {
         </p>
         <p>Po zalogowaniu przeglądarka zapisuje ciasteczko sesji, żeby nie trzeba było logować się za każdym razem.</p>
         <p>
-          <Link href={EKRAN_LOGOWANIA}>Wróć do aplikacji</Link>
+          <Link className="link-dotykowy" href={EKRAN_LOGOWANIA}>
+            Wróć do aplikacji
+          </Link>
         </p>
       </div>
     </main>

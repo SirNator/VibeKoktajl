@@ -159,7 +159,9 @@ export function FormularzKonta() {
 
       {rejestracja && <p className="uwaga">Zapamiętaj hasło — nie da się go odzyskać e-mailem</p>}
       <p className="uwaga">
-        <Link href={EKRAN_O_DANYCH}>Informacja o danych</Link>
+        <Link className="link-dotykowy" href={EKRAN_O_DANYCH}>
+          Informacja o danych
+        </Link>
       </p>
     </>
   );
