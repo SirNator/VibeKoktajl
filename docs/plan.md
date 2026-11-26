@@ -315,6 +315,8 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - (F03) import nie usuwa z bazy rekordów, które zniknęły z plików treści (produkt wycofuje się oznaczeniem „wycofany”, A20).
 
 ## 12. Wnioski
+Wnioski prowadzimy w `.trail/learnings/` (Trail-code). Poniższe wpisy pochodzą sprzed instalacji i zostają.
+
 - 16.11.2026 · Faza A: logowanie nickiem przez techniczny adres `.invalid` wynika z kodu Supabase Auth (tylko format adresu), nie z dokumentacji; potwierdza je pierwszy krok F01.
 - 16.11.2026 · Faza A: Open Food Facts ma dla Polski bardzo mało alkoholi (próba kontrolna), więc katalog opiera się na researchu F15, a OFF służy za kod kreskowy i zdjęcie.
 - 16.11.2026 · Faza A: RLS nie ukrywa kolumn — pola widoczne tylko dla właściciela treści (kod kreskowy, licencja, „poprawiony ręcznie”) są w osobnej tabeli bez polityk.

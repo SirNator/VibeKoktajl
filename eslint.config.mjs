@@ -14,5 +14,6 @@ export default defineConfig([
     files: ['src/**/*.{ts,tsx}'],
     rules: { 'no-console': 'error' },
   },
-  globalIgnores(['.next/**', 'next-env.d.ts', 'node_modules/**', 'prototyp/**', 'design testy/**']),
+  // .trail/** to pliki narzędzia Trail-code, nie kod aplikacji.
+  globalIgnores(['.next/**', 'next-env.d.ts', 'node_modules/**', 'prototyp/**', 'design testy/**', '.trail/**']),
 ]);

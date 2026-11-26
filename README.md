@@ -182,4 +182,4 @@ npm run tresci:sprawdz
 - Specyfikacja i karty funkcji: docs/specyfikacja.md, docs/funkcje/
 - Plan techniczny: docs/plan.md
 - Raporty weryfikacji: docs/weryfikacja/
-- Wnioski z pracy z agentem: sekcja „Wnioski” w docs/plan.md
+- Wnioski z pracy z agentem: `.trail/learnings/` (Trail-code); wpisy sprzed instalacji w sekcji „Wnioski” w docs/plan.md
