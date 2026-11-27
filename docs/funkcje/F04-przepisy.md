@@ -35,4 +35,4 @@ Dobór propozycji (F08), wyświetlanie (F09, F10).
 
 ## Jak sprawdzić ręcznie
 1. Uruchom import próbny i pełny.
-2. W panelu Supabase sprawdź, że Mojito ma składniki z rolami (rum: baza, limonka: kwaśny, syrop: słodki).
+2. W panelu Supabase sprawdź, że Mojito ma składniki z rolami (rum: baza, limonka: kwaśny, cukier: słodki).
