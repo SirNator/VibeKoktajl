@@ -17,7 +17,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | zrobione (sprawdzone ręcznie; Faza C K1: WARNING) | „F06: Dodawanie produktu do barku” |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | zrobione (sprawdzone ręcznie w panelu) | „F04: Przepisy, okazje i zamienniki: import” |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | zrobione (sprawdzenie ręczne przed nami) | „F08: Okazja i dobór propozycji” |
-| F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzenie ręczne przed nami) | „F09: Propozycje z brakami i przeliczeniem” |
+| F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzone ręcznie na komputerze) | „F09: Propozycje z brakami i przeliczeniem” |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | do zrobienia | — |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | do zrobienia | — |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | do zrobienia | — |
@@ -29,9 +29,11 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F08 i F09 przez właściciela (README, „Sprawdzenie ręczne okazji i propozycji” i „Sprawdzenie ręczne kart drinków”; F08 można przejść już na nowych kartach). Następna karta: F10 (szczegóły drinka). F10 włącza przycisk „Zobacz szczegóły” w `komponenty/KartaDrinka.tsx` i krok „Drink” na pasku; nazwy składników i ich kolejność (według roli) daje `dane/dobor.ts`.
+**Teraz:** sprawdzenie ręczne F08 przez właściciela (README, „Sprawdzenie ręczne okazji i propozycji”; można je przejść już na nowych kartach). Następna karta: F10 (szczegóły drinka). F10 włącza przycisk „Zobacz szczegóły” w `komponenty/KartaDrinka.tsx` i krok „Drink” na pasku; nazwy składników i ich kolejność (według roli) daje `dane/dobor.ts`.
 
 F09 zbudowana 27.11.2026, bez zmian w bazie. `npm test` 608/608. Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px, z obrazami z plików treści), nie na prawdziwej usłudze i nie na telefonie. F09 sprawdza zbiorcza Faza C po F12 (DEC-20).
+
+27.11.2026 właściciel sprawdził F09 ręcznie na komputerze, na bazie deweloperskiej: „za mało” przy 6 osobach zmienia się na „✓” przy 1 osobie (kroki z karty) oraz 5 kart w kolejności, z „Podobnymi” na końcu (F09-KA4). Pozostałych kroków z README i telefonu nie sprawdzano.
 
 F08 zbudowana 27.11.2026, razem z poprawkami K1-Z1 i K1-Z2, bez zmian w bazie. Decyzje właściciela przed budową: usunąć tymczasowe treści `tymcz-…`, przyjąć 1 łyżeczka = 5 ml i 1 kropla = 0,05 ml (PA-8) oraz zrobić w F08 prostą listę wyników na E5. Z bazy deweloperskiej usunięto 1 okazję, 2 przepisy, 5 produktów, 5 rodzajów i 5 pozycji barków kont testowych (zostało 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji); konta testowe dostały prawdziwe produkty. `npm test` 578/578. Ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px), nie na prawdziwej usłudze i nie na telefonie. F08 sprawdza zbiorcza Faza C po F12 (DEC-20).
 
