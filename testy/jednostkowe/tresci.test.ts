@@ -125,6 +125,37 @@ describe('sprawdzanie treści', () => {
     expect(bledy).toContain('„produkt_dyskont” wskazuje nieistniejący produkt');
   });
 
+  describe('K1-Z3: poziom wskazanego produktu', () => {
+    const zDrugimProduktem = (poziom: string, premium: string, dyskont: string) =>
+      bledyPo((t) => {
+        // Oba produkty mają sieć sklepów, żeby jedynym możliwym błędem był poziom.
+        t.produkty[0].siec_sklepow = 'Sklep';
+        t.produkty.push({ ...t.produkty[0], klucz: 'rum-drugi', nazwa: 'Drugi', poziom });
+        t.rodzaje[0].produkt_premium = premium;
+        t.rodzaje[0].produkt_dyskont = dyskont;
+      });
+
+    it('premium i dyskontowy na swoich miejscach są poprawne', () => {
+      expect(zDrugimProduktem('dyskont', 'rum-premium', 'rum-drugi')).toBe('');
+    });
+
+    it('produkt dyskontowy wskazany jako premium', () => {
+      expect(zDrugimProduktem('dyskont', 'rum-drugi', 'rum-drugi')).toBe(
+        'rodzaj „rum”: „produkt_premium” wskazuje produkt dyskontowy',
+      );
+    });
+
+    it('produkt premium wskazany jako dyskontowy', () => {
+      expect(zDrugimProduktem('dyskont', 'rum-premium', 'rum-premium')).toBe(
+        'rodzaj „rum”: „produkt_dyskont” wskazuje produkt premium',
+      );
+    });
+
+    it('artykuł bez marki (poziom „standard”) może być w obu miejscach', () => {
+      expect(zDrugimProduktem('standard', 'rum-drugi', 'rum-drugi')).toBe('');
+    });
+  });
+
   it('pojemność spoza listy kategorii', () => {
     const bledy = bledyPo((t) => {
       t.produkty[0].pojemnosc_standardowa = '750';

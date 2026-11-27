@@ -10,17 +10,22 @@ interface Odpowiedz {
   error: { code?: string; statusCode?: string; message?: string } | null;
 }
 
-function sprawdz<T extends Odpowiedz>(odpowiedz: T): T {
+export function sprawdz<T extends Odpowiedz>(odpowiedz: T): T {
   const { error } = odpowiedz;
   if (error) throw new BladZapisu(error.code || error.statusCode || 'brak');
   return odpowiedz;
 }
 
-/** Odczyt całej tabeli porcjami, bo usługa oddaje najwyżej 1000 wierszy naraz. */
-async function wszystko<T>(baza: SupabaseClient, tabela: string, kolejnosc: string): Promise<T[]> {
+/**
+ * Odczyt całej tabeli porcjami, bo usługa oddaje najwyżej 1000 wierszy naraz. Kolumny
+ * porządkujące muszą razem wskazywać jeden wiersz, żeby porcje się nie nakładały.
+ */
+export async function wszystko<T>(baza: SupabaseClient, tabela: string, ...kolejnosc: string[]): Promise<T[]> {
   const wiersze: T[] = [];
   for (let od = 0; ; od += STRONA) {
-    const { data } = sprawdz(await baza.from(tabela).select('*').order(kolejnosc).range(od, od + STRONA - 1));
+    let zapytanie = baza.from(tabela).select('*');
+    for (const kolumna of kolejnosc) zapytanie = zapytanie.order(kolumna);
+    const { data } = sprawdz(await zapytanie.range(od, od + STRONA - 1));
     wiersze.push(...(data as T[]));
     if (data!.length < STRONA) return wiersze;
   }
@@ -168,9 +173,9 @@ export function magazynSupabase(baza: SupabaseClient): MagazynKatalogu {
   };
 }
 
-/** Czy migracja F03 utworzyła magazyn zdjęć. Inny błąd niż „nie ma” (np. sieć) jest zgłaszany. */
-export async function jestMagazynZdjec(baza: SupabaseClient): Promise<boolean> {
-  const { error } = await baza.storage.getBucket(KUBELEK_ZDJEC);
+/** Czy migracja utworzyła magazyn plików. Inny błąd niż „nie ma” (np. sieć) jest zgłaszany. */
+export async function jestMagazynZdjec(baza: SupabaseClient, kubelek: string = KUBELEK_ZDJEC): Promise<boolean> {
+  const { error } = await baza.storage.getBucket(kubelek);
   if (!error) return true;
   const kod = (error as { statusCode?: string }).statusCode;
   if (kod === '404') return false;

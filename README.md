@@ -13,11 +13,11 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; 26.11.2026 właściciel potwierdził ekran startowy i panel Supabase |
-| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 do poprawy przy F04, K1-Z4 przed publikacją; przy części produktów i zamienników źródła są słabe |
+| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 poprawione przy F04, K1-Z4 przed publikacją; przy części produktów i zamienników źródła są słabe |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
-| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
+| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; sprawdzenie ręczne w panelu jeszcze nie; Faza C zbiorcza po F12 |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
 | F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 do poprawy przy F08 |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
@@ -41,6 +41,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 - Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
+- Przepisy, okazje i obrazy drinków są już w bazie, ale aplikacja jeszcze ich nie pokazuje (F08–F10).
 - Przyciski „Szczegóły” i „Dalej” są nieaktywne z dopiskiem „wkrótce”.
 
 ## Bezpieczeństwo i dane
@@ -109,7 +110,7 @@ npm run dev
 
 Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env`, kilka produktów i 2 tymczasowe przepisy; można je ładować wielokrotnie.
 
-**6. Wgraj katalog produktów** (rodzaje i produkty z `tresci/`, zdjęcia z Open Food Facts). Najpierw przebieg próbny — pokazuje, co zostanie dodane, zmienione, pominięte i dlaczego, bez zapisu:
+**6. Wgraj treści** z `tresci/`: katalog produktów (rodzaje i produkty, zdjęcia z Open Food Facts), a potem okazje, przepisy, zamienniki i obrazy drinków. Najpierw przebieg próbny — pokazuje, co zostanie dodane, zmienione, pominięte i dlaczego, bez zapisu:
 
 ```powershell
 npm run import:proba
@@ -120,6 +121,8 @@ npm run import:zapisz
 ```
 
 Drugie polecenie pokazuje ten sam raport i zapisuje dopiero po wpisaniu `TAK`. Pobieranie zdjęć trwa kilka minut (limit usługi). Przy komunikacie „źródło niedostępne” uruchom je ponownie później — pobierze tylko brakujące. Produktu, który w tabeli `produkty_wewn` ma `poprawiony_recznie` = `true`, import nie zmienia.
+
+Przepisy i okazje import rozpoznaje po kluczu, a po zmianie klucza po nazwie, więc kolejne uruchomienia ich nie dublują. Przepis z błędem (np. nieistniejący składnik albo brak okazji) raport wymienia jako odrzucony, a pozostałe są zapisywane. Obraz drinka to plik `tresci/zdjecia/przepisy/{klucz}.jpg`: wymieniony zostanie wgrany ponownie, a po usunięciu pliku obraz zniknie z bazy. Treść w plikach jest ważniejsza niż poprawki wpisane w panelu — import nadpisze zmieniony tam przepis, okazję lub zamiennik (ochrona „poprawiony ręcznie” dotyczy tylko produktów).
 
 Błędny kod kreskowy poprawiasz w pliku produktu razem z `zdjecie.adres` — zdjęcie pobiera się tylko, gdy ten adres to strona w Open Food Facts z tym samym kodem. Jeśli raport mówi, że kod ma w bazie inny produkt, którego import nie zmienia, usuń mu w panelu kod (`produkty_wewn`, `kod_kreskowy`) i zdjęcie (`produkty`, `zdjecie`), a potem uruchom przebieg próbny; przy produkcie „poprawionym ręcznie”, który mają poprawić pliki, wystarczy odznaczyć `poprawiony_recznie`.
 
@@ -136,6 +139,26 @@ npm.cmd run import:zapisz -- --produkcja
 3. W panelu Supabase: Table Editor → `produkty`, znajdź `tanqueray-london-dry` (kolumna `klucz`) i skopiuj jego `id`. Potem Storage → `zdjecia-produktow` → folder o tej nazwie → `480.webp`: powinno być zdjęcie tej butelki. Powtórz dla kilku produktów.
 4. Table Editor → `produkty_wewn`: przy produktach ze zdjęciem jest `licencja_zdjecia`, a kody zaczynające się od zera zachowują zero.
 5. Ochrona poprawek: w `produkty_wewn` ustaw przy jednym produkcie `poprawiony_recznie` = `true` i uruchom przebieg próbny — raport wymienia go jako „pominięty – poprawiony ręcznie”. Potem przywróć `false`.
+
+**Sprawdzenie ręczne przepisów (F04):**
+
+1. Uruchom `npm run import:proba`. Po wykonanym imporcie przy okazjach, przepisach i zamiennikach jest 0 dodanych i 0 zmienionych, a obrazów do wysłania 0.
+2. Uruchom `npm run import:zapisz` — pojawi się „Nie ma nic do zapisania.”.
+3. W panelu Supabase otwórz SQL Editor, wklej zapytanie niżej i kliknij „Run” (tylko odczyt):
+
+```sql
+select r.nazwa as skladnik, s.rola, s.ilosc, s.jednostka
+from skladniki_przepisu s
+join przepisy p on p.id = s.przepis_id
+join rodzaje_skladnikow r on r.id = s.rodzaj_id
+where p.klucz = 'mojito'
+order by s.rola;
+```
+
+Powinno być 7 wierszy, w tym: Rum biały — `baza` (50 ml), Sok z limonki — `kwasny` (20 ml), Cukier — `slodki` (2 łyżeczki), Limonka — `dekoracja` (0.25 szt.).
+
+4. Table Editor → `przepisy`, znajdź `mojito` (kolumna `klucz`) i skopiuj jego `id`. Potem Storage → `zdjecia-przepisow` → folder o tej nazwie → plik kończący się na `-480.webp`: powinien to być obraz Mojito.
+5. Table Editor → `okazje`: 6 okazji ze słowami kluczowymi i dodatkowo „Okazja testowa” (dane tymczasowe).
 
 **Sprawdzenie ręczne konta (F01):**
 

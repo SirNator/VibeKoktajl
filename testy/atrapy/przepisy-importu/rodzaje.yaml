@@ -1,0 +1,72 @@
+# Zmyślone treści do testów importu przepisów (F04): 6 rodzajów, 6 produktów, 2 przepisy, 2 okazje.
+# Klucze zaczynają się od "test-f04-", więc test na bazie łatwo je po sobie sprząta.
+- klucz: test-f04-rum
+  nazwa: Rum (test F04)
+  kategoria: mocne_alkohole
+  jednostka: ml
+  alkohol: tak
+  rodzina_bazy: rum
+  produkt_premium: test-f04-rum
+  zamiennik_alkoholowy: Inny jasny alkohol (test).
+  zamiennik_bezalkoholowy: Woda z aromatem (test).
+  zrodla_zamiennikow: &zrodla
+    - adres: https://przyklad.invalid
+      odczyt: "2026-11-27"
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-sok
+  nazwa: Sok z limonki (test F04)
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: test-f04-sok
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-syrop
+  nazwa: Syrop cukrowy (test F04)
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: test-f04-syrop
+  zamiennik_bezalkoholowy: Cukier rozpuszczony w wodzie (test).
+  zrodla_zamiennikow: *zrodla
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-woda
+  nazwa: Woda gazowana (test F04)
+  kategoria: inne
+  jednostka: ml
+  alkohol: nie
+  produkt_premium: test-f04-woda
+  produkt_dyskont: test-f04-woda
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-mieta
+  nazwa: Mięta (test F04)
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: test-f04-mieta
+  produkt_dyskont: test-f04-mieta
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-limonka
+  nazwa: Limonka (test F04)
+  kategoria: inne
+  jednostka: szt
+  alkohol: nie
+  produkt_premium: test-f04-limonka
+  produkt_dyskont: test-f04-limonka
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla

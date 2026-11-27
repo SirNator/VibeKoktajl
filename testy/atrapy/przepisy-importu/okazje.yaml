@@ -1,0 +1,17 @@
+- klucz: test-f04-pierwsza
+  nazwa: Okazja pierwsza (test F04)
+  slowa_kluczowe: [probnapierwsza]
+  kolejnosc: 901
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: &zrodla
+    - adres: https://przyklad.invalid
+      odczyt: "2026-11-27"
+
+- klucz: test-f04-druga
+  nazwa: Okazja druga (test F04)
+  slowa_kluczowe: [probnadruga, druga próba]
+  kolejnosc: 902
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla

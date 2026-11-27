@@ -168,11 +168,18 @@ export function sprawdzTresci(tresci: Tresci): Raport {
     if (rodzaj.rodzina_bazy !== undefined) {
       wymagajWartosci(gdzie, 'rodzina_bazy', rodzaj.rodzina_bazy, RODZINY_BAZ);
     }
-    for (const pole of ['produkt_premium', 'produkt_dyskont']) {
+    // Produkt „standard” (artykuł bez marki) może być wskazany w obu miejscach (DEC-21).
+    for (const [pole, niedozwolony, nazwaPoziomu] of [
+      ['produkt_premium', 'dyskont', 'dyskontowy'],
+      ['produkt_dyskont', 'premium', 'premium'],
+    ] as const) {
       if (rodzaj[pole] === undefined) continue;
       const produkt = produkty.get(tekst(rodzaj[pole]));
       if (!produkt) bledy.push(`${gdzie}: „${pole}” wskazuje nieistniejący produkt`);
       else if (tekst(produkt.rodzaj) !== klucz) bledy.push(`${gdzie}: „${pole}” wskazuje produkt innego rodzaju`);
+      else if (tekst(produkt.poziom) === niedozwolony) {
+        bledy.push(`${gdzie}: „${pole}” wskazuje produkt ${nazwaPoziomu}`);
+      }
     }
     const zamienniki = ['zamiennik_alkoholowy', 'zamiennik_bezalkoholowy'].filter((p) => rodzaj[p] !== undefined);
     for (const pole of zamienniki) wymagajTekstu(gdzie, rodzaj, pole, MAKS_ZNAKOW_ZAMIENNIKA);

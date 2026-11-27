@@ -1,0 +1,26 @@
+# Przepis z 5 składnikami (F04-KA1).
+klucz: test-f04-piec
+nazwa: Pięć składników (test F04)
+opis: Drugi zmyślony przepis do testów.
+sposob_podania: Niska szklanka.
+okazje: [test-f04-pierwsza]
+profile_smaku: [slodki]
+moc: mocny
+moc_procent: 22.5
+popularny: nie
+skladniki:
+  - { rodzaj: test-f04-rum, ilosc: 60, jednostka: ml, rola: baza }
+  - { rodzaj: test-f04-syrop, ilosc: 1.5, jednostka: lyzeczki, rola: slodki }
+  - { rodzaj: test-f04-sok, ilosc: 25, jednostka: ml, rola: kwasny }
+  - { rodzaj: test-f04-mieta, ilosc: 8, jednostka: listki, rola: dodatek }
+  - { rodzaj: test-f04-limonka, ilosc: 1, jednostka: szt, rola: dekoracja }
+kroki:
+  - Pierwszy krok testowy.
+  - Drugi krok testowy.
+  - Trzeci krok testowy.
+zamiennik_bezalkoholowy: Wersja bez rumu (test).
+porcja: "test"
+status: zaakceptowane
+zrodla:
+  - adres: https://przyklad.invalid
+    odczyt: "2026-11-27"

@@ -1,0 +1,24 @@
+# Przepis z 4 składnikami (F04-KA1), w tym ułamek i „do uzupełnienia”.
+klucz: test-f04-cztery
+nazwa: Cztery składniki (test F04)
+opis: Zmyślony przepis do testów.
+sposob_podania: Wysoka szklanka z lodem.
+okazje: [test-f04-pierwsza, test-f04-druga]
+profile_smaku: [orzezwiajacy, kwasny]
+moc: sredni
+moc_procent: 12
+popularny: tak
+skladniki:
+  - { rodzaj: test-f04-rum, ilosc: 50, jednostka: ml, rola: baza }
+  - { rodzaj: test-f04-sok, ilosc: 20, jednostka: ml, rola: kwasny }
+  - { rodzaj: test-f04-woda, jednostka: do_uzupelnienia, rola: dodatek }
+  - { rodzaj: test-f04-limonka, ilosc: 0.25, jednostka: szt, rola: dekoracja }
+kroki:
+  - Pierwszy krok testowy.
+  - Drugi krok testowy.
+zamiennik_bezalkoholowy: Wersja bez rumu (test).
+porcja: "test"
+status: zaakceptowane
+zrodla:
+  - adres: https://przyklad.invalid
+    odczyt: "2026-11-27"

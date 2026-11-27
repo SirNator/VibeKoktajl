@@ -38,9 +38,12 @@ export interface WynikImportu {
   wBazie: PlanImportu['po'] | null;
 }
 
-const powodBledu = (blad: unknown) => (blad instanceof BladZapisu ? blad.message : 'nieoczekiwany błąd zapisu');
+export const powodBledu = (blad: unknown) => (blad instanceof BladZapisu ? blad.message : 'nieoczekiwany błąd zapisu');
 
-async function zPonowieniami<T>(akcja: () => Promise<T>, narzedzia: Narzedzia): Promise<T> {
+export async function zPonowieniami<T>(
+  akcja: () => Promise<T>,
+  narzedzia: Pick<Narzedzia, 'czekaj'>,
+): Promise<T> {
   for (let proba = 0; ; proba += 1) {
     try {
       return await akcja();

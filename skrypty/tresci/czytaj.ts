@@ -1,4 +1,5 @@
 // Odczyt plików treści z katalogu tresci/ (docs/plan.md, sekcja 7).
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
@@ -43,6 +44,26 @@ export function czytajTresci(katalog: string): OdczytTresci {
     },
     bledy,
   };
+}
+
+export interface ObrazZPliku {
+  /** Skrót zawartości pliku; wymieniony obraz ma inny. */
+  odcisk: string;
+  dane: Uint8Array;
+}
+
+/** Obrazy drinków zdjecia/przepisy/{klucz}.jpg (DEC-25), według klucza przepisu. */
+export function czytajObrazyPrzepisow(katalog: string): { obrazy: Map<string, ObrazZPliku>; bledy: string[] } {
+  const folder = join(katalog, 'zdjecia', 'przepisy');
+  // Bez folderu wyglądałoby na to, że obrazów już nie ma, i import usunąłby je z bazy.
+  if (!existsSync(folder)) return { obrazy: new Map(), bledy: ['Brak folderu: zdjecia/przepisy'] };
+  const obrazy = new Map<string, ObrazZPliku>();
+  for (const plik of readdirSync(folder).filter((p) => p.endsWith('.jpg')).sort()) {
+    const dane = readFileSync(join(folder, plik));
+    const odcisk = createHash('sha256').update(dane).digest('hex').slice(0, 12);
+    obrazy.set(plik.slice(0, -'.jpg'.length), { odcisk, dane });
+  }
+  return { obrazy, bledy: [] };
 }
 
 /** Same rodzaje i produkty (import katalogu, F03): błędy w przepisach i okazjach go nie dotyczą. */

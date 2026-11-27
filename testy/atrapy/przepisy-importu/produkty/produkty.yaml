@@ -1,0 +1,82 @@
+- klucz: test-f04-rum
+  marka: Marka testowa F04
+  nazwa: Rum testowy
+  rodzaj: test-f04-rum
+  poziom: premium
+  pojemnosc_standardowa: 700
+  moc: 37.5
+  opis: Zmyślony rum do testów.
+  cechy_smaku: [neutralny]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: &zrodla
+    - adres: https://przyklad.invalid
+      odczyt: "2026-11-27"
+
+- klucz: test-f04-sok
+  marka: Marka testowa F04
+  nazwa: Sok testowy
+  rodzaj: test-f04-sok
+  poziom: premium
+  pojemnosc_standardowa: 500
+  moc: 0
+  opis: Zmyślony sok do testów.
+  cechy_smaku: [kwaśny]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-syrop
+  marka: Marka testowa F04
+  nazwa: Syrop testowy
+  rodzaj: test-f04-syrop
+  poziom: premium
+  pojemnosc_standardowa: 500
+  moc: 0
+  opis: Zmyślony syrop do testów.
+  cechy_smaku: [słodki]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-woda
+  marka: bez marki
+  nazwa: Woda testowa F04
+  rodzaj: test-f04-woda
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 1000
+  moc: 0
+  opis: Zmyślona woda do testów.
+  cechy_smaku: [neutralny]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-mieta
+  marka: bez marki
+  nazwa: Mięta testowa F04
+  rodzaj: test-f04-mieta
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Zmyślona mięta do testów.
+  cechy_smaku: [świeży]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
+
+- klucz: test-f04-limonka
+  marka: bez marki
+  nazwa: Limonka testowa F04
+  rodzaj: test-f04-limonka
+  poziom: standard
+  siec_sklepow: dowolny sklep
+  pojemnosc_standardowa: 0
+  moc: 0
+  opis: Zmyślona limonka do testów.
+  cechy_smaku: [kwaśny]
+  porcja: "test"
+  status: zaakceptowane
+  zrodla: *zrodla
