@@ -8,7 +8,7 @@ import type {
   Zamienniki,
 } from '../../src/domena/import-przepisow.ts';
 
-export const KUBELEK_PRZEPISOW = 'zdjecia-przepisow';
+export { KUBELEK_PRZEPISOW } from '../../src/domena/zdjecia-przepisow.ts';
 
 export interface ZapisPrzepisu {
   pola: PolaPrzepisu;

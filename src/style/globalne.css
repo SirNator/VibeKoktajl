@@ -732,28 +732,93 @@ a.przycisk-drugorzedny {
   justify-content: space-between;
 }
 
-.strona ol.lista-propozycji {
-  align-items: stretch;
-  gap: 0;
-  margin: 0;
-  padding-block: var(--odstep-2);
-  list-style: none;
+.przycisk-zmien {
+  align-self: flex-start;
 }
 
-.lista-propozycji li {
-  padding: var(--odstep-3) 0;
+.kryteria {
   overflow-wrap: anywhere;
 }
 
-.lista-propozycji li + li {
-  border-top: 1px solid var(--border);
+/* Karty drinków: dwie obok siebie na szerokim ekranie, jedna na telefonie. */
+.siatka-propozycji {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--odstep-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.propozycja-nazwa {
-  margin-right: var(--odstep-2);
+.strona .karta.karta-drinka {
+  align-items: stretch;
+  gap: var(--odstep-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.karta-drinka h2 {
+  font-size: var(--rozmiar-h3);
+  letter-spacing: 1px;
+}
+
+/* „Zdjęcie” drinka: 4:3, bez zaokrągleń. */
+.obraz-drinka {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--promien);
+}
+
+.obraz-zastepczy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+}
+
+.znacznik-podobne {
   color: var(--text);
 }
 
-.przycisk-zmien {
-  align-self: flex-start;
+.podanie span {
+  color: var(--text);
+}
+
+.skladniki-karty {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--odstep-4);
+  row-gap: var(--odstep-1);
+}
+
+.znacznik-ok {
+  color: var(--ok);
+}
+
+.podsumowanie {
+  font-size: var(--rozmiar-tekst-maly);
+}
+
+.podsumowanie-braki {
+  color: var(--warn);
+}
+
+.podsumowanie-komplet {
+  color: var(--ok);
+}
+
+/* Przycisk przy dolnej krawędzi, więc w sąsiednich kartach stoi na tej samej wysokości. */
+.szczegoly-drinka {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--odstep-2);
+  margin-top: auto;
+}
+
+.szczegoly-drinka button {
+  width: 100%;
 }

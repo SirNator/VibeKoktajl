@@ -4,6 +4,9 @@
 // więc import to zauważa, a przeglądarka nie pokazuje starej kopii.
 import { ROZMIAR_WIDOKU, sciezkaMiniatury } from './zdjecia-produktow.ts';
 
+/** Magazyn obrazów w usłudze: odczyt publiczny, zapis tylko skryptem importu (N2). */
+export const KUBELEK_PRZEPISOW = 'zdjecia-przepisow';
+
 /** Warunki użycia i źródło obrazów drinków (DEC-25). */
 export const LICENCJA_OBRAZU = 'obraz wygenerowany w Gemini';
 

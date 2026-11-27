@@ -1,5 +1,5 @@
 // Czego brakuje do drinka na podaną liczbę osób (docs/plan.md, sekcja 6; karta F09).
-// Czysta logika: bez bazy i bez przeglądarki. Korzysta z niej dobór (F08), a widok doda F09.
+// Czysta logika: bez bazy i bez przeglądarki. Korzystają z niej dobór (F08) i karty drinków (F09).
 
 export type JednostkaSkladnika = 'ml' | 'szt' | 'listki' | 'krople' | 'lyzeczki' | 'do_uzupelnienia';
 

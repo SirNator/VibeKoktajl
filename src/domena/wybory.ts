@@ -51,7 +51,8 @@ export interface Kryteria {
 export const BEZ_WYBORU: Kryteria = { okazja: null, opis: '', osoby: 1, smak: null, moc: null, baza: null };
 
 const ODMIANA = new Intl.PluralRules('pl-PL');
-const forma = (liczba: number, jedna: string, kilka: string, wiele: string) => {
+/** Liczba z odmienionym słowem: 1 osoba, 2 osoby, 5 osób. */
+export const forma = (liczba: number, jedna: string, kilka: string, wiele: string) => {
   const ktora = ODMIANA.select(liczba);
   return `${liczba} ${ktora === 'one' ? jedna : ktora === 'few' ? kilka : wiele}`;
 };

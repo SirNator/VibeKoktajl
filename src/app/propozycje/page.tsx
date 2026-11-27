@@ -1,5 +1,5 @@
-// E5: propozycje drinków. Strona czyta dane, a dobór liczy przeglądarka (opis okazji nie
-// trafia na serwer). Widok kart buduje F09.
+// E5: propozycje drinków. Strona czyta dane, a dobór i braki liczy przeglądarka (opis okazji
+// nie trafia na serwer).
 import type { Metadata } from 'next';
 import { odczytajDaneDoboru } from '../../dane/dobor.ts';
 import { odczytajImie } from '../../dane/profil.ts';

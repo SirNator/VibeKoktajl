@@ -1,15 +1,18 @@
-// Dane do doboru drinków (karta F08): okazje, przepisy ze składnikami i barek zalogowanego
-// użytkownika. Tylko odczyt; czyj to barek, wynika z sesji (N1).
+// Dane do doboru drinków i kart propozycji (karty F08 i F09): okazje, przepisy ze składnikami
+// i barek zalogowanego użytkownika. Tylko odczyt; czyj to barek, wynika z sesji (N1).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { JednostkaSkladnika } from '../domena/braki.ts';
-import type { DaneDoboru } from '../domena/dobor.ts';
+import type { DanePropozycji } from '../domena/karty.ts';
 import type { Moc, Smak } from '../domena/wybory.ts';
+import { KUBELEK_PRZEPISOW } from '../domena/zdjecia-przepisow.ts';
 
-export type OdczytDoboru = { ok: true; dane: DaneDoboru } | { ok: false };
+export type OdczytDoboru = { ok: true; dane: DanePropozycji } | { ok: false };
 
-const PRZEPISY = `klucz, nazwa, profile_smaku, moc, popularny,
-  skladniki_przepisu ( ilosc, jednostka, rodzaje_skladnikow ( klucz ) ),
+const PRZEPISY = `klucz, nazwa, opis, sposob_podania, zdjecie, profile_smaku, moc, popularny,
+  skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow ( klucz, nazwa ) ),
   przepisy_okazje ( okazje ( klucz ) )`;
+// Baza nie pamięta kolejności składników z pliku, więc układamy je według roli, potem nazwy.
+const ROLE = ['baza', 'kwasny', 'slodki', 'dodatek', 'dekoracja'] as const;
 // Produkt wiążą z rodzajami trzy klucze obce, więc trzeba wskazać właściwy.
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
   produkty ( rodzaje_skladnikow!produkty_rodzaj_id_fkey ( klucz, nazwa, alkohol ) )`;
@@ -24,16 +27,26 @@ interface WierszOkazji {
 interface WierszPrzepisu {
   klucz: string;
   nazwa: string;
+  opis: string;
+  sposob_podania: string;
+  zdjecie: string | null;
   profile_smaku: Smak[];
   moc: Moc;
   popularny: boolean;
   skladniki_przepisu: {
     ilosc: number | null;
     jednostka: JednostkaSkladnika;
-    rodzaje_skladnikow: { klucz: string };
+    rola: (typeof ROLE)[number];
+    rodzaje_skladnikow: { klucz: string; nazwa: string };
   }[];
   przepisy_okazje: { okazje: { klucz: string } }[];
 }
+
+type WierszSkladnika = WierszPrzepisu['skladniki_przepisu'][number];
+
+const wKolejnosci = (a: WierszSkladnika, b: WierszSkladnika) =>
+  ROLE.indexOf(a.rola) - ROLE.indexOf(b.rola) ||
+  a.rodzaje_skladnikow.nazwa.localeCompare(b.rodzaje_skladnikow.nazwa, 'pl');
 
 interface WierszBarku {
   pojemnosc_ml: number | null;
@@ -52,6 +65,10 @@ export async function odczytajDaneDoboru(supabase: SupabaseClient): Promise<Odcz
   if (okazje.error || przepisy.error || barek.error) return { ok: false };
 
   // Klient bez wygenerowanych typów nie wie, które powiązania są pojedynczymi rekordami.
+  const wiersze = przepisy.data as unknown as WierszPrzepisu[];
+  const adresObrazu = (sciezka: string) =>
+    supabase.storage.from(KUBELEK_PRZEPISOW).getPublicUrl(sciezka).data.publicUrl;
+
   return {
     ok: true,
     dane: {
@@ -61,14 +78,25 @@ export async function odczytajDaneDoboru(supabase: SupabaseClient): Promise<Odcz
         slowaKluczowe: o.slowa_kluczowe,
         kolejnosc: o.kolejnosc,
       })),
-      przepisy: (przepisy.data as unknown as WierszPrzepisu[]).map((p) => ({
+      drinki: Object.fromEntries(
+        wiersze.map((p) => [
+          p.klucz,
+          { opis: p.opis, sposobPodania: p.sposob_podania, obraz: p.zdjecie ? adresObrazu(p.zdjecie) : null },
+        ]),
+      ),
+      nazwyRodzajow: Object.fromEntries(
+        wiersze.flatMap((p) =>
+          p.skladniki_przepisu.map(({ rodzaje_skladnikow: r }) => [r.klucz, r.nazwa]),
+        ),
+      ),
+      przepisy: wiersze.map((p) => ({
         klucz: p.klucz,
         nazwa: p.nazwa,
         profileSmaku: p.profile_smaku,
         moc: p.moc,
         popularny: p.popularny,
         okazje: p.przepisy_okazje.map((powiazanie) => powiazanie.okazje.klucz),
-        skladniki: p.skladniki_przepisu.map((s) => ({
+        skladniki: [...p.skladniki_przepisu].sort(wKolejnosci).map((s) => ({
           rodzaj: s.rodzaje_skladnikow.klucz,
           ilosc: s.ilosc,
           jednostka: s.jednostka,

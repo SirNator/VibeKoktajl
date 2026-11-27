@@ -55,6 +55,25 @@ describe('odczyt danych do doboru', () => {
     expect(mojito.skladniki).toContainEqual({ rodzaj: 'rum-bialy', ilosc: expect.any(Number), jednostka: 'ml' });
   });
 
+  it('F09: daje dane kart: opis, sposób podania, obraz do pobrania i nazwy rodzajów', async () => {
+    const odczyt = await odczytajDaneDoboru(ala.klient);
+    if (!odczyt.ok) throw new Error('Nie odczytano danych do doboru');
+    const { drinki, nazwyRodzajow, przepisy } = odczyt.dane;
+
+    for (const przepis of przepisy) {
+      expect(drinki[przepis.klucz].opis, przepis.klucz).not.toBe('');
+      expect(drinki[przepis.klucz].sposobPodania, przepis.klucz).not.toBe('');
+      for (const { rodzaj } of przepis.skladniki) expect(nazwyRodzajow[rodzaj], rodzaj).toBeTruthy();
+    }
+    expect(nazwyRodzajow['rum-bialy']).toBe('Rum biały');
+    // Rum jako baza stoi na początku listy składników.
+    expect(przepisy.find((p) => p.klucz === 'mojito')!.skladniki[0].rodzaj).toBe('rum-bialy');
+
+    const obraz = await fetch(drinki.mojito.obraz!);
+    expect(obraz.status).toBe(200);
+    expect(obraz.headers.get('content-type')).toBe('image/webp');
+  });
+
   it('daje własny barek z rodzajem i oznaczeniem alkoholu', () => {
     expect([...dane.barek].sort((a, b) => a.rodzaj.localeCompare(b.rodzaj))).toEqual([
       { rodzaj: 'limonka', nazwaRodzaju: 'Limonka', alkohol: false, pojemnoscMl: null, liczbaSztuk: 6, stan: null },

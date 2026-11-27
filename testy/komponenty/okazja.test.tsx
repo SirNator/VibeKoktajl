@@ -7,6 +7,7 @@ import EkranPropozycji from '../../src/app/propozycje/page.tsx';
 import { odczytajDaneDoboru } from '../../src/dane/dobor.ts';
 import { odczytajImie } from '../../src/dane/profil.ts';
 import type { DaneDoboru, Przepis, ZapasBarku } from '../../src/domena/dobor.ts';
+import type { DanePropozycji } from '../../src/domena/karty.ts';
 import { BEZ_WYBORU } from '../../src/domena/wybory.ts';
 import { FormularzKonta } from '../../src/komponenty/FormularzKonta.tsx';
 import { FormularzOkazji } from '../../src/komponenty/FormularzOkazji.tsx';
@@ -50,7 +51,7 @@ const butelka = (rodzaj: string, nazwaRodzaju: string, alkohol = true): ZapasBar
   stan: 100,
 });
 
-const DANE: DaneDoboru = {
+const WYBOR: DaneDoboru = {
   okazje: [
     { klucz: 'letni-wieczor', nazwa: 'Letni wieczór', slowaKluczowe: ['letni', 'grill'], kolejnosc: 3 },
     { klucz: 'wieczor-filmowy', nazwa: 'Wieczór filmowy', slowaKluczowe: ['film', 'popcorn'], kolejnosc: 4 },
@@ -64,6 +65,15 @@ const DANE: DaneDoboru = {
     przepis('rumowy-2', 'Rumowy 2', { ...rum, okazje: ['letni-wieczor'] }),
   ],
   barek: [butelka('rum-ciemny', 'Ciemny rum'), butelka('gin', 'Gin'), butelka('tonik', 'Tonik', false)],
+};
+
+// Do tego to, co pokazują karty propozycji (F09).
+const DANE: DanePropozycji = {
+  ...WYBOR,
+  drinki: Object.fromEntries(
+    WYBOR.przepisy.map((p) => [p.klucz, { opis: 'Opis.', sposobPodania: 'Szklanka.', obraz: null }]),
+  ),
+  nazwyRodzajow: { gin: 'Gin', 'rum-ciemny': 'Ciemny rum' },
 };
 
 const przycisk = (nazwa: string) => screen.getByRole('button', { name: nazwa }) as HTMLButtonElement;
@@ -309,7 +319,11 @@ describe('E5: propozycje', () => {
       render(<ListaPropozycji parametry={parametry} dane={DANE} />);
     });
   };
-  const nazwy = () => screen.queryAllByRole('listitem').map((li) => li.textContent);
+  // Z każdej karty (F09) bierzemy nazwę i znacznik „Podobne”.
+  const nazwy = () =>
+    screen
+      .queryAllByRole('listitem')
+      .map((li) => `${li.querySelector('h2')!.textContent}${within(li).queryByText('Podobne') ? ' Podobne' : ''}`);
 
   it('pokazuje nazwy, a dołożone oznacza „Podobne” na końcu', async () => {
     await pokaz({ osoby: '1', okazja: 'randka' });

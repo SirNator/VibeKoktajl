@@ -1,19 +1,22 @@
 'use client';
 
-// E5 w wersji z F08: nazwy dobranych drinków, znacznik „Podobne” i informacje o doborze.
-// Karty drinków z brakami buduje F09. Dobór liczy się tutaj, w przeglądarce.
+// E5: karty dobranych drinków z brakami (karta F09), linia kryteriów i informacje o doborze
+// (F08). Dobór i braki liczą się tutaj, w przeglądarce.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { statusyRodzajow } from '../domena/braki.ts';
 import { EKRAN_OKAZJI } from '../domena/dostep.ts';
-import { aktualneKryteria, brakKryteriow, dobierz, type DaneDoboru } from '../domena/dobor.ts';
+import { aktualneKryteria, brakKryteriow, dobierz } from '../domena/dobor.ts';
+import { liniaKryteriow, type DanePropozycji } from '../domena/karty.ts';
 import { KOMUNIKATY_OKAZJI, oczyscKryteria, type Kryteria } from '../domena/wybory.ts';
+import { KartaDrinka } from './KartaDrinka.tsx';
 import { usePamiec } from './pamiecWyborow.ts';
 
 /** Wybory z adresu strony; opisu w nim nie ma. */
 export type Parametry = Partial<Record<Exclude<keyof Kryteria, 'opis'>, string>>;
 
-export function ListaPropozycji({ parametry, dane }: { parametry: Parametry; dane: DaneDoboru }) {
+export function ListaPropozycji({ parametry, dane }: { parametry: Parametry; dane: DanePropozycji }) {
   const pamiec = usePamiec();
   const router = useRouter();
   // Każdy uruchomiony dobór ma w adresie liczbę osób.
@@ -41,11 +44,12 @@ export function ListaPropozycji({ parametry, dane }: { parametry: Parametry; dan
     );
   }
 
-  const { propozycje, nierozpoznanyOpis, maloPrzepisowNaBaze } = dobierz(kryteria, dane);
+  const { propozycje, okazja, nierozpoznanyOpis, maloPrzepisowNaBaze } = dobierz(kryteria, dane);
 
   return (
     <>
-      {nierozpoznanyOpis && <p className="komunikat">{KOMUNIKATY_OKAZJI.nierozpoznanyOpis}</p>}
+      <p className="uwaga kryteria">{liniaKryteriow(kryteria, okazja, dane)}</p>
+      {nierozpoznanyOpis &&<p className="komunikat">{KOMUNIKATY_OKAZJI.nierozpoznanyOpis}</p>}
       {maloPrzepisowNaBaze !== null && (
         <p className="komunikat">
           {maloPrzepisowNaBaze === 0
@@ -54,12 +58,18 @@ export function ListaPropozycji({ parametry, dane }: { parametry: Parametry; dan
         </p>
       )}
       {propozycje.length > 0 && (
-        <ol className="karta lista-propozycji">
+        <ol className="siatka-propozycji">
           {propozycje.map(({ przepis, podobny }) => (
-            <li key={przepis.klucz}>
-              <span className="propozycja-nazwa">{przepis.nazwa}</span>
-              {podobny && <span className="znacznik znacznik-uwaga"> Podobne</span>}
-            </li>
+            <KartaDrinka
+              key={przepis.klucz}
+              nazwa={przepis.nazwa}
+              drink={dane.drinki[przepis.klucz]}
+              skladniki={[...statusyRodzajow(przepis.skladniki, dane.barek, kryteria.osoby)].map(
+                ([rodzaj, status]) => ({ rodzaj, status, nazwa: dane.nazwyRodzajow[rodzaj] }),
+              )}
+              podobny={podobny}
+              liczbaOsob={kryteria.osoby}
+            />
           ))}
         </ol>
       )}

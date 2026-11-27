@@ -21,7 +21,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
 | F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 poprawione przy F08 |
 | F08 | Okazja i dobór propozycji | MVP-1 | zrobione | testy 578/578, w tym odczyt do doboru i dwa konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); sprawdzenie ręczne przed nami; Faza C zbiorcza po F12 |
-| F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
+| F09 | Propozycje z brakami i przeliczeniem | MVP-1 | zrobione | testy 608/608, w tym odczyt danych kart i obraz z magazynu na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); sprawdzenie ręczne przed nami; Faza C zbiorcza po F12 |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | do zrobienia | — |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | do zrobienia | — |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | do zrobienia | — |
@@ -41,7 +41,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 - Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
-- Propozycje to na razie lista nazw drinków; karty ze zdjęciami i brakami powstaną w F09, a szczegóły drinka w F10.
+- Z karty drinka nie da się jeszcze otworzyć szczegółów (przycisk „Zobacz szczegóły” zadziała po F10).
+- Produkty liczone w sztukach (np. cukier, limonka) aplikacja sprawdza tylko na obecność w barku: nie pokazuje przy nich „za mało”.
 - Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
 - „Szczegóły” produktu, krok „Drink” i „Dopasowanie do jedzenia” jeszcze nie działają.
 
@@ -219,6 +220,18 @@ npm run start
 10. Błąd: na ekranie okazji w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i pokaż propozycje — komunikat o braku połączenia, a wybory zostają. Wyłącz „Offline”.
 11. Barek obsługiwany klawiaturą: klawiszem Tab przejdź na „✕”, naciśnij Enter i poczekaj ok. 5 sekund — po komunikacie nie zostaje biała kreska na dole ekranu.
 12. Usunięte pozycje kont testowych przywraca `npm run dane:startowe`.
+
+**Sprawdzenie ręczne kart drinków (F09):**
+
+1. Uruchom `npm run dev` (jeśli już działa, odśwież stronę), zaloguj się jako `tester_a` i przejdź do barku. Dodaj „Inne” → „Fever-Tree Ginger Beer” → „330 ml” (jeśli jest wyszarzony, już go masz; ma mieć 330 ml i 100% — w razie czego usuń go „✕” i dodaj od nowa).
+2. Przejdź do okazji, wybierz „Wieczór filmowy” (opis pusty, bez smaku, mocy i bazy), ustaw 6 osób i pokaż propozycje. Na kartach „Moscow Mule” i „Dark ’n’ Stormy” widzisz żółte „za mało: Piwo imbirowe”. Pod nagłówkiem jest linia „Kryteria: Wieczór filmowy · 6 osób”.
+3. Kliknij „← Zmień okazję”, ustaw 1 osobę i pokaż propozycje — na tych kartach jest zielone „✓ Piwo imbirowe”.
+4. Obejrzyj dowolną kartę: obraz, nazwa, opis, „Podanie: …”, znaczniki składników („✓”, „za mało:”, „brakuje:”), zdanie „Do dokupienia na 1 osobę: …” (albo „Masz wszystko na 1 osobę”) i wyszarzony przycisk „Zobacz szczegóły” z dopiskiem „wkrótce”.
+5. Wybierz „Randka”, smak „Orzeźwiający” i moc „Lekki” (opis pusty) — widzisz 5 kart: najpierw Bellini i Rossini, na końcu 3 ze znacznikiem „Podobne”.
+6. W barku dodaj „Inne” → „Cukier” → ilość 1. Dla okazji „Letni wieczór” i 6 osób karta „Mojito” ma „✓ Cukier”. Usuń cukier i pokaż propozycje jeszcze raz — „brakuje: Cukier”.
+7. Otwórz nową kartę przeglądarki i wejdź na http://localhost:3000/propozycje — widzisz „Nie wybrano jeszcze okazji” z przyciskiem „Wybierz okazję”.
+8. W wąskim oknie przeglądarki (albo na telefonie) karty stoją jedna pod drugą i nic nie trzeba przewijać w bok.
+9. Dodane do barku produkty możesz usunąć „✕”.
 
 **Testy:**
 
