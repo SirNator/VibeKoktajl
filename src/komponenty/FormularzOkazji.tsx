@@ -76,7 +76,7 @@ export function FormularzOkazji({ dane }: { dane: DaneDoboru }) {
     }
     ustawBlad(null);
     const adres = adresPropozycji(kryteria);
-    zapiszPamiec({ wybory: kryteria, wyslane: { adres, opis: kryteria.opis } });
+    zapiszPamiec({ ...odczytajPamiec(), wybory: kryteria, wyslane: { adres, opis: kryteria.opis } });
     uruchom(() => router.push(adres));
   }
 

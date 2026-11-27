@@ -1,13 +1,13 @@
 'use client';
 
-// Błąd wczytania danych do doboru (karta F08). Ponowienie odczytuje dane od nowa; wybory
-// zostają w pamięci karty przeglądarki i w adresie.
+// Błąd wczytania danych do doboru (karta F08) albo drinka (F10). Ponowienie odczytuje dane od
+// nowa; wybory zostają w pamięci karty przeglądarki i w adresie.
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { KOMUNIKATY_OKAZJI } from '../domena/wybory.ts';
 import { useGotowy } from './useGotowy.ts';
 
-export function BladDoboru() {
+export function BladDoboru({ komunikat = KOMUNIKATY_OKAZJI.bladDoboru }: { komunikat?: string }) {
   const [wczytuje, uruchom] = useTransition();
   const gotowy = useGotowy();
   const router = useRouter();
@@ -15,7 +15,7 @@ export function BladDoboru() {
   return (
     <>
       <p className="komunikat komunikat-blad" role="alert">
-        {KOMUNIKATY_OKAZJI.bladDoboru}
+        {komunikat}
       </p>
       <button
         type="button"

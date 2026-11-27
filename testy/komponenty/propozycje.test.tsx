@@ -96,10 +96,10 @@ describe('zawartość karty', () => {
     expect(mul.querySelector('.podanie')!.textContent).toBe('Podanie: Wysoka szklanka z lodem.');
     expect(znaczniki(mul)).toEqual(['✓ Wódka', 'za mało: Ginger beer', 'brakuje: Cukier']);
     expect(within(mul).getByText('Do dokupienia na 6 osób: 2 składniki')).toBeTruthy();
-    // Szczegóły buduje F10; do tego czasu przycisk jest nieaktywny.
-    const szczegoly = within(mul).getByRole('button', { name: 'Zobacz szczegóły' }) as HTMLButtonElement;
-    expect(szczegoly.disabled).toBe(true);
-    expect(within(mul).getByText('wkrótce')).toBeTruthy();
+    // F10: przejście do szczegółów z tą samą liczbą osób.
+    const szczegoly = within(mul).getByRole('link', { name: 'Zobacz szczegóły' });
+    expect(szczegoly.getAttribute('href')).toBe('/drink/mul?osoby=6');
+    expect(within(mul).queryByText('wkrótce')).toBeNull();
   });
 
   it('po zmianie z 6 osób na 1 „za mało” zmienia się w „✓”', async () => {

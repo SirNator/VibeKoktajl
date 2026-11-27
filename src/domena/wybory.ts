@@ -1,7 +1,7 @@
 // Wybory z ekranu okazji (karta F08): wartości, komunikaty i zapis w adresie ekranu
 // propozycji. Opisu okazji nie ma w adresie: zostaje tylko w pamięci karty przeglądarki
 // (docs/plan.md, U-10).
-import { EKRAN_PROPOZYCJI } from './dostep.ts';
+import { EKRAN_DRINKA, EKRAN_PROPOZYCJI } from './dostep.ts';
 
 export const MIN_OSOB = 1;
 export const MAKS_OSOB = 10;
@@ -90,6 +90,10 @@ export function oczyscKryteria(surowe: Partial<Record<keyof Kryteria, unknown>>)
     baza: klucz(surowe.baza),
   };
 }
+
+/** Adres szczegółów drinka: klucz przepisu i liczba osób (karta F10). */
+export const adresDrinka = (przepis: string, liczbaOsob: number) =>
+  `${EKRAN_DRINKA}/${przepis}?osoby=${liczbaOsob}`;
 
 /** Adres ekranu propozycji. Liczba osób jest w nim zawsze, opisu nie ma nigdy. */
 export function adresPropozycji({ okazja, osoby: liczba, smak, moc, baza }: Kryteria): string {

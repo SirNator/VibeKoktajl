@@ -2,6 +2,9 @@
 // a miniatura leży obok. Ścieżka zawiera tylko identyfikator produktu: kodu kreskowego
 // użytkownicy nie widzą (§6).
 
+/** Magazyn zdjęć w usłudze: odczyt publiczny, zapis tylko skryptem importu (N2). */
+export const KUBELEK_ZDJEC = 'zdjecia-produktow';
+
 export const ROZMIAR_MINIATURY = 160;
 export const ROZMIAR_WIDOKU = 480;
 

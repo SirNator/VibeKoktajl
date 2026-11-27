@@ -18,7 +18,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | zrobione (sprawdzone ręcznie w panelu) | „F04: Przepisy, okazje i zamienniki: import” |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | zrobione (sprawdzone ręcznie na komputerze) | „F08: Okazja i dobór propozycji” |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzone ręcznie na komputerze) | „F09: Propozycje z brakami i przeliczeniem” |
-| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | do zrobienia | — |
+| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (czeka na sprawdzenie ręczne) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | do zrobienia | — |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | do zrobienia | — |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** karta F10 (szczegóły drinka). F10 włącza przycisk „Zobacz szczegóły” w `komponenty/KartaDrinka.tsx` i krok „Drink” na pasku; nazwy składników i ich kolejność (według roli) daje `dane/dobor.ts`.
+**Teraz:** sprawdzenie ręczne F10 przez właściciela (README, „Sprawdzenie ręczne szczegółów drinka”), potem karta F12 (wybór drinka i lista zakupów). F12 włącza przycisk „Wybieram ten drink” w `komponenty/SzczegolyDrinka.tsx`; liczba osób przychodzi tam z adresu, a wybrana wersja produktów to ostatnia zakładka premium albo dyskont (przy otwartych „Zamiennikach” — ta sprzed nich).
+
+F10 zbudowana 27.11.2026, bez zmian w bazie (tabela `ustawienia_drinka` i jej reguły są od F00). `npm test` 681/681, w tym na bazie deweloperskiej zapis zakładki widziany w drugiej sesji (KA4) i odmowa dla drugiego konta (KA5). Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px, z obrazami drinków z plików treści), nie na prawdziwej usłudze i nie na telefonie. F10 sprawdza zbiorcza Faza C po F12 (DEC-20).
 
 F09 zbudowana 27.11.2026, bez zmian w bazie. `npm test` 608/608. Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px, z obrazami z plików treści), nie na prawdziwej usłudze i nie na telefonie. F09 sprawdza zbiorcza Faza C po F12 (DEC-20).
 
@@ -300,7 +302,7 @@ Dla każdej karty: co powstaje, decyzje techniczne ponad kartą, jak sprawdzić 
 
 **F09 · Propozycje (Średni).** Widok kart, reguły z sekcji 6; KA1–KA3, KA5 jednostkowe; KA4 ręcznie. Zbudowane 27.11.2026: teksty kart i linia kryteriów w `domena/karty.ts`, karta w `komponenty/KartaDrinka.tsx`, statusy jak w F08 (`domena/braki.ts`); `dane/dobor.ts` dokłada opisy, sposób podania, publiczne adresy obrazów (480 px) i nazwy rodzajów. KA6 też jednostkowo, a KA4 dodatkowo testem ekranu. Zachowania spoza karty: „Zobacz szczegóły” jest nieaktywny z dopiskiem „wkrótce” do F10 i ma wygląd przycisku drugorzędnego (DESIGN: jeden główny na ekran); bez obrazu albo gdy się nie wczyta — ikona kieliszka na ciemnym tle; karty są po dwie obok siebie, na telefonie po jednej; w linii kryteriów jest okazja wybrana albo rozpoznana z opisu, a zamiast treści opisu „opis własny” (jak w prototypie); znacznik „Podobne” jest biały; składniki na karcie stoją według roli (baza, kwaśny, słodki, dodatek, dekoracja), potem alfabetycznie, bo baza nie pamięta kolejności z pliku; „na 1 osobę”, „na 2 osoby”, „na 5 osób”. W testach F08 ekranu propozycji zmienił się sposób odczytu nazw (z kart), a oczekiwane wyniki zostały.
 
-**F10 · Szczegóły drinka (Średni).** Moduł `domena/skalowanie` i `domena/format`; trzy zakładki; zapis `wersja_produktow` bez blokowania interfejsu przy błędzie. KA1, KA3, KA6 jednostkowe; KA5 na bazie; KA4 przepływ z dwiema sesjami.
+**F10 · Szczegóły drinka (Średni).** Moduł `domena/skalowanie` i `domena/format`; trzy zakładki; zapis `wersja_produktow` bez blokowania interfejsu przy błędzie. KA1, KA3, KA6 jednostkowe; KA5 na bazie; KA4 przepływ z dwiema sesjami. Zbudowane 27.11.2026: ilości w `domena/skalowanie.ts` i `domena/format.ts`, banner, produkty i zamienniki w `domena/drink.ts`, ponawianie zapisu w `domena/zapis-wersji.ts`, odczyt i zapis w `dane/drink.ts`, widok w `komponenty/SzczegolyDrinka.tsx`; adresy `/drink/{klucz}?osoby=N` i `/drink` (ostatni drink). KA4 sprawdza test dwóch sesji na bazie (bez przeglądarki; Playwright po K2, sekcja 6). Po udanym zapisie ekran odświeża dane, bo inaczej przycisk „Wstecz” przywracał starą zakładkę. W testach F08 i F09 oczekiwany wynik zmieniony zgodnie z kartą: „Zobacz szczegóły” i krok „Drink” są linkami. Zachowania spoza karty: części owoców to „Ćwiartka” (0,25), „Połówka” (0,5) i „Pasek skórki” (0,1) z nazwą owocu i „× N” (bez „× 1”), inne ilości w sztukach — suma z „szt.”; banner wymienia składniki po jednym na rodzaj, z potrzebną ilością (bez niej przy sztukach i „do uzupełnienia”), a przy „za mało” też „masz ok.” (w dół do pełnych ml); „✓ masz” w zamiennikach oznacza samą obecność w barku; sieć sklepów jest tylko przy produkcie dyskontowym; bez liczby osób w adresie liczymy 1; krok „Drink” otwiera ostatnio oglądany drink (pamięć karty przeglądarki, czyszczona jak wybory) z liczbą osób z ostatniego doboru, a gdy nie było doboru — z liczbą osób z oglądanego drinka; bez oglądanego drinka „Nie wybrano drinka” z przyciskiem „Do propozycji”; „Wybieram ten drink” jest nieaktywny z dopiskiem „wkrótce” do F12; przy błędzie odczytu „Nie udało się wczytać drinka. Spróbuj ponownie” z przyciskiem „Odśwież”; przy ładowaniu „Wczytujemy drinka…”; produkt bez zdjęcia ma w miniaturze ikonę kieliszka (ostateczny wygląd przy F07); obraz drinka najwyżej 480 px szerokości.
 
 **F12 · Wybór i lista zakupów (Średni).** Zapis wyboru jako zamiana jedynego rekordu konta; lista z `domena/zakupy`; przycisk F16 nieaktywny (U-14). KA1–KA4 jednostkowe i bazowe; KA5 (N1).
 
@@ -345,6 +347,9 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - (F04) składniki przepisu nie mają w bazie kolejności, więc F10 nie pokaże ich w kolejności z pliku: porządek według roli przy wyświetlaniu albo nowe pole za zgodą właściciela;
 - (F04) obrazy drinków mają w bazie szerokość do 480 px (jak zdjęcia produktów); jeśli w F09 lub F10 będą nieostre na telefonie, większy rozmiar to zmiana importu i ponowne wgranie;
 - (weryfikacja K1, K1-Z4) zamiennik „bez alkoholu” syropu migdałowego (`tresci/rodzaje.yaml`) proponuje ekstrakt migdałowy, który może zawierać alkohol, a tekst o tym nie mówi — poprawić przed publikacją i wgrać importem (decyzja właściciela 27.11.2026).
+- (F10) w zakładce zamienników „✓ masz” sprawdza tylko obecność w barku (jak w karcie i prototypie), więc przy butelce, w której jest za mało, banner mówi „za mało”, a zamiennik „✓ masz”;
+- (F10) produkt oznaczony „wycofany” nadal jest polecany jako premium albo dyskontowy, jeśli rodzaj go wskazuje; sprawdzanie treści tego nie blokuje;
+- (F10) część owocu aplikacja nazywa według ilości („Ćwiartka”, „Połówka”, „Pasek skórki”), a opisy przepisów mówią czasem „plaster” albo „cząstka”; dokładne nazwy wymagałyby pola w treściach i bazie;
 
 ## 12. Wnioski
 Wnioski prowadzimy w `.trail/learnings/` (Trail-code). Poniższe wpisy pochodzą sprzed instalacji i zostają.

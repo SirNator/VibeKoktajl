@@ -415,12 +415,13 @@ describe('barek: ekran', () => {
       '1 · Barek',
       '2 · Okazja',
       '3 · Propozycje',
-      '4 · Drink (wkrótce)',
+      '4 · Drink',
     ]);
     expect(kroki.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/barek',
       '/okazja',
       '/propozycje',
+      '/drink',
     ]);
     expect(kroki.getByRole('link', { name: '1 · Barek' }).getAttribute('aria-current')).toBe('page');
   });

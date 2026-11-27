@@ -1,11 +1,11 @@
 'use client';
 
 // Karta drinka na ekranie propozycji (karta F09): obraz, opis, sposób podania, znaczniki
-// składników i podsumowanie braków na podaną liczbę osób.
-import { useState } from 'react';
+// składników, podsumowanie braków na podaną liczbę osób i przejście do szczegółów (F10).
+import Link from 'next/link';
 import type { Status } from '../domena/braki.ts';
 import { podsumowanie, znacznikSkladnika, type OpisDrinka } from '../domena/karty.ts';
-import { IkonaKieliszka } from './IkonaKieliszka.tsx';
+import { ObrazDrinka } from './ObrazDrinka.tsx';
 
 const KOLORY: Record<Status, string> = {
   mam: 'znacznik-ok',
@@ -13,38 +13,13 @@ const KOLORY: Record<Status, string> = {
   brakuje: 'znacznik-uwaga',
 };
 
-// Bez obrazu (albo gdy się nie wczyta) pokazujemy grafikę zastępczą w tych samych proporcjach.
-function ObrazDrinka({ adres }: { adres: string | null }) {
-  const [nieWczytany, setNieWczytany] = useState(false);
-  if (!adres || nieWczytany) {
-    return (
-      <div className="obraz-drinka obraz-zastepczy">
-        <IkonaKieliszka />
-      </div>
-    );
-  }
-  return (
-    // Plik ma już rozmiar przygotowany przy imporcie, więc nie przetwarzamy go drugi raz.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className="obraz-drinka"
-      src={adres}
-      // Obraz powtarza nazwę drinka, która stoi pod nim.
-      alt=""
-      width={480}
-      height={360}
-      loading="lazy"
-      onError={() => setNieWczytany(true)}
-    />
-  );
-}
-
 export function KartaDrinka({
   nazwa,
   drink,
   skladniki,
   podobny,
   liczbaOsob,
+  adres,
 }: {
   nazwa: string;
   drink: OpisDrinka;
@@ -52,12 +27,14 @@ export function KartaDrinka({
   skladniki: { rodzaj: string; nazwa: string; status: Status }[];
   podobny: boolean;
   liczbaOsob: number;
+  /** Ekran szczegółów tego drinka. */
+  adres: string;
 }) {
   const braki = skladniki.filter((s) => s.status !== 'mam').length;
 
   return (
     <li className="karta karta-drinka">
-      <ObrazDrinka key={drink.obraz} adres={drink.obraz} />
+      <ObrazDrinka adres={drink.obraz} />
       {podobny && <p className="znacznik znacznik-podobne">Podobne</p>}
       <h2>{nazwa}</h2>
       <p>{drink.opis}</p>
@@ -75,12 +52,10 @@ export function KartaDrinka({
       <p className={`podsumowanie ${braki ? 'podsumowanie-braki' : 'podsumowanie-komplet'}`}>
         {podsumowanie(braki, liczbaOsob)}
       </p>
-      {/* Ekran drinka buduje F10; do tego czasu przycisk jest nieaktywny. */}
       <div className="szczegoly-drinka">
-        <button type="button" className="przycisk-drugorzedny" disabled>
+        <Link className="przycisk-drugorzedny" href={adres}>
           Zobacz szczegóły
-        </button>
-        <span className="znacznik">wkrótce</span>
+        </Link>
       </div>
     </li>
   );

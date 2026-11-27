@@ -34,6 +34,12 @@ export const ML_NA_JEDNOSTKE: Partial<Record<JednostkaSkladnika, number>> = {
 // Zapas na błąd zapisu liczb zmiennoprzecinkowych.
 const TOLERANCJA = 1e-9;
 
+/** Ile mililitrów danego rodzaju jest w barku: suma pojemności × stan. */
+export const dostepneMl = (zapasy: Zapas[], rodzaj: string) =>
+  zapasy
+    .filter((z) => z.rodzaj === rodzaj)
+    .reduce((suma, z) => suma + ((z.pojemnoscMl ?? 0) * (z.stan ?? 0)) / 100, 0);
+
 /** Stan każdego rodzaju składnika, którego wymaga przepis. */
 export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: number): Map<string, Status> {
   const wynik = new Map<string, Status>();
@@ -52,8 +58,7 @@ export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: n
     const potrzeba = skladniki
       .filter((s) => s.rodzaj === rodzaj)
       .reduce((suma, s) => suma + (s.ilosc ?? 0) * (ML_NA_JEDNOSTKE[s.jednostka] ?? 0) * osoby, 0);
-    const dostepne = pozycje.reduce((suma, z) => suma + ((z.pojemnoscMl ?? 0) * (z.stan ?? 0)) / 100, 0);
-    wynik.set(rodzaj, potrzeba > dostepne + TOLERANCJA ? 'za_malo' : 'mam');
+    wynik.set(rodzaj, potrzeba > dostepneMl(pozycje, rodzaj) + TOLERANCJA ? 'za_malo' : 'mam');
   }
   return wynik;
 }

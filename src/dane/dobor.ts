@@ -11,8 +11,8 @@ export type OdczytDoboru = { ok: true; dane: DanePropozycji } | { ok: false };
 const PRZEPISY = `klucz, nazwa, opis, sposob_podania, zdjecie, profile_smaku, moc, popularny,
   skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow ( klucz, nazwa ) ),
   przepisy_okazje ( okazje ( klucz ) )`;
-// Baza nie pamięta kolejności składników z pliku, więc układamy je według roli, potem nazwy.
 const ROLE = ['baza', 'kwasny', 'slodki', 'dodatek', 'dekoracja'] as const;
+export type Rola = (typeof ROLE)[number];
 // Produkt wiążą z rodzajami trzy klucze obce, więc trzeba wskazać właściwy.
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
   produkty ( rodzaje_skladnikow!produkty_rodzaj_id_fkey ( klucz, nazwa, alkohol ) )`;
@@ -36,15 +36,19 @@ interface WierszPrzepisu {
   skladniki_przepisu: {
     ilosc: number | null;
     jednostka: JednostkaSkladnika;
-    rola: (typeof ROLE)[number];
+    rola: Rola;
     rodzaje_skladnikow: { klucz: string; nazwa: string };
   }[];
   przepisy_okazje: { okazje: { klucz: string } }[];
 }
 
-type WierszSkladnika = WierszPrzepisu['skladniki_przepisu'][number];
+interface DoUlozenia {
+  rola: Rola;
+  rodzaje_skladnikow: { nazwa: string };
+}
 
-const wKolejnosci = (a: WierszSkladnika, b: WierszSkladnika) =>
+/** Baza nie pamięta kolejności składników z pliku, więc układamy je według roli, potem nazwy. */
+export const wKolejnosci = (a: DoUlozenia, b: DoUlozenia) =>
   ROLE.indexOf(a.rola) - ROLE.indexOf(b.rola) ||
   a.rodzaje_skladnikow.nazwa.localeCompare(b.rodzaje_skladnikow.nazwa, 'pl');
 

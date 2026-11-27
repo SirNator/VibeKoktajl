@@ -23,10 +23,12 @@ const ZNACZNIKI: Record<Status, string> = { mam: '✓', za_malo: 'za mało:', br
 
 export const znacznikSkladnika = (status: Status, nazwa: string) => `${ZNACZNIKI[status]} ${nazwa}`;
 
+// „Na 1 osobę”: po „na” stoi biernik.
+export const naOsoby = (liczba: number) => `na ${forma(liczba, 'osobę', 'osoby', 'osób')}`;
+
 /** Zdanie pod znacznikami: ile rodzajów składników trzeba dokupić. */
 export function podsumowanie(braki: number, liczbaOsob: number): string {
-  // „Na 1 osobę”: po „na” stoi biernik.
-  const naIle = `na ${forma(liczbaOsob, 'osobę', 'osoby', 'osób')}`;
+  const naIle = naOsoby(liczbaOsob);
   return braki === 0
     ? `Masz wszystko ${naIle}`
     : `Do dokupienia ${naIle}: ${forma(braki, 'składnik', 'składniki', 'składników')}`;

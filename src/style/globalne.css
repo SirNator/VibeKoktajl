@@ -587,12 +587,6 @@ a.przycisk-drugorzedny {
   list-style: none;
 }
 
-/* Krok, którego ekran jeszcze powstaje. */
-.zakladka-wkrotce {
-  opacity: 0.5;
-  cursor: default;
-}
-
 /* Ekrany okazji (E4) i propozycji (E5). */
 .dobor,
 .formularz-okazji {
@@ -819,6 +813,106 @@ a.przycisk-drugorzedny {
   margin-top: auto;
 }
 
-.szczegoly-drinka button {
+.szczegoly-drinka a {
   width: 100%;
+}
+
+/* Szczegóły drinka (E6). */
+.drink h1 {
+  overflow-wrap: anywhere;
+}
+
+/* Plik ma 480 px szerokości, więc nie powiększamy go ponad to. */
+.drink .obraz-drinka {
+  align-self: center;
+  max-width: 480px;
+}
+
+.banner-brakow p {
+  color: var(--text);
+}
+
+.strona .banner-brakow ul {
+  margin-top: var(--odstep-2);
+}
+
+.wyroznienie {
+  color: var(--text);
+}
+
+.strona .karta.karta-szeroka {
+  align-items: stretch;
+  gap: var(--odstep-4);
+  overflow-wrap: anywhere;
+}
+
+.strona ul.lista-skladnikow,
+.strona ul.lista-zamiennikow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-skladnikow li + li,
+.lista-zamiennikow li + li {
+  border-top: 1px solid var(--border);
+}
+
+.skladnik {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--odstep-4);
+  padding: var(--odstep-3) 0;
+}
+
+/* Całe zdjęcie produktu w kwadracie, bez przycinania butelki. */
+.miniatura {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: var(--surface2);
+  border-radius: var(--promien);
+}
+
+.miniatura.obraz-zastepczy {
+  display: flex;
+}
+
+.miniatura svg {
+  width: 32px;
+  height: 38px;
+}
+
+.skladnik-siec {
+  color: var(--body);
+}
+
+.lista-zamiennikow li {
+  padding: var(--odstep-3) 0;
+}
+
+.zamiennik {
+  font-size: var(--rozmiar-tekst-maly);
+}
+
+.zamiennik span {
+  color: var(--muted);
+}
+
+.kroki-przepisu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-2);
+  margin: 0;
+  padding-left: var(--odstep-5);
+}
+
+.wybor-drinka {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--odstep-2);
+  text-align: center;
 }

@@ -9,7 +9,7 @@ import { statusyRodzajow } from '../domena/braki.ts';
 import { EKRAN_OKAZJI } from '../domena/dostep.ts';
 import { aktualneKryteria, brakKryteriow, dobierz } from '../domena/dobor.ts';
 import { liniaKryteriow, type DanePropozycji } from '../domena/karty.ts';
-import { KOMUNIKATY_OKAZJI, oczyscKryteria, type Kryteria } from '../domena/wybory.ts';
+import { KOMUNIKATY_OKAZJI, adresDrinka, oczyscKryteria, type Kryteria } from '../domena/wybory.ts';
 import { KartaDrinka } from './KartaDrinka.tsx';
 import { usePamiec } from './pamiecWyborow.ts';
 
@@ -69,6 +69,7 @@ export function ListaPropozycji({ parametry, dane }: { parametry: Parametry; dan
               )}
               podobny={podobny}
               liczbaOsob={kryteria.osoby}
+              adres={adresDrinka(przepis.klucz, kryteria.osoby)}
             />
           ))}
         </ol>

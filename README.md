@@ -22,7 +22,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 poprawione przy F08 |
 | F08 | Okazja i dobór propozycji | MVP-1 | zrobione | testy 578/578, w tym odczyt do doboru i dwa konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze kroki 2–11 (nie na telefonie); Faza C zbiorcza po F12 |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | zrobione | testy 608/608, w tym odczyt danych kart i obraz z magazynu na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze „za mało” i „✓” po zmianie liczby osób oraz kolejność 5 kart (nie na telefonie); Faza C zbiorcza po F12 |
-| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | do zrobienia | — |
+| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | zrobione | testy 681/681, w tym zapis zakładki widziany w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); jeszcze nie sprawdzony ręcznie przez właściciela; Faza C zbiorcza po F12 |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | do zrobienia | — |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | do zrobienia | — |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | do zrobienia | — |
@@ -39,12 +39,12 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
-- Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
+- Zdjęcie ma 31 z 87 produktów; pozostałe mają na ekranie drinka prostą grafikę z kieliszkiem (ostateczny wygląd powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
-- Z karty drinka nie da się jeszcze otworzyć szczegółów (przycisk „Zobacz szczegóły” zadziała po F10).
 - Produkty liczone w sztukach (np. cukier, limonka) aplikacja sprawdza tylko na obecność w barku: nie pokazuje przy nich „za mało”.
 - Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
-- „Szczegóły” produktu, krok „Drink” i „Dopasowanie do jedzenia” jeszcze nie działają.
+- „Szczegóły” produktu, „Wybieram ten drink” i „Dopasowanie do jedzenia” jeszcze nie działają.
+- Ilości na ekranie drinka są dokładnie z przepisu: suwaków smaku i mocy jeszcze nie ma.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -226,12 +226,27 @@ npm run start
 1. Uruchom `npm run dev` (jeśli już działa, odśwież stronę), zaloguj się jako `tester_a` i przejdź do barku. Dodaj „Inne” → „Fever-Tree Ginger Beer” → „330 ml” (jeśli jest wyszarzony, już go masz; ma mieć 330 ml i 100% — w razie czego usuń go „✕” i dodaj od nowa).
 2. Przejdź do okazji, wybierz „Wieczór filmowy” (opis pusty, bez smaku, mocy i bazy), ustaw 6 osób i pokaż propozycje. Na kartach „Moscow Mule” i „Dark ’n’ Stormy” widzisz żółte „za mało: Piwo imbirowe”. Pod nagłówkiem jest linia „Kryteria: Wieczór filmowy · 6 osób”.
 3. Kliknij „← Zmień okazję”, ustaw 1 osobę i pokaż propozycje — na tych kartach jest zielone „✓ Piwo imbirowe”.
-4. Obejrzyj dowolną kartę: obraz, nazwa, opis, „Podanie: …”, znaczniki składników („✓”, „za mało:”, „brakuje:”), zdanie „Do dokupienia na 1 osobę: …” (albo „Masz wszystko na 1 osobę”) i wyszarzony przycisk „Zobacz szczegóły” z dopiskiem „wkrótce”.
+4. Obejrzyj dowolną kartę: obraz, nazwa, opis, „Podanie: …”, znaczniki składników („✓”, „za mało:”, „brakuje:”), zdanie „Do dokupienia na 1 osobę: …” (albo „Masz wszystko na 1 osobę”) i przycisk „Zobacz szczegóły”.
 5. Wybierz „Randka”, smak „Orzeźwiający” i moc „Lekki” (opis pusty) — widzisz 5 kart: najpierw Bellini i Rossini, na końcu 3 ze znacznikiem „Podobne”.
 6. W barku dodaj „Inne” → „Cukier” → ilość 1. Dla okazji „Letni wieczór” i 6 osób karta „Mojito” ma „✓ Cukier”. Usuń cukier i pokaż propozycje jeszcze raz — „brakuje: Cukier”.
 7. Otwórz nową kartę przeglądarki i wejdź na http://localhost:3000/propozycje — widzisz „Nie wybrano jeszcze okazji” z przyciskiem „Wybierz okazję”.
 8. W wąskim oknie przeglądarki (albo na telefonie) karty stoją jedna pod drugą i nic nie trzeba przewijać w bok.
 9. Dodane do barku produkty możesz usunąć „✕”.
+
+**Sprawdzenie ręczne szczegółów drinka (F10):**
+
+1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę) i zaloguj się jako `tester_a`. Przejdź do okazji, wybierz „Urodziny”, ustaw 6 osób, pokaż propozycje i na dowolnej karcie kliknij „Zobacz szczegóły”. Widzisz obraz, nazwę, opis, banner z brakami, „Składniki na 6 drinków”, „Przygotowanie” i wyszarzony przycisk „Wybieram ten drink” z dopiskiem „wkrótce”.
+2. Wejdź na http://localhost:3000/drink/cuba-libre?osoby=6 i kliknij „Produkty Premium”: „Rum biały · 300 ml” (Bacardí Carta Blanca), „Sok z limonki · 60 ml”, „Cola · 720 ml”, „Ćwiartka limonki × 6”.
+3. Kliknij „Produkty Dyskontowe”: te same ilości, przy białym rumie „James Cook Rum biały” i „Lidl”, a przy soku z limonki „Brak tańszego odpowiednika” i produkt z zakładki premium.
+4. Kliknij „Zamienniki Produktów”: przy składnikach „✓ masz” albo „brakuje” (rum biały i limonka są w barku), alternatywy z alkoholem i bez, a na dole „Cały drink bez alkoholu”.
+5. W adresie zmień 6 na 10 — w obu zakładkach z produktami cola ma „1,2 l”.
+6. Wejdź na http://localhost:3000/drink/old-fashioned?osoby=4 — widzisz „4 łyżeczki” i „80 kropli”.
+7. Zapis zakładki: przy Cuba Libre zostaw „Produkty Dyskontowe”, kliknij „Konto” → „Wyloguj się”, zaloguj się znów i wejdź na ten sam adres — drink jest na „Produkty Dyskontowe”. Najlepiej zrób to na telefonie (jak w kroku 4 sprawdzenia konta: `npm.cmd run build`, `npm.cmd run start`, adres z linii „Network” z dopiskiem `/drink/cuba-libre`). Drink, w którym zakładki nie były zmieniane, zaczyna od „Produkty Premium”.
+8. Na komputerze po zmianie zakładki kliknij „← Wróć do propozycji”, a potem „Wstecz” w przeglądarce — zakładka zostaje ta sama.
+9. Błąd zapisu: na ekranie drinka w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i zmień zakładkę — zmienia się bez komunikatu. Wyłącz „Offline”, kliknij dowolną inną zakładkę i odśwież stronę — otwiera się ostatnio wybrana zakładka z produktami.
+10. „zmień liczbę osób” prowadzi do okazji. Z barku kliknij na pasku „4 · Drink” — wraca ostatnio oglądany drink.
+11. Wejdź na http://localhost:3000/drink/nie-ma-takiego — „Nie znaleziono drinka” i przycisk „Wróć do propozycji”.
+12. W wąskim oknie przeglądarki (albo na telefonie) nic nie trzeba przewijać w bok.
 
 **Testy:**
 

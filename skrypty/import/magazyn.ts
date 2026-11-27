@@ -2,7 +2,7 @@
 // Właściwy zapis jest w magazyn-supabase.ts, a testy lokalne używają atrapy w pamięci.
 import type { PolaProduktu, PolaRodzaju, StanKatalogu } from '../../src/domena/import-katalogu.ts';
 
-export const KUBELEK_ZDJEC = 'zdjecia-produktow';
+export { KUBELEK_ZDJEC } from '../../src/domena/zdjecia-produktow.ts';
 
 export type ZmianaRodzaju = Partial<
   PolaRodzaju & { produkt_premium_id: string | null; produkt_dyskont_id: string | null }
