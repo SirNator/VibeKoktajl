@@ -94,4 +94,14 @@ describe('F16: zapis odjęcia', () => {
   ])('%s', async (_opis, odpowiedz, blad, odswiez) => {
     expect(await odejmijZBarku(usluga(odpowiedz).klient, 'chwila', [ZMIANA])).toEqual({ ok: false, blad, odswiez });
   });
+
+  it('F16-Z1: nieoczekiwany wyjątek to błąd, nie sukces', async () => {
+    const klient = {
+      rpc: async () => {
+        throw new Error('próba');
+      },
+    } as unknown as SupabaseClient;
+
+    expect(await odejmijZBarku(klient, 'chwila', [ZMIANA])).toEqual({ ok: false, blad: BLAD, odswiez: false });
+  });
 });

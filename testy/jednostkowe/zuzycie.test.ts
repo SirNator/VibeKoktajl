@@ -71,6 +71,18 @@ describe('produkty w ml', () => {
     expect(plan([skladnik('rum', 700, 'ml')], [butelka('rum', 700)], 1).zmiany[0].po).toBe(0);
   });
 
+  it('F16-Z1: gdy zostaje 1%, podsumowanie nie mówi o zniknięciu', () => {
+    const { zmiany } = plan([skladnik('rum', 698, 'ml')], [butelka('rum', 700)], 1);
+
+    expect(zmiany.map(opisZmiany)).toEqual(['Rum biały: −698 ml (stan 100% → 1%)']);
+  });
+
+  it('F16-Z1: połówkę procentu zaokrągla w górę', () => {
+    // 37% z 200 ml to 74 ml; po 45 ml zostaje 29 ml, czyli 14,5% (w liczbach
+    // zmiennoprzecinkowych odrobinę mniej).
+    expect(plan([skladnik('rum', 45, 'ml')], [butelka('rum', 200, 37)], 1).zmiany[0].po).toBe(15);
+  });
+
   it('dokładnie tyle, ile jest, opróżnia pozycję także przy ułamkowym stanie', () => {
     // 33% z 700 ml to 231 ml (w liczbach zmiennoprzecinkowych odrobinę więcej).
     expect(plan([skladnik('rum', 38.5, 'ml')], [butelka('rum', 700, 33)], 6).zmiany[0].po).toBe(0);
@@ -97,6 +109,15 @@ describe('produkty w ml', () => {
     const duza = butelka('rum', 700, 30);
 
     expect(plan([skladnik('rum', 10, 'ml')], [mala, duza], 1).zmiany.map((z) => z.pozycja)).toEqual([duza.id]);
+  });
+
+  it('F16-Z1: przy równym stanie najpierw mniejsza butelka, choć dodana później', () => {
+    const wieksza = butelka('rum', 700, 50);
+    const mniejsza = butelka('rum', 500, 50, { dodano: '2026-11-02T10:00:00Z' });
+
+    expect(plan([skladnik('rum', 10, 'ml')], [wieksza, mniejsza], 1).zmiany.map((z) => z.pozycja)).toEqual([
+      mniejsza.id,
+    ]);
   });
 
   it('przy równym stanie i pojemności najpierw starsza pozycja', () => {
@@ -161,6 +182,13 @@ describe('produkty na sztuki', () => {
     expect(plan(skladniki, [sztuki('limonka', 6)], 3).zmiany[0].po).toBe(4);
     // 10 razy 0,1 to w liczbach zmiennoprzecinkowych prawie 1: nadal jedna sztuka.
     expect(plan([skladnik('limonka', 0.1, 'szt')], [sztuki('limonka', 6)], 10).zmiany[0].po).toBe(5);
+  });
+
+  it('F16-Z1: błąd zapisu liczb nie dokłada całej sztuki', () => {
+    // (0,1 + 0,2 + 0,2) × 6 to w liczbach zmiennoprzecinkowych odrobinę więcej niż 3.
+    const skladniki = [0.1, 0.2, 0.2].map((ilosc) => skladnik('limonka', ilosc, 'szt'));
+
+    expect(plan(skladniki, [sztuki('limonka', 6)], 6).zmiany[0].po).toBe(3);
   });
 
   it('F16-KA9: cukier w łyżeczkach i kawa w ml nie ubywają z opakowań (DEC-24)', () => {

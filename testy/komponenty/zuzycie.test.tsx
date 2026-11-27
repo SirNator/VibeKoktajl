@@ -312,6 +312,99 @@ describe('„Odejmij”', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByText('Zaktualizowano barek')).toBeTruthy();
   });
+
+  it('F16-Z1: „Anuluj” po błędzie usuwa też komunikat', async () => {
+    vi.mocked(odejmijZBarku).mockResolvedValue({ ok: false, blad: BRAK_SIECI, odswiez: false });
+    await przygotuj();
+    await kliknij('Odejmij');
+
+    await kliknij('Anuluj');
+
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('F16-Z1: gdy świeże dane mówią „odjęto”, otwarte podsumowanie i błąd znikają', async () => {
+    vi.mocked(odejmijZBarku).mockResolvedValue({ ok: false, blad: BRAK_SIECI, odswiez: false });
+    const widok = await przygotuj();
+    await kliknij('Odejmij');
+
+    await act(async () => {
+      widok.rerender(<ListaZakupow wybor={{ ...WYBOR, odjetoZBarku: true }} imie="Ania" />);
+    });
+
+    expect(podsumowanie()).toEqual([]);
+    expect(brakPrzycisku('Odejmij')).toBe(true);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(przycisk('Odjęto z barku ✓').disabled).toBe(true);
+  });
+});
+
+describe('w czasie odczytu i po błędzie', () => {
+  // `fireEvent.click` nie przenosi zaznaczenia, więc na początku jest ono „na stronie” — tak
+  // jak w przeglądarce po wyłączeniu klikniętego przycisku.
+  const zaznaczone = () => document.activeElement;
+
+  it('F16-Z1: w czasie odczytu przycisk jest nieaktywny', async () => {
+    const odczytanie = wstrzymana<OdczytDoOdjecia>();
+    vi.mocked(odczytajDoOdjecia).mockReturnValue(odczytanie.obietnica);
+    await pokaz();
+
+    await kliknij(PRZYGOTOWALEM);
+
+    expect(przycisk(PRZYGOTOWALEM).disabled).toBe(true);
+    await act(async () => odczytanie.zakoncz(odczyt([RUM])));
+  });
+
+  it('F16-Z2: po błędzie odczytu zaznaczenie wraca na przycisk', async () => {
+    const odczytanie = wstrzymana<OdczytDoOdjecia>();
+    vi.mocked(odczytajDoOdjecia).mockReturnValue(odczytanie.obietnica);
+    await pokaz();
+    await kliknij(PRZYGOTOWALEM);
+
+    await act(async () => odczytanie.zakoncz({ ok: false, blad: BRAK_SIECI }));
+
+    expect(zaznaczone()).toBe(przycisk(PRZYGOTOWALEM));
+  });
+
+  it('F16-Z2: gdy na innym urządzeniu wybrano inny drink, zaznaczenie wraca na przycisk', async () => {
+    vi.mocked(odczytajDoOdjecia).mockResolvedValue(odczyt([RUM], false, '2026-11-27T19:00:00+00:00'));
+    await pokaz();
+
+    await kliknij(PRZYGOTOWALEM);
+
+    expect(zaznaczone()).toBe(przycisk(PRZYGOTOWALEM));
+  });
+
+  it.each([
+    ['odmowie usługi', { ok: false, blad: BLAD, odswiez: true } as const, PRZYGOTOWALEM],
+    ['braku sieci', { ok: false, blad: BRAK_SIECI, odswiez: false } as const, 'Odejmij'],
+  ])('F16-Z2: po %s przy „Odejmij” zaznaczenie wraca na przycisk', async (_opis, wynik, cel) => {
+    const zapis = wstrzymana<Odjecie>();
+    vi.mocked(odejmijZBarku).mockReturnValue(zapis.obietnica);
+    await pokaz();
+    await kliknij(PRZYGOTOWALEM);
+    await kliknij('Odejmij');
+    // Przeglądarka zdejmuje zaznaczenie z przycisku wyłączonego na czas zapisu.
+    (zaznaczone() as HTMLElement).blur();
+    expect(zaznaczone()).toBe(document.body);
+
+    await act(async () => zapis.zakoncz(wynik));
+
+    expect(zaznaczone()).toBe(przycisk(cel));
+  });
+
+  it('F16-Z2: nie zabiera zaznaczenia, jeśli w czasie czekania przeszło gdzie indziej', async () => {
+    const odczytanie = wstrzymana<OdczytDoOdjecia>();
+    vi.mocked(odczytajDoOdjecia).mockReturnValue(odczytanie.obietnica);
+    await pokaz();
+    await kliknij(PRZYGOTOWALEM);
+    const doBarku = screen.getByRole('link', { name: 'Do barku' });
+    doBarku.focus();
+
+    await act(async () => odczytanie.zakoncz({ ok: false, blad: BRAK_SIECI }));
+
+    expect(zaznaczone()).toBe(doBarku);
+  });
 });
 
 describe('przed załadowaniem skryptu', () => {

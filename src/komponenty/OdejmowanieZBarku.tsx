@@ -31,19 +31,29 @@ export function OdejmowanieZBarku({
   const plan = !odjeto && podsumowanie?.data === wybor.data ? podsumowanie : null;
   const naglowek = useRef<HTMLHeadingElement>(null);
   const przycisk = useRef<HTMLButtonElement>(null);
-  const wrocNaPrzycisk = useRef(false);
+  const przyciskOdejmij = useRef<HTMLButtonElement>(null);
+  // Przycisk, na który ma wrócić zaznaczenie, gdy znów da się go kliknąć.
+  const wrocNa = useRef<typeof przycisk | null>(null);
 
-  // Klawiatura i czytnik ekranu przechodzą na podsumowanie, które zastąpiło przycisk,
-  // a po „Anuluj” wracają na przycisk.
+  // Klawiatura i czytnik ekranu przechodzą na podsumowanie, które zastąpiło przycisk.
   useEffect(() => {
     if (podsumowanie) naglowek.current?.focus();
-    else if (wrocNaPrzycisk.current) przycisk.current?.focus();
-    wrocNaPrzycisk.current = false;
   }, [podsumowanie]);
 
+  // Po „Anuluj” i po błędzie zaznaczenie wraca na przycisk: wyłączony albo usunięty przycisk
+  // je traci. Nie zabieramy go, jeśli w czasie czekania przeszło gdzie indziej.
+  useEffect(() => {
+    const cel = wrocNa.current?.current;
+    if (trwa || !cel) return;
+    wrocNa.current = null;
+    if (document.activeElement === document.body) cel.focus();
+  }, [trwa, podsumowanie, blad]);
+
   /** Pokazuje błąd; gdy barek albo wybór mogły się zmienić, zamyka podsumowanie i odświeża. */
-  function niepowodzenie(tekst: string, odswiez: boolean) {
+  function niepowodzenie(tekst: string, odswiez: boolean, cel = przycisk) {
     ustawBlad(tekst);
+    // Gdy podsumowanie się zamyka, zostaje tylko pierwszy przycisk.
+    wrocNa.current = odswiez ? przycisk : cel;
     if (odswiez) {
       ustawPodsumowanie(null);
       router.refresh();
@@ -83,7 +93,7 @@ export function OdejmowanieZBarku({
     wykonaj(async () => {
       const zapis = await odejmijZBarku(klientPrzegladarki(), data, zmiany);
       if (zapis.ok) zakonczone();
-      else niepowodzenie(zapis.blad, zapis.odswiez);
+      else niepowodzenie(zapis.blad, zapis.odswiez, przyciskOdejmij);
     });
 
   return (
@@ -110,7 +120,13 @@ export function OdejmowanieZBarku({
           )}
           <div className="przyciski">
             {plan.zmiany.length > 0 && (
-              <button type="button" className="przycisk-glowny" disabled={trwa} onClick={() => odejmij(plan)}>
+              <button
+                ref={przyciskOdejmij}
+                type="button"
+                className="przycisk-glowny"
+                disabled={trwa}
+                onClick={() => odejmij(plan)}
+              >
                 {KOMUNIKATY_ZUZYCIA.odejmij}
               </button>
             )}
@@ -119,7 +135,7 @@ export function OdejmowanieZBarku({
               className="przycisk-drugorzedny"
               disabled={trwa}
               onClick={() => {
-                wrocNaPrzycisk.current = true;
+                wrocNa.current = przycisk;
                 ustawPodsumowanie(null);
                 ustawBlad(null);
               }}

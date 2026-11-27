@@ -29,9 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F16 (README) i decyzja właściciela o znaleziskach F16-Z1 (luki w testach) i F16-Z2 (klawiatura po błędzie) oraz o nowym wniosku w miejsce nieaktualnego z F06 (F16-I7). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F11 (przed nią decyzja PA-7).
+**Teraz:** sprawdzenie ręczne F16 (README) i decyzja właściciela o nowym wniosku w miejsce nieaktualnego z F06 (F16-I7). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F11 (przed nią decyzja PA-7).
 
-Faza C dla F16 27.11.2026: WARNING (`docs/weryfikacja/F16.md`) — KA1–KA9 spełnione, N1–N5 prawdziwe, `npm test` 820/820, 90 prób na bazie deweloperskiej bez niezgodności, kod i treści bez zmian; 2 drobne znaleziska, żadne nie blokuje F11. Nie sprawdzono m.in. telefonu ani klikania na prawdziwej usłudze.
+Faza C dla F16 27.11.2026: WARNING (`docs/weryfikacja/F16.md`) — KA1–KA9 spełnione, N1–N5 prawdziwe, `npm test` 820/820, 90 prób na bazie deweloperskiej bez niezgodności, kod i treści bez zmian; 2 drobne znaleziska, żadne nie blokuje F11. Nie sprawdzono m.in. telefonu ani klikania na prawdziwej usłudze. Po raporcie właściciel zdecydował poprawić je od razu i 27.11.2026 poprawiono F16-Z2 (zaznaczenie wraca na przycisk po błędzie) oraz F16-Z1 poza przypadkiem butelek i sztuk naraz (F16-I6); `npm test` 833/833, bez zmian w bazie i bez zmiany oczekiwanych wyników; to nie była ponowna weryfikacja.
 
 F16 zbudowana 27.11.2026 razem z poprawkami K2-Z3 i K2-Z4. Decyzje właściciela przed budową: PA-18, PA-19 i PA-20 (sekcja 13.1). Właściciel wysłał migrację `20261127180000_odejmowanie_z_barku.sql` na projekt deweloperski; `npm test` 820/820, w tym na bazie deweloperskiej dwa równoczesne wywołania (KA4), błąd w połowie zapisu (KA5) i próby z drugiego konta (KA6). Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px), nie na prawdziwej usłudze i nie na telefonie.
 
