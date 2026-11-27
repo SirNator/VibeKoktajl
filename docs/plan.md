@@ -14,7 +14,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F02 | Powitanie i imię w profilu | MVP-1 | Wysoki | K1 / 3 | F01 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F02: Powitanie i imię w profilu” |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING, Z1–Z5 poprawione; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F05: Barek: przegląd i usuwanie” |
-| F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | zbudowane; czeka na sprawdzenie ręczne | „F06: Dodawanie produktu do barku” |
+| F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | zrobione (sprawdzone ręcznie; Faza C zbiorcza K1 przed nami) | „F06: Dodawanie produktu do barku” |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | do zrobienia | — |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F06 z właścicielem (odłożone decyzją właściciela 26.11.2026 na następny dzień): kroki w README, „Sprawdzenie ręczne dodawania (F06)”, razem z barkiem z 5 produktami w 3 kategoriach (F05-Z5). Po nim status F06 „zrobione” i zbiorcza Faza C dla K1 (F06 i F15). Następna karta po niej: F04. Wynik próby: `npm test` 430/430.
+**Teraz:** zbiorcza Faza C dla K1 (F06 i F15) w osobnej sesji, potem F04.
+
+27.11.2026 właściciel sprawdził F06 ręcznie na komputerze, na prawdziwej usłudze deweloperskiej, na koncie `tester_a`: dodanie produktu i jego obecność po odświeżeniu; komunikat po usunięciu sam znika; „Dodaj produkt” bez wyboru pokazuje komunikat; ciemny rum 1 l ze znacznikiem „nowy”; posiadany rum wyszarzony; 6 limonek bez paska i wino — barek z 5 produktami w 3 kategoriach (domyka część ręczną F05-KA1, czyli F05-Z5); dodawanie bez sieci pokazuje komunikat o połączeniu, a wybór zostaje — bez uwag. Na telefonie dodawanie nie było sprawdzane.
 
 F06 zbudowana 26.11.2026. Decyzje właściciela przed budową: pojemności „inne” z listy 200, 250, 330, 500, 1000, 1500 ml (PA-8, specyfikacja v9); produktów wycofanych nie ma na liście dodawania, a baza odrzuca ich dodanie. Właściciel wysłał migrację `20261126220000_dodawanie_do_barku.sql` na projekt deweloperski i wylogował narzędzie Supabase. Poprawione F05-Z1…Z4. Ekran sprawdzony w przeglądarce na udawanej usłudze (szerokość panelu i 320 px), nie na prawdziwej usłudze i nie na telefonie. Przy F07 uwzględnić drugą część F03-Z7 (adres wymienionego zdjęcia się nie zmienia), a przy F16 uwagę w sekcji 10.
 
