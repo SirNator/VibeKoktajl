@@ -31,8 +31,16 @@ const produkt = (nazwa: string, marka: string, siec: string | null = null): Prod
   marka,
   siec,
   miniatura: `https://usluga.invalid/${marka}.webp`,
+  pojemnoscStandardowa: 700,
 });
-const LIMONKA = { nazwa: 'Limonka', marka: 'bez marki', siec: 'dowolny sklep', miniatura: null };
+const bezMarki = (nazwa: string): ProduktPolecany => ({
+  nazwa,
+  marka: 'bez marki',
+  siec: 'dowolny sklep',
+  miniatura: null,
+  pojemnoscStandardowa: 0,
+});
+const LIMONKA = bezMarki('Limonka');
 
 const DRINK: DaneDrinka = {
   id: 'id-przepisu',
@@ -51,6 +59,7 @@ const DRINK: DaneDrinka = {
   rodzaje: {
     'rum-bialy': {
       nazwa: 'Biały rum',
+      jednostka: 'ml',
       premium: produkt('Carta Droga', 'Wytwórnia'),
       dyskont: produkt('Rum Tani', 'Marka Sklepu', 'Sklep Testowy'),
       zamiennikAlkoholowy: 'Cachaça w tej samej ilości.',
@@ -58,6 +67,7 @@ const DRINK: DaneDrinka = {
     },
     likier: {
       nazwa: 'Likier',
+      jednostka: 'ml',
       premium: produkt('Likier Jedyny', 'Destylarnia', 'Sklep Premium'),
       dyskont: null,
       zamiennikAlkoholowy: null,
@@ -65,13 +75,15 @@ const DRINK: DaneDrinka = {
     },
     cukier: {
       nazwa: 'Cukier',
-      premium: { nazwa: 'Cukier', marka: 'bez marki', siec: 'dowolny sklep', miniatura: null },
-      dyskont: { nazwa: 'Cukier', marka: 'bez marki', siec: 'dowolny sklep', miniatura: null },
+      jednostka: 'szt',
+      premium: bezMarki('Cukier'),
+      dyskont: bezMarki('Cukier'),
       zamiennikAlkoholowy: null,
       zamiennikBezalkoholowy: 'Miód.',
     },
     limonka: {
       nazwa: 'Limonka',
+      jednostka: 'szt',
       premium: LIMONKA,
       dyskont: LIMONKA,
       zamiennikAlkoholowy: null,
@@ -153,11 +165,11 @@ describe('E6: nagłówek i banner', () => {
     expect(screen.getByRole('link', { name: 'zmień liczbę osób' }).getAttribute('href')).toBe('/okazja');
   });
 
-  it('„Wybieram ten drink” czeka na F12, a suwaków jeszcze nie ma', async () => {
+  it('„Wybieram ten drink” jest aktywny (F12), a suwaków jeszcze nie ma', async () => {
     await pokaz();
 
-    expect(zakladka('Wybieram ten drink').disabled).toBe(true);
-    expect(screen.getByText('wkrótce')).toBeTruthy();
+    expect(zakladka('Wybieram ten drink').disabled).toBe(false);
+    expect(screen.queryByText('wkrótce')).toBeNull();
     expect(screen.queryByRole('slider')).toBeNull();
   });
 });

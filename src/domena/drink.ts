@@ -24,10 +24,14 @@ export interface ProduktPolecany {
   siec: string | null;
   /** Adres miniatury; null, gdy produkt nie ma zdjęcia. */
   miniatura: string | null;
+  /** Typowa butelka w ml; 0 przy produktach liczonych w sztukach. */
+  pojemnoscStandardowa: number;
 }
 
 export interface RodzajDrinka {
   nazwa: string;
+  /** W czym rodzaj jest liczony w barku. */
+  jednostka: 'ml' | 'szt';
   premium: ProduktPolecany | null;
   dyskont: ProduktPolecany | null;
   zamiennikAlkoholowy: string | null;

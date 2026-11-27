@@ -40,6 +40,15 @@ export const dostepneMl = (zapasy: Zapas[], rodzaj: string) =>
     .filter((z) => z.rodzaj === rodzaj)
     .reduce((suma, z) => suma + ((z.pojemnoscMl ?? 0) * (z.stan ?? 0)) / 100, 0);
 
+/**
+ * Ile mililitrów danego rodzaju potrzeba na podaną liczbę osób. Ten sam rodzaj bywa w przepisie
+ * dwa razy, więc potrzeby się sumują; jednostki bez przeliczenia nie dokładają nic.
+ */
+export const potrzebneMl = (skladniki: Skladnik[], rodzaj: string, osoby: number) =>
+  skladniki
+    .filter((s) => s.rodzaj === rodzaj)
+    .reduce((suma, s) => suma + (s.ilosc ?? 0) * (ML_NA_JEDNOSTKE[s.jednostka] ?? 0) * osoby, 0);
+
 /** Stan każdego rodzaju składnika, którego wymaga przepis. */
 export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: number): Map<string, Status> {
   const wynik = new Map<string, Status>();
@@ -54,10 +63,7 @@ export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: n
       wynik.set(rodzaj, 'mam');
       continue;
     }
-    // Ten sam rodzaj bywa w przepisie dwa razy, więc potrzeby się sumują.
-    const potrzeba = skladniki
-      .filter((s) => s.rodzaj === rodzaj)
-      .reduce((suma, s) => suma + (s.ilosc ?? 0) * (ML_NA_JEDNOSTKE[s.jednostka] ?? 0) * osoby, 0);
+    const potrzeba = potrzebneMl(skladniki, rodzaj, osoby);
     wynik.set(rodzaj, potrzeba > dostepneMl(pozycje, rodzaj) + TOLERANCJA ? 'za_malo' : 'mam');
   }
   return wynik;

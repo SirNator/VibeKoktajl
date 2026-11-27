@@ -1,7 +1,8 @@
 'use client';
 
 // E6: szczegóły drinka (karta F10): braki na liczbę osób, produkty premium i dyskontowe,
-// zamienniki i przygotowanie. Wybrana wersja produktów zapisuje się w ustawieniach drinka.
+// zamienniki i przygotowanie. Wybrana wersja produktów zapisuje się w ustawieniach drinka,
+// a „Wybieram ten drink” zapisuje ją razem z liczbą osób jako wybór (karta F12).
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -27,9 +28,12 @@ import { zapisywanieWersji } from '../domena/zapis-wersji.ts';
 import { MiniaturaProduktu, ObrazDrinka } from './ObrazDrinka.tsx';
 import { zapamietajDrinka } from './pamiecWyborow.ts';
 import { useGotowy } from './useGotowy.ts';
+import { WybierzDrinka } from './WybierzDrinka.tsx';
 
 export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: number }) {
   const [zakladka, ustawZakladke] = useState<Zakladka>(drink.wersja);
+  // Ostatnia wersja produktów: przy otwartych zamiennikach ta sprzed nich.
+  const [wersja, ustawWersje] = useState<Wersja>(drink.wersja);
   const router = useRouter();
   const [zapiszZmiane] = useState(() =>
     zapisywanieWersji(async (wersja) => {
@@ -49,7 +53,9 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
   // Ekran zmienia się od razu; zapis idzie obok i nie pokazuje błędów.
   function wybierz(nowa: Zakladka) {
     ustawZakladke(nowa);
-    void zapiszZmiane(nowa === 'zamienniki' ? undefined : nowa);
+    const nowaWersja = nowa === 'zamienniki' ? undefined : nowa;
+    if (nowaWersja) ustawWersje(nowaWersja);
+    void zapiszZmiane(nowaWersja);
   }
 
   const braki = doDokupienia(drink, osoby);
@@ -114,13 +120,7 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
         </ol>
       </section>
 
-      {/* Wybór drinka i listę zakupów buduje F12; do tego czasu przycisk jest nieaktywny. */}
-      <div className="wybor-drinka">
-        <button type="button" className="przycisk-glowny" disabled>
-          Wybieram ten drink
-        </button>
-        <span className="znacznik">wkrótce</span>
-      </div>
+      <WybierzDrinka przepisId={drink.id} osoby={osoby} wersja={wersja} />
     </>
   );
 }

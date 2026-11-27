@@ -298,7 +298,14 @@ a.przycisk-drugorzedny {
   text-decoration: none;
 }
 
-/* Powitanie zajmuje miejsce między nazwą a „Konto”; długie imię zawija się i nie spycha przycisku. */
+.naglowek-przyciski {
+  display: flex;
+  gap: var(--odstep-2);
+  /* Przy prawej krawędzi także wtedy, gdy na wąskim ekranie przechodzą do drugiego wiersza. */
+  margin-left: auto;
+}
+
+/* Powitanie zajmuje miejsce między nazwą a przyciskami; długie imię zawija się i nie spycha ich. */
 .naglowek-powitanie {
   flex: 1 1 0;
   min-width: 0;
@@ -308,7 +315,7 @@ a.przycisk-drugorzedny {
   text-align: center;
 }
 
-/* Na telefonie nazwa i „Konto” zostają w pierwszym wierszu, a powitanie pod nimi. */
+/* Na telefonie powitanie idzie pod nazwę i przyciski. */
 @media (max-width: 600px) {
   .naglowek-powitanie {
     order: 1;
@@ -847,14 +854,16 @@ a.przycisk-drugorzedny {
 }
 
 .strona ul.lista-skladnikow,
-.strona ul.lista-zamiennikow {
+.strona ul.lista-zamiennikow,
+.strona ul.lista-zakupow {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .lista-skladnikow li + li,
-.lista-zamiennikow li + li {
+.lista-zamiennikow li + li,
+.lista-zakupow li + li {
   border-top: 1px solid var(--border);
 }
 
@@ -889,8 +898,13 @@ a.przycisk-drugorzedny {
   color: var(--body);
 }
 
-.lista-zamiennikow li {
+.lista-zamiennikow li,
+.lista-zakupow li {
   padding: var(--odstep-3) 0;
+}
+
+.przyciski-wyboru {
+  justify-content: center;
 }
 
 .zamiennik {

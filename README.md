@@ -23,7 +23,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F08 | Okazja i dobór propozycji | MVP-1 | zrobione | testy 578/578, w tym odczyt do doboru i dwa konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze kroki 2–11 (nie na telefonie); Faza C zbiorcza po F12 |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | zrobione | testy 608/608, w tym odczyt danych kart i obraz z magazynu na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze „za mało” i „✓” po zmianie liczby osób oraz kolejność 5 kart (nie na telefonie); Faza C zbiorcza po F12 |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | zrobione | testy 681/681, w tym zapis zakładki widziany w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze zakładki premium i dyskontową Cuba Libre na 6 osób (nie sprawdził zapisanej zakładki na drugim urządzeniu ani telefonu); Faza C zbiorcza po F12 |
-| F12 | Wybór drinka i lista zakupów | MVP-1 | do zrobienia | — |
+| F12 | Wybór drinka i lista zakupów | MVP-1 | zrobione | testy 726/726, w tym jeden wybór na konto, odczyt w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); jeszcze nie sprawdzone ręcznie ani na telefonie; Faza C zbiorcza (K2) przed nami |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | do zrobienia | — |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | do zrobienia | — |
 | F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
@@ -31,7 +31,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F14 | Usunięcie konta i danych | MVP-2 | do zrobienia | — |
 
 ## Zmiany względem specyfikacji
-- Brak.
+- W nagłówku obok „Konto” jest przycisk „Zakupy” prowadzący do listy zakupów (decyzja właściciela 27.11.2026).
 
 ## Znane ograniczenia
 - Aplikacja działa tylko online.
@@ -43,7 +43,10 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
 - Produkty liczone w sztukach (np. cukier, limonka) aplikacja sprawdza tylko na obecność w barku: nie pokazuje przy nich „za mało”.
 - Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
-- „Szczegóły” produktu, „Wybieram ten drink” i „Dopasowanie do jedzenia” jeszcze nie działają.
+- „Szczegóły” produktu, „Przygotowałem — odejmij z barku” i „Dopasowanie do jedzenia” jeszcze nie działają.
+- Pamiętany jest tylko ostatni wybrany drink; nowy wybór zastępuje poprzedni.
+- Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
+- Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
 - Ilości na ekranie drinka są dokładnie z przepisu: suwaków smaku i mocy jeszcze nie ma.
 
 ## Bezpieczeństwo i dane
@@ -235,7 +238,7 @@ npm run start
 
 **Sprawdzenie ręczne szczegółów drinka (F10):**
 
-1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę) i zaloguj się jako `tester_a`. Przejdź do okazji, wybierz „Urodziny”, ustaw 6 osób, pokaż propozycje i na dowolnej karcie kliknij „Zobacz szczegóły”. Widzisz obraz, nazwę, opis, banner z brakami, „Składniki na 6 drinków”, „Przygotowanie” i wyszarzony przycisk „Wybieram ten drink” z dopiskiem „wkrótce”.
+1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę) i zaloguj się jako `tester_a`. Przejdź do okazji, wybierz „Urodziny”, ustaw 6 osób, pokaż propozycje i na dowolnej karcie kliknij „Zobacz szczegóły”. Widzisz obraz, nazwę, opis, banner z brakami, „Składniki na 6 drinków”, „Przygotowanie” i przycisk „Wybieram ten drink”.
 2. Wejdź na http://localhost:3000/drink/cuba-libre?osoby=6 i kliknij „Produkty Premium”: „Rum biały · 300 ml” (Bacardí Carta Blanca), „Sok z limonki · 60 ml”, „Cola · 720 ml”, „Ćwiartka limonki × 6”.
 3. Kliknij „Produkty Dyskontowe”: te same ilości, przy białym rumie „James Cook Rum biały” i „Lidl”, a przy soku z limonki „Brak tańszego odpowiednika” i produkt z zakładki premium.
 4. Kliknij „Zamienniki Produktów”: przy składnikach „✓ masz” albo „brakuje” (rum biały i limonka są w barku), alternatywy z alkoholem i bez, a na dole „Cały drink bez alkoholu”.
@@ -247,6 +250,18 @@ npm run start
 10. „zmień liczbę osób” prowadzi do okazji. Z barku kliknij na pasku „4 · Drink” — wraca ostatnio oglądany drink.
 11. Wejdź na http://localhost:3000/drink/nie-ma-takiego — „Nie znaleziono drinka” i przycisk „Wróć do propozycji”.
 12. W wąskim oknie przeglądarki (albo na telefonie) nic nie trzeba przewijać w bok.
+
+**Sprawdzenie ręczne wyboru drinka i listy zakupów (F12):**
+
+1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę) i zaloguj się jako `tester_a`.
+2. Wejdź na http://localhost:3000/drink/cuba-libre?osoby=6, kliknij „Produkty Dyskontowe”, a potem „Wybieram ten drink”. Otwiera się „Wybrano: Cuba Libre” i zdanie „…, świetny wybór na 6 osób!”.
+3. Na liście „Do kupienia przed spotkaniem” są tylko składniki, których nie masz albo masz za mało, np. „Cola: dokup 720 ml — Freeway Cola 1,5 l × 1” z siecią „Lidl”, „Sok z limonki: dokup 60 ml — Limmi Sok z limonki 200 ml × 1” z napisem „Brak tańszego odpowiednika” i „Lód — Lód”. Jeśli część tych produktów masz już w barku, na liście ich nie ma albo ilość jest mniejsza.
+4. Wybierz tak samo http://localhost:3000/drink/mojito?osoby=6 — lista pokazuje już tylko Mojito. Przy mięcie, jeśli nie masz jej w barku, jest „potrzebujesz 60 listków” bez liczby opakowań.
+5. „Masz wszystko, co potrzeba”: wróć do Cuba Libre i kliknij „Wybieram ten drink”. Kliknij „Do barku” i dodaj brakujące produkty z listy („Inne”: Coca-Cola 1,5 l, Limmi Sok z limonki 200 ml, Lód 1). Kliknij „Zakupy” w nagłówku — widzisz „Masz wszystko, co potrzeba”. Dodane produkty możesz potem usunąć „✕”.
+6. Na telefonie (jak w kroku 4 sprawdzenia konta: `npm.cmd run build`, `npm.cmd run start`, adres z linii „Network”) zaloguj się jako `tester_a` i kliknij „Zakupy” — jest ten sam wybór.
+7. Zaloguj się jako `tester_b` i kliknij „Zakupy” — nie widać wyboru `tester_a` („Nie wybrano jeszcze drinka” albo własny wybór tego konta).
+8. Błąd zapisu: na ekranie drinka w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i kliknij „Wybieram ten drink” — pojawia się „Nie udało się zapisać wyboru. Spróbuj ponownie” i zostajesz na drinku. Wyłącz „Offline” i kliknij jeszcze raz.
+9. „Przygotowałem — odejmij z barku” jest wyszarzony z dopiskiem „wkrótce”. W wąskim oknie nic nie trzeba przewijać w bok.
 
 **Testy:**
 

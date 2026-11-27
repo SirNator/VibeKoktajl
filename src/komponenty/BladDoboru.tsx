@@ -1,7 +1,7 @@
 'use client';
 
-// Błąd wczytania danych do doboru (karta F08) albo drinka (F10). Ponowienie odczytuje dane od
-// nowa; wybory zostają w pamięci karty przeglądarki i w adresie.
+// Błąd wczytania danych do doboru (karta F08), drinka (F10) albo listy zakupów (F12). Ponowienie
+// odczytuje dane od nowa; wybory zostają w pamięci karty przeglądarki i w adresie.
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { KOMUNIKATY_OKAZJI } from '../domena/wybory.ts';

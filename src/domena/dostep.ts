@@ -8,6 +8,8 @@ export const EKRAN_OKAZJI = '/okazja';
 export const EKRAN_PROPOZYCJI = '/propozycje';
 /** Bez klucza przepisu: ostatnio oglądany drink. */
 export const EKRAN_DRINKA = '/drink';
+/** Ostatni wybrany drink i lista zakupów. */
+export const EKRAN_WYBORU = '/wybor';
 export const EKRAN_KONTA = '/konto';
 export const EKRAN_O_DANYCH = '/dane';
 

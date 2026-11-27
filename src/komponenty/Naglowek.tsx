@@ -1,7 +1,7 @@
-// Nagłówek ekranów dla zalogowanych: nazwa aplikacji, przejście do konta i pasek kroków
-// (specyfikacja, sekcja 5).
+// Nagłówek ekranów dla zalogowanych: nazwa aplikacji, przejście do listy zakupów (karta F12)
+// i konta oraz pasek kroków (specyfikacja, sekcja 5).
 import Link from 'next/link';
-import { EKRAN_KONTA, EKRAN_PO_ZALOGOWANIU } from '../domena/dostep.ts';
+import { EKRAN_KONTA, EKRAN_PO_ZALOGOWANIU, EKRAN_WYBORU } from '../domena/dostep.ts';
 import { PasekKrokow, type Krok } from './PasekKrokow.tsx';
 
 export function Naglowek({
@@ -9,7 +9,7 @@ export function Naglowek({
   imie,
   krok,
 }: {
-  aktywne?: 'konto';
+  aktywne?: 'konto' | 'zakupy';
   imie?: string | null;
   /** Bez tej wartości (ekran powitalny) pasek kroków jest ukryty; null: widoczny, bez zaznaczenia. */
   krok?: Krok | null;
@@ -20,7 +20,10 @@ export function Naglowek({
         VibeKoktajl
       </Link>
       {imie && <p className="naglowek-powitanie">Cześć, {imie}!</p>}
-      <nav aria-label="Główna">
+      <nav className="naglowek-przyciski" aria-label="Główna">
+        <Link className="zakladka" href={EKRAN_WYBORU} aria-current={aktywne === 'zakupy' ? 'page' : undefined}>
+          Zakupy
+        </Link>
         <Link className="zakladka" href={EKRAN_KONTA} aria-current={aktywne === 'konto' ? 'page' : undefined}>
           Konto
         </Link>

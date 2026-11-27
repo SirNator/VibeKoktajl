@@ -11,11 +11,11 @@ import { wKolejnosci, type Rola } from './dobor.ts';
 /** `drink: null` oznacza, że takiego przepisu nie ma. */
 export type OdczytDrinka = { ok: true; drink: DaneDrinka | null } | { ok: false };
 
-const POLECANY = 'nazwa, marka, siec_sklepow, zdjecie';
+const POLECANY = 'nazwa, marka, siec_sklepow, zdjecie, pojemnosc_standardowa';
 // Rodzaj wiążą z produktami trzy klucze obce, więc trzeba wskazać właściwe.
 const PRZEPIS = `id, klucz, nazwa, opis, zdjecie, kroki, zamiennik_bezalkoholowy,
   skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow (
-    klucz, nazwa, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
+    klucz, nazwa, jednostka, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
     premium:produkty!rodzaje_produkt_premium ( ${POLECANY} ),
     dyskont:produkty!rodzaje_produkt_dyskont ( ${POLECANY} ) ) )`;
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
@@ -26,6 +26,7 @@ interface WierszProduktu {
   marka: string;
   siec_sklepow: string | null;
   zdjecie: string | null;
+  pojemnosc_standardowa: number;
 }
 
 interface WierszPrzepisu {
@@ -43,6 +44,7 @@ interface WierszPrzepisu {
     rodzaje_skladnikow: {
       klucz: string;
       nazwa: string;
+      jednostka: 'ml' | 'szt';
       zamiennik_alkoholowy: string | null;
       zamiennik_bezalkoholowy: string | null;
       premium: WierszProduktu | null;
@@ -85,6 +87,7 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
       marka: produkt.marka,
       siec: produkt.siec_sklepow,
       miniatura: produkt.zdjecie ? adres(KUBELEK_ZDJEC, sciezkaMiniatury(produkt.zdjecie)) : null,
+      pojemnoscStandardowa: produkt.pojemnosc_standardowa,
     };
   const skladniki = [...wiersz.skladniki_przepisu].sort(wKolejnosci);
 
@@ -108,6 +111,7 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
           r.klucz,
           {
             nazwa: r.nazwa,
+            jednostka: r.jednostka,
             premium: polecany(r.premium),
             dyskont: polecany(r.dyskont),
             zamiennikAlkoholowy: r.zamiennik_alkoholowy,
