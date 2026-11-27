@@ -15,7 +15,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | Wysoki | K1 / 4 | F00, F15 (porcje produktów) | zrobione (Faza C: WARNING, Z1–Z5 poprawione; zdjęcia sprawdzone ręcznie) | „F03: Katalog produktów: import i zdjęcia” |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | Wysoki | K1 / 4–5 | F01, F03 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F05: Barek: przegląd i usuwanie” |
 | F06 | Dodawanie produktu do barku | MVP-1 | Średni | K1 / 5 | F05 | zrobione (sprawdzone ręcznie; Faza C K1: WARNING) | „F06: Dodawanie produktu do barku” |
-| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | zbudowana i zaimportowana; czeka na sprawdzenie ręczne w panelu | „F04: Przepisy, okazje i zamienniki: import” |
+| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | zrobione (sprawdzone ręcznie w panelu) | „F04: Przepisy, okazje i zamienniki: import” |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | do zrobienia | — |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** F08 (okazja i dobór propozycji), z poprawkami K1-Z1 i K1-Z2 (sekcja 10). Przed budową: sprawdzenie ręczne F04 w panelu (README, „Sprawdzenie ręczne przepisów”) i decyzja o usunięciu tymczasowych treści `tymcz-…` (sekcja 11), bo inaczej F08 pokaże „Okazję testową” i 2 testowe przepisy.
+**Teraz:** F08 (okazja i dobór propozycji), z poprawkami K1-Z1 i K1-Z2 (sekcja 10). Przed budową: decyzja o usunięciu tymczasowych treści `tymcz-…` (sekcja 11), bo inaczej F08 pokaże „Okazję testową” i 2 testowe przepisy.
+
+27.11.2026 właściciel sprawdził w panelu Supabase Mojito: 7 składników z rolami i ilościami zgodnymi z przepisem. Obrazu w panelu nie zgłaszał jako sprawdzonego. Role i jednostki w bazie to kody bez polskich liter (`kwasny`, `lyzeczki`; D-A2) — polskie napisy dla użytkownika powstają przy wyświetlaniu (F10).
 
 F04 zbudowana 27.11.2026, razem z poprawką K1-Z3. Właściciel wysłał migrację `20261127120000_import_przepisow.sql` (magazyn `zdjecia-przepisow`, funkcja `zapisz_przepis`) i uruchomił import na projekcie deweloperskim, bez błędów. `npm test` 476/476. Odczyt po imporcie (bez zapisu): 40 przepisów z 200 składnikami i 6 okazji, na bazę rum 7, wermut 6, prosecco 7, gin 9, whisky 7, na okazję od 11 do 19, zamienniki przy 55 rodzajach, 40 obrazów (80 plików pod publicznym adresem) z licencją, Mojito z rolami; ponowny przebieg próbny bez zmian. W bazie są dodatkowo dane tymczasowe (1 okazja, 2 przepisy). Karta w „Jak sprawdzić ręcznie” wymienia przy Mojito „syrop: słodki”, a zaakceptowany przepis ma cukier (rola „słodki”); karta bez zmian, propozycja poprawki czeka na właściciela. F04 sprawdza zbiorcza Faza C po F12 (DEC-20).
 

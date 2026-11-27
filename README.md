@@ -17,7 +17,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
-| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; sprawdzenie ręczne w panelu jeszcze nie; Faza C zbiorcza po F12 |
+| F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; 27.11.2026 właściciel sprawdził w panelu składniki i role Mojito (zgodne); Faza C zbiorcza po F12 |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
 | F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 do poprawy przy F08 |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
@@ -155,7 +155,7 @@ where p.klucz = 'mojito'
 order by s.rola;
 ```
 
-Powinno być 7 wierszy, w tym: Rum biały — `baza` (50 ml), Sok z limonki — `kwasny` (20 ml), Cukier — `slodki` (2 łyżeczki), Limonka — `dekoracja` (0.25 szt.).
+Role i jednostki to wewnętrzne kody bez polskich liter (to nie błąd). Powinno być 7 wierszy, w tym: Rum biały — `baza` (50 ml), Sok z limonki — `kwasny` (20 ml), Cukier — `slodki` (2 łyżeczki), Limonka — `dekoracja` (0.25 szt.).
 
 4. Table Editor → `przepisy`, znajdź `mojito` (kolumna `klucz`) i skopiuj jego `id`. Potem Storage → `zdjecia-przepisow` → folder o tej nazwie → plik kończący się na `-480.webp`: powinien to być obraz Mojito.
 5. Table Editor → `okazje`: 6 okazji ze słowami kluczowymi i dodatkowo „Okazja testowa” (dane tymczasowe).
