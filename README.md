@@ -23,8 +23,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F08 | Okazja i dobór propozycji | MVP-1 | zrobione | testy 578/578, w tym odczyt do doboru i dwa konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze kroki 2–11 (nie na telefonie); Faza C (zbiorcza K2, 27.11.2026): WARNING (`docs/weryfikacja/K2.md`); K2-Z1 poprawione 27.11.2026, nowe słowa kluczowe wgrane na bazę deweloperską tego samego dnia (jeszcze nie sprawdzone ręcznie) |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | zrobione | testy 608/608, w tym odczyt danych kart i obraz z magazynu na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze „za mało” i „✓” po zmianie liczby osób oraz kolejność 5 kart (nie na telefonie); Faza C (zbiorcza K2, 27.11.2026): PASS z uwagą (`docs/weryfikacja/K2.md`); K2-Z2 poprawione 27.11.2026 (brakujące sztuki), na liście zakupów sprawdzone ręcznie tego samego dnia |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | zrobione | testy 681/681, w tym zapis zakładki widziany w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze zakładki premium i dyskontową Cuba Libre na 6 osób (nie sprawdził zapisanej zakładki na drugim urządzeniu ani telefonu); Faza C (zbiorcza K2, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K2.md`) |
-| F12 | Wybór drinka i lista zakupów | MVP-1 | zrobione | testy 726/726, w tym jeden wybór na konto, odczyt w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze i telefonie (lista, zastąpienie wyboru, brakująca limonka, „Masz wszystko, co potrzeba”, drugie konto, brak sieci, ten sam wybór na telefonie); Faza C (zbiorcza K2, 27.11.2026): WARNING (`docs/weryfikacja/K2.md`); K2-Z2 poprawione 27.11.2026, K2-Z3 czeka na decyzję |
-| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | do zrobienia | — |
+| F12 | Wybór drinka i lista zakupów | MVP-1 | zrobione | testy 726/726, w tym jeden wybór na konto, odczyt w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze i telefonie (lista, zastąpienie wyboru, brakująca limonka, „Masz wszystko, co potrzeba”, drugie konto, brak sieci, ten sam wybór na telefonie); Faza C (zbiorcza K2, 27.11.2026): WARNING (`docs/weryfikacja/K2.md`); K2-Z2 poprawione 27.11.2026, K2-Z3 (komunikat bez sieci) poprawione przy F16 |
+| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | zrobione | testy 820/820, w tym jednorazowe odjęcie (także dwa równoczesne wywołania), „wszystko albo nic” i odmowa dla drugiego konta na bazie deweloperskiej; migracja wysłana tam 27.11.2026; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); ręcznie przez właściciela jeszcze nie; Faza C: czeka (osobna sesja) |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | do zrobienia | — |
 | F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
@@ -43,7 +43,9 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
 - Sztuki aplikacja liczy tylko wtedy, gdy przepis podaje je w sztukach (limonka, cytryna, pomarańcza): wtedy pokazuje „za mało” i ile dokupić. Przy innych jednostkach (np. cukier w łyżeczkach, kawa w ml, mięta w listkach) sprawdza tylko, czy produkt jest w barku.
 - Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
-- „Szczegóły” produktu, „Przygotowałem — odejmij z barku” i „Dopasowanie do jedzenia” jeszcze nie działają.
+- „Szczegóły” produktu i „Dopasowanie do jedzenia” jeszcze nie działają.
+- Odjęcia z barku nie można cofnąć ani poprawić ręcznie: pozycję trzeba usunąć i dodać od nowa. Po odjęciu lista zakupów znika do czasu nowego wyboru.
+- Stan butelki po odjęciu jest zaokrąglany do pełnych procentów (nie niżej niż 1%).
 - Pamiętany jest tylko ostatni wybrany drink; nowy wybór zastępuje poprzedni.
 - Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
 - Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
@@ -261,9 +263,23 @@ npm run start
 5. „Masz wszystko, co potrzeba”: wróć do Cuba Libre i kliknij „Wybieram ten drink”. Kliknij „Do barku” i dodaj brakujące produkty z listy („Inne”: Coca-Cola 1,5 l, Limmi Sok z limonki 200 ml, Lód 1). Kliknij „Zakupy” w nagłówku — widzisz „Masz wszystko, co potrzeba”. Dodane produkty możesz potem usunąć „✕”.
 6. Na telefonie (jak w kroku 4 sprawdzenia konta: `npm.cmd run build`, `npm.cmd run start`, adres z linii „Network”) zaloguj się jako `tester_a` i kliknij „Zakupy” — jest ten sam wybór.
 7. Zaloguj się jako `tester_b` i kliknij „Zakupy” — nie widać wyboru `tester_a` („Nie wybrano jeszcze drinka” albo własny wybór tego konta).
-8. Błąd zapisu: na ekranie drinka w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i kliknij „Wybieram ten drink” — pojawia się „Nie udało się zapisać wyboru. Spróbuj ponownie” i zostajesz na drinku. Wyłącz „Offline” i kliknij jeszcze raz.
-9. „Przygotowałem — odejmij z barku” jest wyszarzony z dopiskiem „wkrótce”. W wąskim oknie nic nie trzeba przewijać w bok.
+8. Błąd zapisu: na ekranie drinka w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i kliknij „Wybieram ten drink” — pojawia się „Brak połączenia z internetem. VibeKoktajl działa online.” i zostajesz na drinku. Wyłącz „Offline” i kliknij jeszcze raz.
+9. W wąskim oknie nic nie trzeba przewijać w bok.
 10. Brakujące sztuki: w barku usuń limonki „✕” i dodaj je od nowa w liczbie 1 („Inne” → Limonka). Na http://localhost:3000/drink/mojito?osoby=6 w ramce jest „Limonka — za mało: potrzebujesz 2 szt., masz 1 szt.”, a po „Wybieram ten drink” na liście „Limonka: dokup 1 szt. — Limonka”. Po zmianie adresu na `osoby=4` limonki nie ma w ramce.
+
+**Sprawdzenie ręczne odejmowania z barku (F16):** wymaga migracji F16 na bazie (krok 4 z „Jak uruchomić lokalnie”).
+
+1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę), zaloguj się jako `tester_a` i przejdź do barku. Usuń „✕” rum „Bacardí Carta Blanca” i limonki (jeśli są), a potem dodaj je od nowa: „Mocne alkohole” → „Bacardí Carta Blanca” → „700 ml” oraz „Inne” → „Limonka” → 6.
+2. Wejdź na http://localhost:3000/drink/cuba-libre?osoby=6, kliknij „Wybieram ten drink”, a potem „Przygotowałem — odejmij z barku”. Podsumowanie pokazuje m.in. „Bacardí Carta Blanca: −300 ml (stan 100% → 57%)” i „Limonka: −2 szt. (6 szt. → 4 szt.)”; składniki, których nie masz, mają „nie było w barku”.
+3. Kliknij „Anuluj” — podsumowanie znika, a w barku nic się nie zmieniło.
+4. Otwórz podsumowanie jeszcze raz i kliknij „Odejmij”. Widzisz „Zaktualizowano barek” i wyszarzony przycisk „Odjęto z barku ✓”; listy zakupów już nie ma.
+5. Odśwież stronę — przycisk nadal wyszarzony. Kliknij „Do barku”: rum ma 57%, limonek są 4 szt.
+6. Znikanie pozycji: wejdź na http://localhost:3000/drink/cuba-libre?osoby=10 i wybierz drink (przycisk odejmowania znów jest aktywny). W podsumowaniu jest „Bacardí Carta Blanca: −399 ml (zużyty w całości — zniknie z barku)” i „Limonka: −3 szt. (4 szt. → 1 szt.)”. Po „Odejmij” w barku nie ma tego rumu, a limonka jest 1.
+7. Cukier w łyżeczkach: dodaj „Inne” → „Cukier” → 1, wybierz http://localhost:3000/drink/mojito?osoby=6 i odejmij — w podsumowaniu cukru nie ma, a w barku nadal jest 1 szt.
+8. Bez sieci: dodaj rum od nowa (700 ml), wybierz Cuba Libre na 6 osób, otwórz podsumowanie, w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i kliknij „Odejmij” — „Brak połączenia z internetem. VibeKoktajl działa online.”, podsumowanie zostaje. Wyłącz „Offline” i kliknij „Odejmij” jeszcze raz.
+9. Dwie karty: wybierz drink, otwórz http://localhost:3000/wybor w dwóch kartach przeglądarki. W pierwszej odejmij, w drugiej (bez odświeżania) kliknij „Przygotowałem — odejmij z barku” — od razu pokazuje „Odjęto z barku ✓”, a barek nie zmienia się drugi raz.
+10. Nie ma czego odjąć: zaloguj się jako `tester_b` (barek z ginem i tonikiem), wybierz Cuba Libre i kliknij „Przygotowałem — odejmij z barku” — „Nie ma czego odjąć z barku” i tylko przycisk „Anuluj”.
+11. W wąskim oknie przeglądarki (albo na telefonie) nic nie trzeba przewijać w bok. Usunięte pozycje kont testowych przywraca `npm.cmd run dane:startowe`.
 
 **Testy:**
 

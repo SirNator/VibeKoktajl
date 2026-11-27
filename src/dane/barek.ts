@@ -4,7 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { KOMUNIKATY_BARKU, type Kategoria, type NowaPozycja, type PozycjaBarku } from '../domena/barek.ts';
 import { KOMUNIKATY } from '../domena/konto.ts';
 
-export type OdczytBarku = { ok: true; pozycje: PozycjaBarku[] } | { ok: false };
+/** `brakSieci`: zapytanie w ogóle nie dotarło do usługi. */
+export type OdczytBarku = { ok: true; pozycje: PozycjaBarku[] } | { ok: false; brakSieci?: true };
 
 // Produkt wiążą z rodzajami trzy klucze obce, więc trzeba wskazać właściwy.
 const KOLUMNY = `id, produkt_id, pojemnosc_ml, liczba_sztuk, stan, dodano,
@@ -28,8 +29,8 @@ interface Wiersz {
 
 export async function odczytajBarek(supabase: SupabaseClient): Promise<OdczytBarku> {
   // Bez filtra po koncie: reguły bazy pokazują tylko własne wiersze.
-  const { data, error } = await supabase.from('pozycje_barku').select(KOLUMNY);
-  if (error) return { ok: false };
+  const { data, error, status } = await supabase.from('pozycje_barku').select(KOLUMNY);
+  if (error) return status === 0 ? { ok: false, brakSieci: true } : { ok: false };
 
   return {
     ok: true,

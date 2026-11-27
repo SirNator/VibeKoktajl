@@ -133,6 +133,13 @@ describe('banner i nagłówki', () => {
     ]);
   });
 
+  it('K2-Z4: „masz ok.” zaokrągla w dół do pełnych ml', () => {
+    // 33% z 750 ml to 247,5 ml.
+    const barek = [{ rodzaj: 'rum', pojemnoscMl: 750, liczbaSztuk: null, stan: 33 }];
+
+    expect(doDokupienia({ ...DRINK, barek }, 6)[0].opis).toBe('za mało: potrzebujesz 360 ml, masz ok. 247 ml');
+  });
+
   it('brakujące sztuki wymienia samą nazwą', () => {
     const bez = { ...DRINK, barek: [] };
 

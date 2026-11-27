@@ -907,6 +907,13 @@ a.przycisk-drugorzedny {
   justify-content: center;
 }
 
+/* Podsumowanie przed odjęciem z barku: wtedy główne jest tylko „Odejmij”. */
+.drink:has(.karta-odejmowania .przycisk-glowny) .przyciski-wyboru .przycisk-glowny {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border-strong);
+}
+
 .zamiennik {
   font-size: var(--rozmiar-tekst-maly);
 }

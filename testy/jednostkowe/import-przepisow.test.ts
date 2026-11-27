@@ -191,6 +191,18 @@ describe('F04-KA2: przepis z błędem nie blokuje pozostałych', () => {
     expect(magazyn.przepisy.map((p) => p.klucz)).toEqual([CZTERY]);
   });
 
+  it('K2-Z4: przebieg próbny pomija przepis z nowym rodzajem, którego katalog nie przyjmuje', async () => {
+    rekord('rodzaje', 'test-f04-syrop').status = 'do poprawy';
+
+    const { przepisy } = await plan();
+
+    expect(przepisy.przepisy.find((p) => p.klucz === PIEC)).toMatchObject({
+      dzialanie: 'pominiety',
+      powod: 'rodzaj składnika „test-f04-syrop” nie został przyjęty',
+    });
+    expect(przepisy.po).toEqual({ okazje: 2, przepisy: 1, skladniki: 4 });
+  });
+
   it('niezaakceptowany przepis jest pominięty', async () => {
     przepisZPliku(PIEC).status = 'do poprawy';
     const { wynik } = await importuj();

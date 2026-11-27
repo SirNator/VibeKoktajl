@@ -62,7 +62,13 @@ const DRINK: DaneDrinka = {
   wersja: 'premium',
 };
 
-const WYBOR: Wybor = { drink: DRINK, osoby: 6, wersja: 'dyskont' };
+const WYBOR: Wybor = {
+  drink: DRINK,
+  osoby: 6,
+  wersja: 'dyskont',
+  data: '2026-11-27T18:00:00+00:00',
+  odjetoZBarku: false,
+};
 
 const przycisk = (nazwa: string) => screen.getByRole('button', { name: nazwa }) as HTMLButtonElement;
 const kliknij = async (nazwa: string) => {
@@ -158,6 +164,25 @@ describe('„Wybieram ten drink” na ekranie drinka', () => {
     expect(router.push).toHaveBeenCalledExactlyOnceWith('/wybor');
   });
 
+  it('K2-Z3: bez sieci mówi o połączeniu i zostaje na ekranie', async () => {
+    vi.mocked(zapiszWybor).mockResolvedValueOnce('brak_sieci');
+    await pokaz();
+
+    await kliknij('Wybieram ten drink');
+
+    expect(screen.getByRole('alert').textContent).toBe('Brak połączenia z internetem. VibeKoktajl działa online.');
+    expect(router.push).not.toHaveBeenCalled();
+    expect(przycisk('Wybieram ten drink').disabled).toBe(false);
+  });
+
+  it('K2-Z4: po zapisie odświeża ekrany, żeby „Wstecz” nie pokazał starego wyboru', async () => {
+    await pokaz();
+
+    await kliknij('Wybieram ten drink');
+
+    expect(router.refresh).toHaveBeenCalledOnce();
+  });
+
   it('przed załadowaniem skryptu jest nieaktywny', () => {
     const strona = renderToString(<SzczegolyDrinka drink={DRINK} osoby={6} />);
 
@@ -198,11 +223,11 @@ describe('E7: lista zakupów', () => {
     expect(screen.queryByRole('heading', { name: 'Do kupienia przed spotkaniem' })).toBeNull();
   });
 
-  it('ma przyciski: odejmowanie czeka na F16, powrót do propozycji i barek', () => {
+  it('ma przyciski: odejmowanie z barku, powrót do propozycji i barek', () => {
     pokaz();
 
-    expect(przycisk('Przygotowałem — odejmij z barku').disabled).toBe(true);
-    expect(screen.getByText('wkrótce')).toBeTruthy();
+    expect(przycisk('Przygotowałem — odejmij z barku').disabled).toBe(false);
+    expect(screen.queryByText('wkrótce')).toBeNull();
     expect(screen.getByRole('link', { name: 'Wróć do propozycji' }).getAttribute('href')).toBe('/propozycje');
     expect(screen.getByRole('link', { name: 'Do barku' }).getAttribute('href')).toBe('/barek');
     expect(document.querySelectorAll('.przycisk-glowny')).toHaveLength(1);
