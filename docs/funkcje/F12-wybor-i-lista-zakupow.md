@@ -11,7 +11,7 @@ Użytkownik wybiera jeden drink i dostaje listę rzeczy do kupienia w sklepie, z
 ## Zachowanie
 1. „Wybieram ten drink” na E6 zapisuje Wybór drinka (przepis, liczba osób, wersja produktów, data) i otwiera E7.
 2. E7: „Wybrano: {nazwa}” i „{imię}, świetny wybór na {N} osób!”.
-3. Lista „Do kupienia przed spotkaniem”: każdy brakujący lub niewystarczający składnik — ilość do dokupienia (potrzeba − dostępne, w ml lub sztukach), konkretny produkt z wybranej wersji (premium albo dyskont) z marką i siecią sklepów, sugerowana liczba butelek (zaokrąglenie w górę do pojemności standardowej). Składnik liczony w barku w sztukach, a podany w przepisie w innej jednostce (DEC-24), trafia na listę tylko wtedy, gdy w barku nie ma produktu tego rodzaju; co lista pokazuje wtedy zamiast ilości, właściciel ustala przy tej karcie.
+3. Lista „Do kupienia przed spotkaniem”: każdy brakujący lub niewystarczający składnik — ilość do dokupienia (potrzeba − dostępne, w ml lub sztukach), konkretny produkt z wybranej wersji (premium albo dyskont) z marką i siecią sklepów, sugerowana liczba butelek (zaokrąglenie w górę do pojemności standardowej). Składnik liczony w barku w sztukach, a podany w przepisie w innej jednostce (DEC-24), trafia na listę tylko wtedy, gdy w barku nie ma produktu tego rodzaju; zamiast ilości do dokupienia lista pokazuje wtedy ilość z przepisu jako informację (np. „potrzebujesz 6 łyżeczek”) i produkt, bez liczby opakowań; przy składniku „do uzupełnienia” — sam składnik i produkt (decyzja właściciela 27.11.2026, PA-14).
 4. Brak braków: „Masz wszystko, co potrzeba”.
 5. Przyciski: „Przygotowałem — odejmij z barku” (F16), „Wróć do propozycji”, „Do barku”.
 6. Ponowne wejście na E7 (np. z innego urządzenia) pokazuje ostatni wybór (A19).
