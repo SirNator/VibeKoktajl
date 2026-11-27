@@ -12,14 +12,14 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 ## Stan funkcji
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
-| F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; sprawdzenie ręczne przed nami |
-| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C przed nami (zbiorczo po F06); przy części produktów i zamienników źródła są słabe |
+| F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; 26.11.2026 właściciel potwierdził ekran startowy i panel Supabase |
+| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 do poprawy przy F04, K1-Z4 przed publikacją; przy części produktów i zamienników źródła są słabe |
 | F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | do zrobienia | — |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
-| F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C przed nami (zbiorczo K1) |
+| F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 do poprawy przy F08 |
 | F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | do zrobienia | — |
