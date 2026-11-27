@@ -50,7 +50,9 @@ beforeAll(async () => {
   ]);
 
   const [rum, limonka, woda] = await Promise.all(
-    ['tymcz-rum', 'tymcz-limonka', 'tymcz-woda'].map((klucz) => idPoKluczu('produkty', klucz)),
+    ['bacardi-carta-blanca', 'limonka-bez-marki', 'woda-gazowana-bez-marki'].map((klucz) =>
+      idPoKluczu('produkty', klucz),
+    ),
   );
   bezBledu(
     await administrator()
@@ -75,15 +77,15 @@ describe('odczyt barku', () => {
     const barek = await pozycje(ala.klient);
 
     expect(barek).toHaveLength(3);
-    expect(barek.find((p) => p.nazwa === 'Biały rum (testowy)')).toMatchObject({
-      marka: 'Marka testowa',
+    expect(barek.find((p) => p.nazwa === 'Carta Blanca')).toMatchObject({
+      marka: 'Bacardí',
       wycofany: false,
-      rodzaj: { klucz: 'tymcz-rum-bialy', nazwa: 'Biały rum (testowy)', kategoria: 'mocne_alkohole' },
+      rodzaj: { klucz: 'rum-bialy', nazwa: 'Rum biały', kategoria: 'mocne_alkohole' },
       pojemnoscMl: 700,
       liczbaSztuk: null,
       stan: 39,
     });
-    expect(barek.find((p) => p.nazwa === 'Limonka (testowa)')).toMatchObject({
+    expect(barek.find((p) => p.nazwa === 'Limonka')).toMatchObject({
       rodzaj: { kategoria: 'inne' },
       pojemnoscMl: null,
       liczbaSztuk: 6,

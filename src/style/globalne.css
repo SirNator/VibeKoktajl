@@ -422,13 +422,6 @@ a.przycisk-drugorzedny {
   gap: var(--odstep-3);
 }
 
-/* Dopisek przy przyciskach, których działanie jeszcze powstaje. */
-.wkrotce {
-  display: block;
-  letter-spacing: 2px;
-  text-transform: none;
-}
-
 .lista-barku {
   display: flex;
   flex-direction: column;
@@ -560,6 +553,11 @@ a.przycisk-drugorzedny {
   background: var(--bg);
 }
 
+/* Po zniknięciu komunikatu zaznaczenie zostaje na pustym obszarze, ale bez obrysu (K1-Z1). */
+.komunikat-dolny [role='status']:empty:focus-visible {
+  outline: none;
+}
+
 .komunikat-ok {
   border-left-color: var(--ok);
 }
@@ -571,4 +569,191 @@ a.przycisk-drugorzedny {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Pasek kroków: drugi wiersz nagłówka. */
+.kroki {
+  order: 2;
+  flex-basis: 100%;
+}
+
+.kroki ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--odstep-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Krok, którego ekran jeszcze powstaje. */
+.zakladka-wkrotce {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Ekrany okazji (E4) i propozycji (E5). */
+.dobor,
+.formularz-okazji {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-5);
+}
+
+.dobor h1 {
+  overflow-wrap: anywhere;
+}
+
+.strona .formularz-okazji .karta {
+  align-items: stretch;
+}
+
+.grupa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--odstep-3);
+}
+
+.etykieta {
+  color: var(--muted);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.chipy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-2);
+}
+
+/* Chip (wybór): pigułka z obrysem; zaznaczony — białe tło, czarny tekst. */
+.chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--odstep-2) var(--odstep-4);
+  background: transparent;
+  color: var(--body);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--promien-pigulka);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--on-gold);
+  border-color: var(--text);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Funkcja, która jeszcze powstaje: wygaszona, ale można o nią zapytać kliknięciem. */
+.chip-pozniej {
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.pole textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--odstep-2) 0;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: var(--promien);
+  font-family: var(--font-tekst);
+  font-size: var(--rozmiar-tekst);
+  resize: vertical;
+}
+
+.pole textarea:focus {
+  border-bottom-color: var(--text);
+}
+
+.pole textarea::placeholder {
+  color: var(--muted);
+}
+
+/* Licznik osób: okrągłe przyciski 44 px i wartość w foncie nagłówków. */
+.licznik {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-4);
+}
+
+.przycisk-licznika {
+  width: 44px;
+  padding: 0;
+  letter-spacing: 0;
+  font-size: var(--rozmiar-h3);
+}
+
+.licznik output {
+  min-width: 7ch;
+  color: var(--text);
+  font-family: var(--font-naglowki);
+  font-size: var(--rozmiar-h3);
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.strona .opisy-mocy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-2);
+  color: var(--muted);
+  font-size: var(--rozmiar-tekst-maly);
+}
+
+.opisy-mocy .wybrany {
+  color: var(--text);
+}
+
+.tytul-sekcji {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--odstep-3);
+}
+
+.przyciski-okazji {
+  justify-content: space-between;
+}
+
+.strona ol.lista-propozycji {
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding-block: var(--odstep-2);
+  list-style: none;
+}
+
+.lista-propozycji li {
+  padding: var(--odstep-3) 0;
+  overflow-wrap: anywhere;
+}
+
+.lista-propozycji li + li {
+  border-top: 1px solid var(--border);
+}
+
+.propozycja-nazwa {
+  margin-right: var(--odstep-2);
+  color: var(--text);
+}
+
+.przycisk-zmien {
+  align-self: flex-start;
 }

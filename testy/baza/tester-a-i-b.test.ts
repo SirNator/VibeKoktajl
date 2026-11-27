@@ -83,7 +83,7 @@ describe('N1: tester_a a dane tester_b', () => {
   });
 
   it('nie dopisuje niczego w imieniu tester_b', async () => {
-    const przepis = await idPoKluczu('przepisy', 'tymcz-rum-z-limonka');
+    const przepis = await idPoKluczu('przepisy', 'mojito');
     const [pozycja] = przed.pozycje_barku;
     const proby = [
       testerA.from('profile').insert({ id: idB, imie: 'Obcy' }),

@@ -1,6 +1,7 @@
 // F05: ekran barku i usuwanie. Pozycje są wymyślone, a bazę udaje atrapa.
 import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import EkranBarku from '../../src/app/barek/page.tsx';
 import type { UsunieciePozycji } from '../../src/dane/barek.ts';
@@ -131,6 +132,18 @@ describe('barek: przegląd', () => {
 
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getAllByText('Szczegóły → wkrótce')).toHaveLength(5);
+  });
+});
+
+describe('barek: przed załadowaniem skryptu', () => {
+  it('K1-Z2: „+ Dodaj do barku” i „✕” są nieaktywne w stronie z serwera', () => {
+    const strona = document.createElement('div');
+    strona.innerHTML = renderToString(<ListaBarku pozycje={PIEC} katalog={[]} />);
+    const przyciski = [...strona.querySelectorAll('button')];
+
+    expect(przyciski.map((p) => p.textContent)).toContain('+ Dodaj do barku');
+    expect(przyciski).toHaveLength(6);
+    expect(przyciski.every((p) => p.disabled)).toBe(true);
   });
 });
 
@@ -312,6 +325,51 @@ describe('barek: komunikaty i zaznaczenie po usuwaniu (poprawki po weryfikacji F
     expect(document.activeElement).toBe(screen.getByRole('status'));
   });
 
+  it('K1-Z1: pusty obszar po komunikacie ma zaznaczenie, ale bez obrysu', async () => {
+    vi.useFakeTimers();
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    // Z komunikatem obszar nie jest pusty, więc obrys działa jak zwykle.
+    expect(screen.getByRole('status').matches('.komunikat-dolny [role="status"]:empty')).toBe(false);
+    await act(async () => vi.advanceTimersByTime(5000));
+
+    expect(document.activeElement?.matches('.komunikat-dolny [role="status"]:empty')).toBe(true);
+    expect(readFileSync('src/style/globalne.css', 'utf8')).toMatch(
+      /\.komunikat-dolny \[role='status'\]:empty:focus-visible \{\s*outline: none;\s*\}/,
+    );
+  });
+
+  it('K1-Z2: ponowienie usuwania od razu chowa stary błąd tej pozycji', async () => {
+    const ponowienie = wstrzymana<UsunieciePozycji>();
+    vi.mocked(usunPozycje).mockResolvedValueOnce({ ok: false, blad: BLAD }).mockReturnValue(ponowienie.obietnica);
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    expect(screen.getByRole('alert').textContent).toBe(BLAD);
+    await kliknij(usun('Martini Rosso'));
+
+    // Zapis jeszcze trwa.
+    expect(screen.queryByRole('alert')).toBeNull();
+    await act(async () => ponowienie.zakoncz({ ok: true, usunieto: true }));
+  });
+
+  it('K1-Z2: przy dwóch błędach widać najnowszy', async () => {
+    vi.mocked(usunPozycje)
+      .mockResolvedValueOnce({ ok: false, blad: 'pierwszy błąd' })
+      .mockResolvedValueOnce({ ok: false, blad: 'drugi błąd' })
+      .mockResolvedValue({ ok: false, blad: 'trzeci błąd' });
+    render(<ListaBarku pozycje={PIEC} />);
+
+    await kliknij(usun('Martini Rosso'));
+    await kliknij(usun('Limonka'));
+    expect(screen.getByRole('alert').textContent).toBe('drugi błąd');
+
+    // Ponowny błąd pierwszej pozycji staje się najnowszy.
+    await kliknij(usun('Martini Rosso'));
+    expect(screen.getByRole('alert').textContent).toBe('trzeci błąd');
+  });
+
   it('F05-Z3: następny sukces liczy czas od nowa, a błąd zostaje', async () => {
     vi.useFakeTimers();
     vi.mocked(usunPozycje)
@@ -339,15 +397,32 @@ describe('barek: ekran', () => {
     vi.mocked(odczytajKatalog).mockResolvedValue({ ok: true, produkty: [] });
   });
 
-  it('ma nagłówek z imieniem, aktywne dodawanie i „Dalej”, jeszcze nieaktywne', async () => {
+  it('ma nagłówek z imieniem, aktywne dodawanie i „Dalej” do ekranu okazji', async () => {
     render(await EkranBarku());
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ania, to Twój barek');
     expect(screen.getByText('Cześć, Ania!')).toBeTruthy();
     expect((screen.getByRole('button', { name: '+ Dodaj do barku' }) as HTMLButtonElement).disabled).toBe(false);
-    const dalej = screen.getByRole('button', { name: /Dalej: wybierz okazję →/ }) as HTMLButtonElement;
-    expect(dalej.disabled).toBe(true);
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+    expect(screen.getByRole('link', { name: 'Dalej: wybierz okazję →' }).getAttribute('href')).toBe('/okazja');
+    expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(5);
+  });
+
+  it('ma pasek kroków z zaznaczonym barkiem', async () => {
+    render(await EkranBarku());
+    const kroki = within(screen.getByRole('navigation', { name: 'Kroki' }));
+
+    expect(kroki.getAllByRole('listitem').map((krok) => krok.textContent)).toEqual([
+      '1 · Barek',
+      '2 · Okazja',
+      '3 · Propozycje',
+      '4 · Drink (wkrótce)',
+    ]);
+    expect(kroki.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '/barek',
+      '/okazja',
+      '/propozycje',
+    ]);
+    expect(kroki.getByRole('link', { name: '1 · Barek' }).getAttribute('aria-current')).toBe('page');
   });
 
   it('przy błędzie odczytu listy produktów barek zostaje, a zamiast dodawania jest komunikat', async () => {
@@ -357,7 +432,7 @@ describe('barek: ekran', () => {
     expect(screen.getByRole('alert').textContent).toBe('Nie udało się wczytać listy produktów. Spróbuj ponownie');
     expect(screen.getByRole('link', { name: 'Odśwież' }).getAttribute('href')).toBe('/barek');
     expect(screen.queryByRole('button', { name: /Dodaj do barku/ })).toBeNull();
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+    expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(5);
   });
 
   it.each([
@@ -369,7 +444,7 @@ describe('barek: ekran', () => {
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Twój barek');
     expect(screen.queryByText(/Cześć/)).toBeNull();
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+    expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(5);
   });
 
   it('przy błędzie odczytu barku nie udaje, że barek jest pusty', async () => {

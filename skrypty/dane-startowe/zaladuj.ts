@@ -4,15 +4,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { adresTechniczny } from '../../src/domena/konto.ts';
 import { KOMUNIKAT_BRAK_POLACZENIA } from '../../src/domena/konfiguracja.ts';
 import { BladSkryptu } from '../wspolne.ts';
-import {
-  KONTA_TESTOWE,
-  OKAZJE,
-  PRODUKTY,
-  PRZEPISY,
-  RODZAJE,
-  SKLADNIKI,
-  ZRODLO_TYMCZASOWE,
-} from './dane.ts';
+import { KONTA_TESTOWE } from './dane.ts';
 
 export type HaslaTesterow = Record<(typeof KONTA_TESTOWE)[number]['zmiennaHasla'], string>;
 
@@ -52,77 +44,21 @@ export async function wszystkieKonta(admin: SupabaseClient): Promise<User[]> {
   }
 }
 
-async function identyfikatory(admin: SupabaseClient, tabela: string, klucze: string[]) {
+/** Identyfikatory produktów z katalogu dla wszystkich pozycji barków startowych. */
+async function produktyBarkow(admin: SupabaseClient): Promise<(klucz: string) => string> {
+  const klucze = KONTA_TESTOWE.flatMap((konto) => konto.barek.map((pozycja) => pozycja.produkt));
   const wiersze = sprawdz<{ id: string; klucz: string }[]>(
-    await admin.from(tabela).select('id, klucz').in('klucz', klucze),
-    `odczyt: ${tabela}`,
+    await admin.from('produkty').select('id, klucz').in('klucz', klucze),
+    'odczyt: produkty',
   );
   const mapa = new Map(wiersze.map((w) => [w.klucz, w.id]));
-  return (klucz: string): string => {
-    const id = mapa.get(klucz);
-    if (!id) throw new BladSkryptu(`Brak rekordu „${klucz}” w tabeli ${tabela}`);
-    return id;
-  };
-}
-
-async function zaladujTresci(admin: SupabaseClient) {
-  sprawdz(await admin.from('okazje').upsert(OKAZJE, { onConflict: 'klucz' }), 'okazje');
-
-  // Najpierw rodzaje bez wskazanych produktów, potem produkty, na końcu uzupełnienie wskazań.
-  const rodzaje = RODZAJE.map(({ premium: _p, dyskont: _d, ...rodzaj }) => rodzaj);
-  sprawdz(await admin.from('rodzaje_skladnikow').upsert(rodzaje, { onConflict: 'klucz' }), 'rodzaje');
-  const idRodzaju = await identyfikatory(admin, 'rodzaje_skladnikow', RODZAJE.map((r) => r.klucz));
-
-  const produkty = PRODUKTY.map(({ rodzaj, ...produkt }) => ({ ...produkt, rodzaj_id: idRodzaju(rodzaj) }));
-  sprawdz(await admin.from('produkty').upsert(produkty, { onConflict: 'klucz' }), 'produkty');
-  const idProduktu = await identyfikatory(admin, 'produkty', PRODUKTY.map((p) => p.klucz));
-
-  sprawdz(
-    await admin.from('produkty_wewn').upsert(
-      PRODUKTY.map((p) => ({ produkt_id: idProduktu(p.klucz), zrodlo: ZRODLO_TYMCZASOWE })),
-      { onConflict: 'produkt_id' },
-    ),
-    'pola wewnętrzne produktów',
-  );
-
-  for (const rodzaj of RODZAJE) {
-    sprawdz(
-      await admin
-        .from('rodzaje_skladnikow')
-        .update({
-          produkt_premium_id: idProduktu(rodzaj.premium),
-          produkt_dyskont_id: rodzaj.dyskont ? idProduktu(rodzaj.dyskont) : null,
-        })
-        .eq('klucz', rodzaj.klucz),
-      'wskazania produktów',
+  const brak = klucze.find((klucz) => !mapa.has(klucz));
+  if (brak) {
+    throw new BladSkryptu(
+      `W katalogu brakuje produktu „${brak}”. Najpierw uruchom import: npm run import:zapisz (patrz README).`,
     );
   }
-
-  sprawdz(await admin.from('przepisy').upsert(PRZEPISY, { onConflict: 'klucz' }), 'przepisy');
-  const idPrzepisu = await identyfikatory(admin, 'przepisy', PRZEPISY.map((p) => p.klucz));
-
-  sprawdz(
-    await admin.from('skladniki_przepisu').upsert(
-      SKLADNIKI.map(({ przepis, rodzaj, ...skladnik }) => ({
-        ...skladnik,
-        przepis_id: idPrzepisu(przepis),
-        rodzaj_id: idRodzaju(rodzaj),
-      })),
-      { onConflict: 'id' },
-    ),
-    'składniki przepisów',
-  );
-
-  const idOkazji = await identyfikatory(admin, 'okazje', OKAZJE.map((o) => o.klucz));
-  sprawdz(
-    await admin.from('przepisy_okazje').upsert(
-      PRZEPISY.map((p) => ({ przepis_id: idPrzepisu(p.klucz), okazja_id: idOkazji(OKAZJE[0].klucz) })),
-      { onConflict: 'przepis_id,okazja_id', ignoreDuplicates: true },
-    ),
-    'okazje przepisów',
-  );
-
-  return idProduktu;
+  return (klucz) => mapa.get(klucz)!;
 }
 
 async function zaladujKonta(
@@ -169,6 +105,7 @@ async function zaladujKonta(
 }
 
 export async function zaladujDaneStartowe(admin: SupabaseClient, hasla: HaslaTesterow): Promise<void> {
-  const idProduktu = await zaladujTresci(admin);
+  // Najpierw katalog: bez niego nie zakładamy niczego.
+  const idProduktu = await produktyBarkow(admin);
   await zaladujKonta(admin, hasla, idProduktu);
 }

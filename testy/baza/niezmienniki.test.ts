@@ -62,7 +62,7 @@ describe('N1: dane innego użytkownika', () => {
   });
 
   it('obcy nie dopisze pozycji do cudzego barku', async () => {
-    const produkt = await idPoKluczu('produkty', 'tymcz-gin');
+    const produkt = await idPoKluczu('produkty', 'tanqueray-london-dry');
     const { error } = await obcy.klient
       .from('pozycje_barku')
       .insert({ wlasciciel: ala.id, produkt_id: produkt, pojemnosc_ml: 700 });
@@ -77,7 +77,7 @@ describe('N1: dane innego użytkownika', () => {
   });
 
   it('właściciel pozycji wynika z sesji, gdy zapis go nie podaje', async () => {
-    const produkt = await idPoKluczu('produkty', 'tymcz-gin');
+    const produkt = await idPoKluczu('produkty', 'tanqueray-london-dry');
     const pozycja = bezBledu(
       await obcy.klient
         .from('pozycje_barku')

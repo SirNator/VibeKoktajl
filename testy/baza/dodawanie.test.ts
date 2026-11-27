@@ -81,7 +81,9 @@ beforeAll(async () => {
   const wynik = await zaloguj(testerB, { nick: 'tester_b', haslo: srodowisko().TESTER_B_HASLO });
   if (!wynik.ok) throw new Error('Nie zalogowano konta testowego');
   [rum, limonka, woda] = await Promise.all(
-    ['tymcz-rum', 'tymcz-limonka', 'tymcz-woda'].map((klucz) => idPoKluczu('produkty', klucz)),
+    ['bacardi-carta-blanca', 'limonka-bez-marki', 'woda-gazowana-bez-marki'].map((klucz) =>
+      idPoKluczu('produkty', klucz),
+    ),
   );
 
   const admin = administrator();
@@ -241,8 +243,8 @@ describe('produkt wycofany (A20)', () => {
 
     expect(ids).not.toContain(wycofywany);
     expect(katalog.produkty.find((p) => p.id === woda)).toMatchObject({
-      pojemnoscStandardowa: 1000,
-      rodzaj: { klucz: 'tymcz-woda-gazowana', kategoria: 'inne', jednostka: 'ml' },
+      pojemnoscStandardowa: 1500,
+      rodzaj: { klucz: 'woda-gazowana', kategoria: 'inne', jednostka: 'ml' },
     });
   });
 

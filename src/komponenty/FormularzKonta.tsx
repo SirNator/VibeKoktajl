@@ -9,6 +9,7 @@ import { EKRAN_O_DANYCH, EKRAN_PO_ZALOGOWANIU } from '../domena/dostep.ts';
 import { KOMUNIKATY, type BledyKonta } from '../domena/konto.ts';
 import { pojedynczo } from '../domena/pojedynczo.ts';
 import { Pole } from './Pole.tsx';
+import { wyczyscWybory } from './pamiecWyborow.ts';
 import { useGotowy } from './useGotowy.ts';
 
 const ZAKLADKI = [
@@ -48,6 +49,8 @@ export function FormularzKonta() {
         ? await zarejestruj(supabase, { nick, haslo, powtorzenie })
         : await zaloguj(supabase, { nick, haslo });
       if (wynik.ok) {
+        // Także po wygasłej sesji: wybory poprzedniej osoby nie przechodzą na to konto.
+        wyczyscWybory();
         // Przycisk zostaje zablokowany do czasu otwarcia następnego ekranu.
         // replace: „wstecz” nie wraca do formularza z wpisanym hasłem.
         window.location.replace(EKRAN_PO_ZALOGOWANIU);

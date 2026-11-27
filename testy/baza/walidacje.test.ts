@@ -9,8 +9,8 @@ let limonka: string;
 beforeAll(async () => {
   await daneStartowe();
   konto = await kontoTymczasowe();
-  rum = await idPoKluczu('produkty', 'tymcz-rum');
-  limonka = await idPoKluczu('produkty', 'tymcz-limonka');
+  rum = await idPoKluczu('produkty', 'bacardi-carta-blanca');
+  limonka = await idPoKluczu('produkty', 'limonka-bez-marki');
 });
 
 afterAll(async () => {

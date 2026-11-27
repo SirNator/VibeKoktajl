@@ -19,8 +19,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; 27.11.2026 właściciel sprawdził w panelu składniki i role Mojito (zgodne); Faza C zbiorcza po F12 |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
-| F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 do poprawy przy F08 |
-| F08 | Okazja i dobór propozycji | MVP-1 | do zrobienia | — |
+| F06 | Dodawanie produktu do barku | MVP-1 | zrobione | testy 430/430, w tym zapisy na bazie deweloperskiej; migracja wysłana tam 26.11.2026; sprawdzone ręcznie na komputerze 27.11.2026 (nie na telefonie); Faza C (zbiorcza K1, 27.11.2026): WARNING (`docs/weryfikacja/K1.md`), 2 drobne znaleziska K1-Z1 i K1-Z2 poprawione przy F08 |
+| F08 | Okazja i dobór propozycji | MVP-1 | zrobione | testy 578/578, w tym odczyt do doboru i dwa konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); sprawdzenie ręczne przed nami; Faza C zbiorcza po F12 |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | do zrobienia | — |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | do zrobienia | — |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | do zrobienia | — |
@@ -41,8 +41,9 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
 - Zdjęcie ma 31 z 87 produktów; pozostałe dostaną w aplikacji grafikę zastępczą (powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
-- Przepisy, okazje i obrazy drinków są już w bazie, ale aplikacja jeszcze ich nie pokazuje (F08–F10).
-- Przyciski „Szczegóły” i „Dalej” są nieaktywne z dopiskiem „wkrótce”.
+- Propozycje to na razie lista nazw drinków; karty ze zdjęciami i brakami powstaną w F09, a szczegóły drinka w F10.
+- Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
+- „Szczegóły” produktu, krok „Drink” i „Dopasowanie do jedzenia” jeszcze nie działają.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -94,21 +95,11 @@ Bez `--remote` polecenie celuje w lokalną bazę, której tu nie ma.
 
 `supabase login` daje dostęp do całego Twojego konta Supabase. Zanim powstanie projekt produkcyjny, wyloguj się (`npx supabase logout`), jeśli przy tym komputerze pracuje agent.
 
-**5. Sprawdź logowanie, załaduj dane startowe i uruchom aplikację:**
+**5. Sprawdź logowanie:**
 
 ```powershell
 npm run sprawdz:logowanie
 ```
-
-```powershell
-npm run dane:startowe
-```
-
-```powershell
-npm run dev
-```
-
-Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env`, kilka produktów i 2 tymczasowe przepisy; można je ładować wielokrotnie.
 
 **6. Wgraj treści** z `tresci/`: katalog produktów (rodzaje i produkty, zdjęcia z Open Food Facts), a potem okazje, przepisy, zamienniki i obrazy drinków. Najpierw przebieg próbny — pokazuje, co zostanie dodane, zmienione, pominięte i dlaczego, bez zapisu:
 
@@ -131,6 +122,18 @@ Na produkcji robi to wyłącznie właściciel: osobny plik `.env.production` (te
 ```powershell
 npm.cmd run import:zapisz -- --produkcja
 ```
+
+**7. Załaduj dane startowe i uruchom aplikację:**
+
+```powershell
+npm run dane:startowe
+```
+
+```powershell
+npm run dev
+```
+
+Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env` i kilkoma produktami z katalogu w barku (dlatego najpierw import); można je ładować wielokrotnie.
 
 **Sprawdzenie ręczne katalogu (F03):**
 
@@ -158,7 +161,7 @@ order by s.rola;
 Role i jednostki to wewnętrzne kody bez polskich liter (to nie błąd). Powinno być 7 wierszy, w tym: Rum biały — `baza` (50 ml), Sok z limonki — `kwasny` (20 ml), Cukier — `slodki` (2 łyżeczki), Limonka — `dekoracja` (0.25 szt.).
 
 4. Table Editor → `przepisy`, znajdź `mojito` (kolumna `klucz`) i skopiuj jego `id`. Potem Storage → `zdjecia-przepisow` → folder o tej nazwie → plik kończący się na `-480.webp`: powinien to być obraz Mojito.
-5. Table Editor → `okazje`: 6 okazji ze słowami kluczowymi i dodatkowo „Okazja testowa” (dane tymczasowe).
+5. Table Editor → `okazje`: 6 okazji ze słowami kluczowymi.
 
 **Sprawdzenie ręczne konta (F01):**
 
@@ -194,13 +197,28 @@ npm run start
 
 **Sprawdzenie ręczne dodawania (F06):**
 
-1. Uruchom `npm run dev`, zaloguj się jako `tester_a` i przejdź do barku. Usuń „✕” pozycję „Woda gazowana (testowa)” — komunikat „Usunięto: …” znika sam po ok. 5 sekundach.
+1. Uruchom `npm run dev`, zaloguj się jako `tester_a` i przejdź do barku. Usuń „✕” pozycję „Woda gazowana” — komunikat „Usunięto: …” znika sam po ok. 5 sekundach.
 2. Kliknij „+ Dodaj do barku”, a potem od razu „Dodaj produkt” — widzisz „Wybierz kategorię i produkt z listy”.
 3. Wybierz „Mocne alkohole” → „Havana Club Añejo 7 Años” → „1 l” → „Dodaj produkt”. Karta się zamyka, nowa pozycja ma „1 l”, 100% i znacznik „nowy”, a na dole jest „Dodano: … (1 l)”.
 4. Otwórz kartę ponownie i wybierz „Mocne alkohole” — ten rum jest wyszarzony z dopiskiem „(już w barku)”.
-5. Dodaj „Inne” → „Limonka” → ilość 6 (pozycja „6 szt.” bez paska) oraz „Wino” → „Martini Rosso” → „750 ml”. Barek ma teraz 5 produktów w 3 kategoriach.
+5. Dodaj „Inne” → „Cytryna” → ilość 6 (pozycja „6 szt.” bez paska) oraz „Wino” → „Martini Rosso” → „750 ml”. Barek ze świeżych danych startowych ma teraz 5 produktów w 3 kategoriach. Produkt, który już masz, jest wyszarzony — wtedy go pomiń.
 6. Błąd: w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i spróbuj dodać produkt — pojawia się komunikat o braku połączenia, a wybór zostaje. Wyłącz „Offline”.
 7. Odśwież stronę — dodane pozycje nadal są.
+
+**Sprawdzenie ręczne okazji i propozycji (F08):**
+
+1. Uruchom `npm run dev` (jeśli już działa, odśwież stronę), zaloguj się jako `tester_a`, przejdź do barku i kliknij „Dalej: wybierz okazję →”.
+2. Kliknij „Pokaż propozycje drinków” bez wybierania — nad przyciskiem widzisz „Wybierz okazję albo opisz sytuację własnymi słowami (sekcja 1)”.
+3. Licznik osób: przy 1 nie działa „−”, przy 10 „+”. „Dopasowanie do jedzenia” pokazuje „Ta funkcja będzie dostępna później”.
+4. Kliknij „Letni wieczór” i „Pokaż propozycje drinków” — lista ma 18 drinków, żaden nie ma znacznika „Podobne”.
+5. Kliknij „← Zmień okazję” — wybór nadal jest zaznaczony. Odznacz okazję, wpisz „wieczór filmowy ze Star Wars” i pokaż propozycje — 15 drinków, tych samych co po wybraniu „Wieczór filmowy”. Opisu nie ma w adresie strony.
+6. Opisz „zwykły wtorek” — widzisz „Nie rozpoznaliśmy okazji z opisu” i listę drinków.
+7. Wyczyść opis, wybierz „Randka”, smak „Orzeźwiający” i moc „Lekki” — na górze Bellini i Rossini, pod nimi 3 drinki „Podobne”.
+8. W barku dodaj „Mocne alkohole” → „Havana Club Añejo 7 Años” (jeśli jest wyszarzony, już go masz). Wróć do okazji, odznacz okazję, smak i moc, w sekcji 3 wybierz „Rum ciemny — 2 przepisy” i pokaż propozycje — 2 drinki i „Dla tej bazy mamy tylko 2 przepisy”.
+9. Usuń w barku ten rum i wróć do okazji — w sekcji 3 jest znów „Bez bazy — dobierz za mnie”.
+10. Błąd: na ekranie okazji w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i pokaż propozycje — komunikat o braku połączenia, a wybory zostają. Wyłącz „Offline”.
+11. Barek obsługiwany klawiaturą: klawiszem Tab przejdź na „✕”, naciśnij Enter i poczekaj ok. 5 sekund — po komunikacie nie zostaje biała kreska na dole ekranu.
+12. Usunięte pozycje kont testowych przywraca `npm run dane:startowe`.
 
 **Testy:**
 

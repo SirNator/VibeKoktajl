@@ -4,6 +4,8 @@
 export const EKRAN_LOGOWANIA = '/';
 export const EKRAN_PO_ZALOGOWANIU = '/powitanie';
 export const EKRAN_BARKU = '/barek';
+export const EKRAN_OKAZJI = '/okazja';
+export const EKRAN_PROPOZYCJI = '/propozycje';
 export const EKRAN_KONTA = '/konto';
 export const EKRAN_O_DANYCH = '/dane';
 

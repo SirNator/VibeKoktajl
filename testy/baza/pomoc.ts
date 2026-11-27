@@ -85,8 +85,8 @@ export async function kontoTymczasowe(): Promise<KontoTymczasowe> {
 /** Wypełnia wszystkie cztery tabele użytkownika dla podanego konta. */
 export async function wypelnijDane(id: string): Promise<void> {
   const admin = administrator();
-  const produkt = await idPoKluczu('produkty', 'tymcz-rum');
-  const przepis = await idPoKluczu('przepisy', 'tymcz-rum-z-limonka');
+  const produkt = await idPoKluczu('produkty', 'bacardi-carta-blanca');
+  const przepis = await idPoKluczu('przepisy', 'mojito');
 
   bezBledu(await admin.from('profile').insert({ id, imie: 'Celina' }));
   bezBledu(await admin.from('pozycje_barku').insert({ wlasciciel: id, produkt_id: produkt, pojemnosc_ml: 700 }));

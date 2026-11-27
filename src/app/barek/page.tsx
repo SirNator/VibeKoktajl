@@ -1,12 +1,13 @@
 // E2: barek zalogowanego użytkownika. Czytany z bazy przy każdym otwarciu, więc zmiany
 // z innego urządzenia widać po odświeżeniu.
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { odczytajBarek } from '../../dane/barek.ts';
 import { odczytajKatalog } from '../../dane/katalog.ts';
 import { odczytajImie } from '../../dane/profil.ts';
 import { klientSerwera, wymagajUzytkownika } from '../../dane/serwer.ts';
 import { KOMUNIKATY_BARKU } from '../../domena/barek.ts';
-import { EKRAN_BARKU } from '../../domena/dostep.ts';
+import { EKRAN_BARKU, EKRAN_OKAZJI } from '../../domena/dostep.ts';
 import { ListaBarku } from '../../komponenty/ListaBarku.tsx';
 import { Naglowek } from '../../komponenty/Naglowek.tsx';
 
@@ -26,7 +27,7 @@ export default async function EkranBarku() {
 
   return (
     <>
-      <Naglowek imie={imie} />
+      <Naglowek imie={imie} krok="barek" />
       <main className="strona barek">
         <h1>{imie ? `${imie}, to Twój barek` : 'Twój barek'}</h1>
         <p>Tu widzisz, co masz w domu. Na tej podstawie dobierzemy drinki i policzymy, czego brakuje.</p>
@@ -43,10 +44,9 @@ export default async function EkranBarku() {
               </>
             )}
             <ListaBarku pozycje={barek.pozycje} katalog={katalog.ok ? katalog.produkty : undefined} />
-            {/* Ekran okazji buduje F08. */}
-            <button type="button" className="przycisk-glowny przycisk-dalej" disabled>
-              Dalej: wybierz okazję → <span className="wkrotce">wkrótce</span>
-            </button>
+            <Link className="przycisk-glowny przycisk-dalej" href={EKRAN_OKAZJI}>
+              Dalej: wybierz okazję →
+            </Link>
           </>
         ) : (
           // Przy błędzie nie pokazujemy pustego barku, bo to wyglądałoby na utratę produktów.

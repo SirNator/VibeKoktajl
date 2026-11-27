@@ -15,7 +15,7 @@ export default async function EkranKonta() {
 
   return (
     <>
-      <NaglowekZImieniem aktywne="konto" />
+      <NaglowekZImieniem aktywne="konto" krok={null} />
       <main className="strona">
         <div className="karta">
           <h1>Konto</h1>
