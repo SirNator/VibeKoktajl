@@ -20,7 +20,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzone ręcznie na komputerze; Faza C K2: PASS z uwagą) | „F09: Propozycje z brakami i przeliczeniem” |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (częściowo sprawdzone ręcznie na komputerze; Faza C K2: PASS z uwagami) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C K2: WARNING) | „F12: Wybór drinka i lista zakupów” |
-| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (czeka na Fazę C i sprawdzenie ręczne) | „F16: Odejmowanie zużytych ilości z barku” |
+| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (Faza C: WARNING; czeka na sprawdzenie ręczne) | „F16: Odejmowanie zużytych ilości z barku” |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | do zrobienia | — |
 | F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | do zrobienia | — |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** obowiązkowa Faza C dla F16 w osobnej sesji (DEC-20) i sprawdzenie ręczne F16 (README). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F11 (przed nią decyzja PA-7).
+**Teraz:** sprawdzenie ręczne F16 (README) i decyzja właściciela o znaleziskach F16-Z1 (luki w testach) i F16-Z2 (klawiatura po błędzie) oraz o nowym wniosku w miejsce nieaktualnego z F06 (F16-I7). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F11 (przed nią decyzja PA-7).
+
+Faza C dla F16 27.11.2026: WARNING (`docs/weryfikacja/F16.md`) — KA1–KA9 spełnione, N1–N5 prawdziwe, `npm test` 820/820, 90 prób na bazie deweloperskiej bez niezgodności, kod i treści bez zmian; 2 drobne znaleziska, żadne nie blokuje F11. Nie sprawdzono m.in. telefonu ani klikania na prawdziwej usłudze.
 
 F16 zbudowana 27.11.2026 razem z poprawkami K2-Z3 i K2-Z4. Decyzje właściciela przed budową: PA-18, PA-19 i PA-20 (sekcja 13.1). Właściciel wysłał migrację `20261127180000_odejmowanie_z_barku.sql` na projekt deweloperski; `npm test` 820/820, w tym na bazie deweloperskiej dwa równoczesne wywołania (KA4), błąd w połowie zapisu (KA5) i próby z drugiego konta (KA6). Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px), nie na prawdziwej usłudze i nie na telefonie.
 
