@@ -18,7 +18,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | Średni | K2 / 6 | F03, F15 (porcje przepisów) | zrobione (sprawdzone ręcznie w panelu) | „F04: Przepisy, okazje i zamienniki: import” |
 | F08 | Okazja i dobór propozycji | MVP-1 | Wysoki | K2 / 6–7 | F04, F05 | zrobione (sprawdzone ręcznie na komputerze) | „F08: Okazja i dobór propozycji” |
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzone ręcznie na komputerze) | „F09: Propozycje z brakami i przeliczeniem” |
-| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (czeka na sprawdzenie ręczne) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
+| F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (częściowo sprawdzone ręcznie na komputerze) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | do zrobienia | — |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | do zrobienia | — |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F10 przez właściciela (README, „Sprawdzenie ręczne szczegółów drinka”), potem karta F12 (wybór drinka i lista zakupów). F12 włącza przycisk „Wybieram ten drink” w `komponenty/SzczegolyDrinka.tsx`; liczba osób przychodzi tam z adresu, a wybrana wersja produktów to ostatnia zakładka premium albo dyskont (przy otwartych „Zamiennikach” — ta sprzed nich).
+**Teraz:** karta F12 (wybór drinka i lista zakupów). F12 włącza przycisk „Wybieram ten drink” w `komponenty/SzczegolyDrinka.tsx`; liczba osób przychodzi tam z adresu, a wybrana wersja produktów to ostatnia zakładka premium albo dyskont (przy otwartych „Zamiennikach” — ta sprzed nich).
+
+27.11.2026 właściciel sprawdził F10 ręcznie na komputerze, na bazie deweloperskiej: Cuba Libre na 6 osób na koncie `tester_a` — ilości w zakładce premium oraz w dyskontowej biały rum z marką i siecią sklepów (F10-KA2) i „Brak tańszego odpowiednika” przy soku z limonki, bez uwag. Zapisanej zakładki na drugim urządzeniu (ręczna część F10-KA4), pozostałych kroków z README i telefonu nie sprawdzano.
 
 F10 zbudowana 27.11.2026, bez zmian w bazie (tabela `ustawienia_drinka` i jej reguły są od F00). `npm test` 681/681, w tym na bazie deweloperskiej zapis zakładki widziany w drugiej sesji (KA4) i odmowa dla drugiego konta (KA5). Ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px, z obrazami drinków z plików treści), nie na prawdziwej usłudze i nie na telefonie. F10 sprawdza zbiorcza Faza C po F12 (DEC-20).
 
