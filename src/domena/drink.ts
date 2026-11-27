@@ -1,8 +1,16 @@
 // Ekran szczegółów drinka (karta F10): banner z brakami, produkty premium i dyskontowe
 // oraz zamienniki. Czysta logika: bez bazy i bez przeglądarki. Statusy składników liczy
 // domena/braki.ts, a ilości zapisuje domena/format.ts.
-import { dostepneMl, statusyRodzajow, type Skladnik, type Zapas } from './braki.ts';
-import { iloscSkladnika, mililitry } from './format.ts';
+import {
+  dostepneMl,
+  dostepneSzt,
+  potrzebneSzt,
+  statusyRodzajow,
+  wBarkuWSztukach,
+  type Skladnik,
+  type Zapas,
+} from './braki.ts';
+import { iloscSkladnika, mililitry, pelneSztuki } from './format.ts';
 import { naOsoby, type OpisDrinka } from './karty.ts';
 import { forma } from './wybory.ts';
 
@@ -81,7 +89,12 @@ export function doDokupienia(
     .filter(([, status]) => status !== 'mam')
     .map(([rodzaj, status]) => {
       const { nazwa } = rodzaje[rodzaj];
-      // Przy sztukach i „do uzupełnienia” wystarczy nazwa (jak w prototypie).
+      if (status === 'za_malo' && wBarkuWSztukach(barek, rodzaj)) {
+        const potrzeba = pelneSztuki(potrzebneSzt(skladniki, rodzaj, osoby));
+        const masz = pelneSztuki(dostepneSzt(barek, rodzaj));
+        return { rodzaj, nazwa, opis: `za mało: potrzebujesz ${potrzeba}, masz ${masz}` };
+      }
+      // Przy brakujących sztukach i „do uzupełnienia” wystarczy nazwa (jak w prototypie).
       const potrzeba = skladniki
         .filter((s) => s.rodzaj === rodzaj && s.jednostka !== 'szt' && s.jednostka !== 'do_uzupelnienia')
         .map((s) => iloscSkladnika(s, nazwa, osoby).ilosc)

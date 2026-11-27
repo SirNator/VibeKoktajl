@@ -23,7 +23,8 @@ export type Status = 'mam' | 'za_malo' | 'brakuje';
 
 /**
  * Ile mililitrów to jedna jednostka (PA-8, decyzja właściciela 27.11.2026). Pozostałych
- * jednostek („szt.”, „listki”, „do uzupełnienia”) nie przeliczamy: liczy się sama obecność.
+ * jednostek nie przeliczamy: „szt.” porównujemy z liczbą sztuk w barku, a przy „listkach”
+ * i „do uzupełnienia” liczy się sama obecność.
  */
 export const ML_NA_JEDNOSTKE: Partial<Record<JednostkaSkladnika, number>> = {
   ml: 1,
@@ -49,6 +50,23 @@ export const potrzebneMl = (skladniki: Skladnik[], rodzaj: string, osoby: number
     .filter((s) => s.rodzaj === rodzaj)
     .reduce((suma, s) => suma + (s.ilosc ?? 0) * (ML_NA_JEDNOSTKE[s.jednostka] ?? 0) * osoby, 0);
 
+/** Czy ten rodzaj leży w barku jako sztuki, a nie butelki. */
+export const wBarkuWSztukach = (zapasy: Zapas[], rodzaj: string) =>
+  zapasy.some((z) => z.rodzaj === rodzaj && z.liczbaSztuk !== null);
+
+/** Ile sztuk danego rodzaju jest w barku. */
+export const dostepneSzt = (zapasy: Zapas[], rodzaj: string) =>
+  zapasy.filter((z) => z.rodzaj === rodzaj).reduce((suma, z) => suma + (z.liczbaSztuk ?? 0), 0);
+
+/**
+ * Ile sztuk potrzeba na podaną liczbę osób. Liczą się tylko linijki przepisu w „szt.”: inne
+ * jednostki (łyżeczki, ml, listki) nie dokładają nic (DEC-24).
+ */
+export const potrzebneSzt = (skladniki: Skladnik[], rodzaj: string, osoby: number) =>
+  skladniki
+    .filter((s) => s.rodzaj === rodzaj && s.jednostka === 'szt')
+    .reduce((suma, s) => suma + (s.ilosc ?? 0) * osoby, 0);
+
 /** Stan każdego rodzaju składnika, którego wymaga przepis. */
 export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: number): Map<string, Status> {
   const wynik = new Map<string, Status>();
@@ -58,13 +76,12 @@ export function statusyRodzajow(skladniki: Skladnik[], zapasy: Zapas[], osoby: n
       wynik.set(rodzaj, 'brakuje');
       continue;
     }
-    // Produkt liczony w sztukach tylko sprawdzamy: bez „za mało” (DEC-24, karta F09).
-    if (pozycje.some((z) => z.liczbaSztuk !== null)) {
-      wynik.set(rodzaj, 'mam');
-      continue;
-    }
-    const potrzeba = potrzebneMl(skladniki, rodzaj, osoby);
-    wynik.set(rodzaj, potrzeba > dostepneMl(pozycje, rodzaj) + TOLERANCJA ? 'za_malo' : 'mam');
+    // Przy sztukach w barku i innej jednostce w przepisie potrzeba wychodzi 0, więc wystarcza
+    // sama obecność (DEC-24, karta F09).
+    const wSztukach = wBarkuWSztukach(pozycje, rodzaj);
+    const potrzeba = (wSztukach ? potrzebneSzt : potrzebneMl)(skladniki, rodzaj, osoby);
+    const dostepne = (wSztukach ? dostepneSzt : dostepneMl)(pozycje, rodzaj);
+    wynik.set(rodzaj, potrzeba > dostepne + TOLERANCJA ? 'za_malo' : 'mam');
   }
   return wynik;
 }

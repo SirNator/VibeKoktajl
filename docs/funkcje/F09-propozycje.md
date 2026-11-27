@@ -11,7 +11,7 @@ Użytkownik widzi co najmniej 5 kart drinków i od razu wie, czego brakuje albo 
 ## Zachowanie
 1. E5: nagłówek „Propozycje dla Ciebie”, linia kryteriów (okazja, opis, liczba osób, smak, moc, baza).
 2. Karta: zdjęcie (brak → grafika), nazwa, opis, „Podanie: …”, znaczniki składników: „✓ {rodzaj}”, „za mało: {rodzaj}”, „brakuje: {rodzaj}”; znacznik „Podobne” przy uzupełnieniach (A13); podsumowanie „Do dokupienia na {N} osób: {k} składniki” albo „Masz wszystko na {N} osób”; przycisk „Zobacz szczegóły”.
-3. Obliczenie: potrzeba = ilość ml na 1 drink × liczba osób; dostępne = suma (pojemność × stan%) pozycji tego rodzaju w barku; „za mało”, gdy potrzeba > dostępne; produkty na sztuki — „✓”, jeśli są w barku, także gdy przepis podaje je w innej jednostce (np. cukier w łyżeczkach, kawa w ml), bez „za mało” (DEC-24).
+3. Obliczenie: potrzeba = ilość ml na 1 drink × liczba osób; dostępne = suma (pojemność × stan%) pozycji tego rodzaju w barku; „za mało”, gdy potrzeba > dostępne; produkty na sztuki: gdy przepis podaje je w „szt.” — „za mało”, gdy potrzeba (ilość na 1 drink × liczba osób) > liczba sztuk w barku; gdy w innej jednostce (np. cukier w łyżeczkach, kawa w ml) — „✓”, jeśli są w barku, bez „za mało” (DEC-24; decyzja właściciela 27.11.2026, PA-16).
 4. Bez wyników z F08 (wejście bezpośrednie): „Nie wybrano jeszcze okazji” z przyciskiem do E4.
 
 ## Dane

@@ -128,7 +128,15 @@ describe('banner i nagłówki', () => {
       { rodzaj: 'sok', nazwa: 'Sok', opis: 'potrzebujesz 120 ml' },
       { rodzaj: 'cukier', nazwa: 'Cukier', opis: 'potrzebujesz 6 łyżeczek' },
       { rodzaj: 'lod', nazwa: 'Lód', opis: null },
+      // Potrzeba 1,5 limonki, w barku 1.
+      { rodzaj: 'limonka', nazwa: 'Limonka', opis: 'za mało: potrzebujesz 2 szt., masz 1 szt.' },
     ]);
+  });
+
+  it('brakujące sztuki wymienia samą nazwą', () => {
+    const bez = { ...DRINK, barek: [] };
+
+    expect(doDokupienia(bez, 6)).toContainEqual({ rodzaj: 'limonka', nazwa: 'Limonka', opis: null });
   });
 
   it('przy jednej osobie rumu wystarcza', () => {

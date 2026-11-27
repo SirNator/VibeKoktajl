@@ -23,6 +23,9 @@ const SLOWA: Record<'lyzeczki' | 'krople' | 'listki', Formy> = {
 /** Mililitry zawsze w górę do pełnych; od 1000 ml w litrach z przecinkiem. */
 export const mililitry = (ml: number) => pojemnosc(Math.ceil(ml - TOLERANCJA));
 
+/** Sztuki do kupienia zawsze w górę do pełnych: 1,5 limonki to „2 szt.”. */
+export const pelneSztuki = (ile: number) => `${Math.ceil(ile - TOLERANCJA)} szt.`;
+
 // Części owoców z przepisów: nazwa części według ilości na 1 drink, owoc w dopełniaczu według
 // klucza rodzaju z plików treści.
 const CZESCI = new Map([

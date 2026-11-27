@@ -156,10 +156,19 @@ describe('sztuki', () => {
   it('dokupuje pełne sztuki, w górę, bez liczby butelek', () => {
     expect(teksty([skladnik('limonka', 0.25, 'szt')], [], 6)).toEqual(['Limonka: dokup 2 szt. — Limonka']);
     expect(teksty([skladnik('limonka', 0.1, 'szt')], [], 10)).toEqual(['Limonka: dokup 1 szt. — Limonka']);
+    // 1,25 sztuki: w górę, nie do najbliższej.
+    expect(teksty([skladnik('limonka', 0.25, 'szt')], [], 5)).toEqual(['Limonka: dokup 2 szt. — Limonka']);
   });
 
-  it('gdy są w barku, nie trafiają na listę, nawet jeśli jest ich mało (F09)', () => {
-    expect(lista([skladnik('limonka', 1, 'szt')], [sztuki('limonka', 1)], 10)).toEqual([]);
+  it('gdy jest ich za mało, dokupuje brakujące, w górę', () => {
+    const jedna = [sztuki('limonka', 1)];
+
+    expect(teksty([skladnik('limonka', 1, 'szt')], jedna, 10)).toEqual(['Limonka: dokup 9 szt. — Limonka']);
+    expect(teksty([skladnik('limonka', 0.25, 'szt')], jedna, 10)).toEqual(['Limonka: dokup 2 szt. — Limonka']);
+  });
+
+  it('gdy jest ich dość, nie trafiają na listę', () => {
+    expect(lista([skladnik('limonka', 0.25, 'szt')], [sztuki('limonka', 1)], 4)).toEqual([]);
   });
 });
 

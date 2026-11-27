@@ -338,7 +338,7 @@ describe('braki na liczbę osób (PA-8, DEC-24)', () => {
     expect(status({ ilosc: 4.1, jednostka: 'krople' }, kropelka, 10)).toBe('za_malo');
   });
 
-  it('listki, sztuki i „do uzupełnienia” tylko sprawdzają obecność', () => {
+  it('przy butelce listki, „szt” i „do uzupełnienia” tylko sprawdzają obecność', () => {
     for (const jednostka of ['listki', 'szt', 'do_uzupelnienia'] as const) {
       const ilosc = jednostka === 'do_uzupelnienia' ? null : 1000;
       expect(status({ ilosc, jednostka }, sto, 10), jednostka).toBe('mam');
@@ -346,11 +346,14 @@ describe('braki na liczbę osób (PA-8, DEC-24)', () => {
     }
   });
 
-  it('produkt liczony w barku w sztukach nie ma „za mało”', () => {
+  it('produkt liczony w sztukach ma „za mało” tylko przy jednostce „szt” (DEC-24, PA-16)', () => {
     const sztuka = [zapas({ liczbaSztuk: 1 })];
 
-    expect(status({ ilosc: 2, jednostka: 'lyzeczki' }, sztuka, 10)).toBe('mam');
-    expect(status({ ilosc: 1, jednostka: 'szt' }, sztuka, 10)).toBe('mam');
+    for (const jednostka of ['lyzeczki', 'ml', 'listki'] as const) {
+      expect(status({ ilosc: 2, jednostka }, sztuka, 10), jednostka).toBe('mam');
+    }
+    expect(status({ ilosc: 0.1, jednostka: 'szt' }, sztuka, 10)).toBe('mam');
+    expect(status({ ilosc: 1, jednostka: 'szt' }, sztuka, 10)).toBe('za_malo');
   });
 
   it('sumuje butelki tego samego rodzaju i ilości z dwóch wierszy przepisu', () => {

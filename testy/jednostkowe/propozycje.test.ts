@@ -83,15 +83,35 @@ describe('F09-KA6: produkt na sztuki w innej jednostce (DEC-24)', () => {
     expect(status(cukier, [], 6)).toBe('brakuje');
   });
 
-  it('w jednostce „szt” też nie ma „za mało”', () => {
-    expect(status({ rodzaj: 'limonka', ilosc: 1, jednostka: 'szt' }, [sztuki('limonka', 1)], 10)).toBe('mam');
-  });
-
   it('składnik „do uzupełnienia” sprawdza tylko obecność, także przy butelce', () => {
     const woda: Skladnik = { rodzaj: 'woda', ilosc: null, jednostka: 'do_uzupelnienia' };
 
     expect(status(woda, [butelka('woda', 500, 1)], 10)).toBe('mam');
     expect(status(woda, [], 10)).toBe('brakuje');
+  });
+});
+
+describe('sztuki w jednostce „szt” (decyzja właściciela 27.11.2026, PA-16)', () => {
+  const limonka: Skladnik = { rodzaj: 'limonka', ilosc: 0.25, jednostka: 'szt' };
+
+  it('„✓”, dopóki sztuk wystarcza, potem „za mało”', () => {
+    expect(status(limonka, [sztuki('limonka', 1)], 4)).toBe('mam');
+    expect(status(limonka, [sztuki('limonka', 1)], 5)).toBe('za_malo');
+  });
+
+  it('liczy sumę sztuk ze wszystkich pozycji tego rodzaju', () => {
+    const dwie = [sztuki('limonka', 1), sztuki('limonka', 1)];
+
+    expect(status(limonka, dwie, 8)).toBe('mam');
+    expect(status(limonka, dwie, 9)).toBe('za_malo');
+  });
+
+  it('sumuje ten sam owoc z dwóch linijek przepisu', () => {
+    const dwie: Skladnik[] = [limonka, { rodzaj: 'limonka', ilosc: 0.5, jednostka: 'szt' }];
+    const stan = (osoby: number) => statusyRodzajow(dwie, [sztuki('limonka', 3)], osoby).get('limonka');
+
+    expect(stan(4)).toBe('mam');
+    expect(stan(5)).toBe('za_malo');
   });
 });
 

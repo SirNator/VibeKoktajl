@@ -1,11 +1,10 @@
 // Lista zakupów do wybranego drinka (karta F12): co dokupić, który produkt i ile butelek.
 // Czysta logika: bez bazy i bez przeglądarki. Statusy składników liczy domena/braki.ts.
 import { nazwaZMarka, pojemnosc } from './barek.ts';
-import { dostepneMl, potrzebneMl, statusyRodzajow, type Skladnik } from './braki.ts';
+import { dostepneMl, dostepneSzt, potrzebneMl, potrzebneSzt, statusyRodzajow, type Skladnik } from './braki.ts';
 import { KOMUNIKATY_DRINKA, polecany, type DaneDrinka, type Wersja } from './drink.ts';
-import { iloscSkladnika, mililitry } from './format.ts';
+import { iloscSkladnika, mililitry, pelneSztuki } from './format.ts';
 import { naOsoby } from './karty.ts';
-import { iloscNaOsoby } from './skalowanie.ts';
 
 // Zapas na błąd zapisu liczb zmiennoprzecinkowych.
 const TOLERANCJA = 1e-9;
@@ -36,8 +35,7 @@ export interface PozycjaZakupow {
 }
 
 /**
- * Ile dokupić. Rodzaj liczony w barku w ml: potrzeba minus to, co jest. Sztuki: pełne sztuki
- * w górę. Gdy jednostka przepisu nie pasuje do barku (DEC-24), nie zgadujemy liczby opakowań,
+ * Ile dokupić: potrzeba minus to, co jest w barku. Sztuki zaokrąglamy w górę do pełnych. Gdy jednostka przepisu nie pasuje do barku (DEC-24), nie zgadujemy liczby opakowań,
  * tylko podajemy ilość z przepisu; „do uzupełnienia” nie ma żadnej (decyzja właściciela
  * 27.11.2026).
  */
@@ -53,10 +51,8 @@ function ileDokupic(
     const ml = potrzebneMl(skladniki, rodzaj, osoby) - dostepneMl(barek, rodzaj);
     if (ml > TOLERANCJA) return { opis: `dokup ${mililitry(ml)}`, ml };
   } else {
-    const sztuk = wPrzepisie
-      .filter((s) => s.jednostka === 'szt')
-      .reduce((suma, s) => suma + iloscNaOsoby(s.ilosc ?? 0, osoby), 0);
-    if (sztuk > 0) return { opis: `dokup ${Math.ceil(sztuk - TOLERANCJA)} szt.`, ml: 0 };
+    const sztuk = potrzebneSzt(skladniki, rodzaj, osoby) - dostepneSzt(barek, rodzaj);
+    if (sztuk > TOLERANCJA) return { opis: `dokup ${pelneSztuki(sztuk)}`, ml: 0 };
   }
 
   const zPrzepisu = wPrzepisie
