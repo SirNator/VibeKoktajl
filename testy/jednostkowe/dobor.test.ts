@@ -137,6 +137,42 @@ describe('rozpoznawanie okazji ze słów kluczowych (A6)', () => {
     },
   );
 
+  // Do K2-Z1 liczyło się też słowo z opisu będące początkiem słowa kluczowego.
+  it.each([
+    'wieczór przy kominku',
+    'spotkanie przy herbacie',
+    'mam plan na sobotę',
+    'para na kolację',
+    'będzie nas osiem',
+    'ma ładne imię',
+    'wielka niespodzianka',
+    'światło nad stołem',
+    'podróż dookoła świata',
+    'słońce świeci',
+  ])('zwykłe zdanie „%s” nie wybiera okazji (PA-17)', (opis) => {
+    expect(rozpoznajOkazje(opis, OKAZJE)).toBeNull();
+  });
+
+  it.each([
+    ['wielka randka', 'randka'],
+    ['grill, będzie nas osiem', 'letni-wieczor'],
+    ['czas świąt', 'swieta'],
+    ['w ten czas SWIAT', 'swieta'],
+    ['spotkanie na Mikołaja i Mikołaj w gościach', 'swieta'],
+    ['przy blasku świec', 'randka'],
+    ['jedna świeca', 'randka'],
+    ['tylko chip i cola', 'wieczor-filmowy'],
+  ])('całe słowa i początki: „%s” → %s (PA-17)', (opis, okazja) => {
+    expect(rozpoznajOkazje(opis, OKAZJE)).toBe(okazja);
+  });
+
+  it('słowo ze znakiem „=” nie jest początkiem dłuższych wyrazów', () => {
+    const tylkoCale: Okazja[] = [{ klucz: 'swieta', nazwa: 'Święta', slowaKluczowe: ['=świąt'], kolejnosc: 1 }];
+
+    expect(rozpoznajOkazje('świąt', tylkoCale)).toBe('swieta');
+    expect(rozpoznajOkazje('światło świata', tylkoCale)).toBeNull();
+  });
+
   it('wygrywa okazja z największą liczbą trafień', () => {
     // 1 trafienie dla urodzin, 2 dla wieczoru filmowego.
     expect(rozpoznajOkazje('urodziny: seans i popcorn', OKAZJE)).toBe('wieczor-filmowy');
@@ -148,8 +184,10 @@ describe('rozpoznawanie okazji ze słów kluczowych (A6)', () => {
   });
 
   it('wyraz pasujący do dwóch słów jednej okazji liczy się raz', () => {
-    // „świec” pasuje do „świece” i „świecach” (randka 1), a „grill” i „taras” dają 2 dla lata.
+    // „świec” daje randce 1 trafienie, a „grill” i „taras” 2 dla lata.
     expect(rozpoznajOkazje('świec, grill, taras', OKAZJE)).toBe('letni-wieczor');
+    // „ogrodzie” pasuje do „ogród” i „ogrodzie” (lato 1), a „popcorn” i „seans” dają 2 filmowi.
+    expect(rozpoznajOkazje('ogrodzie, popcorn, seans', OKAZJE)).toBe('wieczor-filmowy');
   });
 });
 

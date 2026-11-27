@@ -10,6 +10,9 @@ export const MIN_PROPOZYCJI = 5;
 /** Krótsze wyrazy nie rozpoznają okazji (docs/plan.md, sekcja 10). */
 const MIN_ZNAKOW_SLOWA = 4;
 
+/** Przed słowem kluczowym: liczy się tylko całe słowo („=świąt” nie łapie „światła”). */
+const CALE_SLOWO = '=';
+
 export interface Przepis {
   klucz: string;
   nazwa: string;
@@ -65,17 +68,19 @@ export interface WynikDoboru {
 
 const wyrazy = (tekst: string) => uprosc(tekst).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
-// Wyraz z opisu zaczyna się od słowa kluczowego albo odwrotnie („filmowy” i „film”).
-const pasujeWyraz = (zOpisu: string, kluczowy: string) =>
-  Math.min(zOpisu.length, kluczowy.length) >= MIN_ZNAKOW_SLOWA &&
-  (zOpisu.startsWith(kluczowy) || kluczowy.startsWith(zOpisu));
+// Wyraz z opisu zaczyna się od słowa kluczowego („filmowy” od „film”). Nigdy odwrotnie, bo
+// zwykłe „przy” wybierałoby „przyjaci…” (PA-17).
+const pasujeWyraz = (zOpisu: string, kluczowy: string, caly: boolean) =>
+  kluczowy.length >= MIN_ZNAKOW_SLOWA && (caly ? zOpisu === kluczowy : zOpisu.startsWith(kluczowy));
 
 /** Liczba miejsc w opisie, w których zaczyna się słowo (albo zwrot) kluczowe okazji. */
 function liczbaTrafien(opis: string[], slowaKluczowe: string[]): number {
-  const zwroty = slowaKluczowe.map(wyrazy).filter((zwrot) => zwrot.length > 0);
+  const zwroty = slowaKluczowe
+    .map((slowo) => ({ czesci: wyrazy(slowo), cale: slowo.startsWith(CALE_SLOWO) }))
+    .filter(({ czesci }) => czesci.length > 0);
   // Zwrot, np. „star wars”, pasuje tylko, gdy kolejne wyrazy opisu pasują po kolei.
   return opis.filter((_, i) =>
-    zwroty.some((zwrot) => zwrot.every((czesc, j) => pasujeWyraz(opis[i + j] ?? '', czesc))),
+    zwroty.some(({ czesci, cale }) => czesci.every((czesc, j) => pasujeWyraz(opis[i + j] ?? '', czesc, cale))),
   ).length;
 }
 

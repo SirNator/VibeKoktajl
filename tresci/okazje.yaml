@@ -1,7 +1,9 @@
 # F15, porcja 4: okazje. Format: docs/plan.md, sekcja 7.
 # Nazwy i kolejność jak w prototypie; słowa kluczowe to propozycja agenta (A6).
 # Słowa to początki wyrazów, żeby łapały odmianę ("urodzin": urodziny, urodzinowy).
-# Reguła dopasowania (F08): bez polskich znaków i wielkich liter, co najmniej 4 znaki.
+# Reguła dopasowania (F08): bez polskich znaków i wielkich liter, co najmniej 4 znaki. Liczy się
+# wyraz z opisu zaczynający się od słowa kluczowego, nigdy odwrotnie (PA-17). Znak "=" przed
+# słowem oznacza całe słowo: "=świąt" pasuje do "świąt", a nie do "światło".
 
 - klucz: urodziny
   nazwa: Urodziny
@@ -15,7 +17,7 @@
 
 - klucz: swieta
   nazwa: Święta
-  slowa_kluczowe: [święta, świątecz, wigili, narodzeni, choink, mikołajk, wielkanoc]
+  slowa_kluczowe: [święta, świątecz, "=świąt", wigili, narodzeni, choink, mikołajk, "=mikołaj", wielkanoc]
   kolejnosc: 2
   porcja: "4"
   status: zaakceptowane
@@ -35,7 +37,7 @@
 
 - klucz: wieczor-filmowy
   nazwa: Wieczór filmowy
-  slowa_kluczowe: [film, kino, kinie, seans, serial, netflix, popcorn, chips, star wars]
+  slowa_kluczowe: [film, kino, kinie, seans, serial, netflix, popcorn, chips, "=chip", star wars]
   kolejnosc: 4
   porcja: "4"
   status: zaakceptowane
@@ -45,7 +47,7 @@
 
 - klucz: randka
   nazwa: Randka
-  slowa_kluczowe: [randk, randce, romant, walentynk, rocznic, ukochan, dwoje, dwojga, świece, świecach]
+  slowa_kluczowe: [randk, randce, romant, walentynk, rocznic, ukochan, dwoje, dwojga, świece, świecach, "=świec", "=świeca"]
   kolejnosc: 5
   porcja: "4"
   status: zaakceptowane
