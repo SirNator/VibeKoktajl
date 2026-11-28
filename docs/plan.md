@@ -22,14 +22,16 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C K2: WARNING) | „F12: Wybór drinka i lista zakupów” |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F16: Odejmowanie zużytych ilości z barku” |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C zbiorcza K3) | „F11: Dopasowanie smaku i mocy” |
-| F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | zrobione (sprawdzone ręcznie; czeka obowiązkowa Faza C) | „F14: Usunięcie konta i danych” |
+| F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F14: Usunięcie konta i danych” |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | do zrobienia | — |
 
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** obowiązkowa Faza C dla F14 (osobna sesja, DEC-20), potem następna karta budowy: F07 (przed nią decyzja o grafice zastępczej i ramce zdjęć, DEC-22). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+**Teraz:** decyzja właściciela o dwóch drobnych znaleziskach z Fazy C F14 (F14-Z1, F14-Z2), potem następna karta budowy: F07 (przed nią decyzja o grafice zastępczej i ramce zdjęć, DEC-22). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+
+Faza C dla F14 28.11.2026: WARNING (`docs/weryfikacja/F14.md`) — KA1–KA6 spełnione, N1–N5 prawdziwe, `npm test` 982/982 (w drugim przebiegu; pierwszy zatrzymał limit logowań usługi), 76 prób na bazie deweloperskiej na kontach tymczasowych bez niezgodności, kod, testy i treści bez zmian; 2 drobne znaleziska (luki w testach, testy zostawiają konta tymczasowe przy limicie logowań), żadne nie blokuje F07. Przed bramką prawdziwych danych: PA-22 na produkcji, przegląd tekstu o kopiach i usunięcie konta próbnego w wersji wdrożonej. Nie sprawdzono m.in. telefonu, czytnika ekranu ani klikania w przeglądarce na prawdziwej usłudze.
 
 28.11.2026 właściciel sprawdził F14 ręcznie na bazie deweloperskiej, krok po kroku, na koncie próbnym: rejestracja i pytanie o imię, dodanie produktu, wybór Mojito z listą zakupów; ostrzeżenie, działanie przycisków i „Anuluj”; bez sieci komunikat o braku połączenia; po usunięciu „Konto zostało usunięte” i nieudane logowanie; w tabelach `profile`, `pozycje_barku`, `ustawienia_drinka` i `wybory_drinka` żadnego wiersza tego konta; nowe konto z tym samym nickiem ma pusty barek (F14-KA6) i zostało potem usunięte. W SQL Editor tabela `auth.audit_log_entries` nie ma ani jednego wpisu (PA-22). Nie sprawdzano telefonu ani czytnika ekranu; nie potwierdzono osobno listy „Źródeł danych”, ekranu „Zakupy” na nowym koncie ani opinii o tekście „Twoje dane”.
 
