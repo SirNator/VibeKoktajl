@@ -10,6 +10,7 @@ import {
   type Skladnik,
   type Zapas,
 } from './braki.ts';
+import type { Kategoria } from './barek.ts';
 import type { Dopasowanie, SkladnikDrinka } from './dopasowanie.ts';
 import { iloscSkladnika, mililitry, pelneSztuki } from './format.ts';
 import { naOsoby, type OpisDrinka } from './karty.ts';
@@ -39,6 +40,8 @@ export interface ProduktPolecany {
 
 export interface RodzajDrinka {
   nazwa: string;
+  /** Wybiera grafikę zastępczą produktu bez zdjęcia. */
+  kategoria: Kategoria;
   /** W czym rodzaj jest liczony w barku. */
   jednostka: 'ml' | 'szt';
   premium: ProduktPolecany | null;

@@ -33,6 +33,7 @@ function pozycja(
   return {
     id,
     produktId: `produkt-${id}`,
+    produktKlucz: `produkt-${id}`,
     nazwa,
     marka: 'Marka',
     wycofany: false,
@@ -127,11 +128,14 @@ describe('barek: przegląd', () => {
     expect(screen.queryByRole('listitem')).toBeNull();
   });
 
-  it('„Szczegóły” nie prowadzą jeszcze donikąd (F07)', () => {
+  it('F07: nazwa i „Szczegóły →” prowadzą do ekranu produktu', () => {
     render(<ListaBarku pozycje={PIEC} />);
 
-    expect(screen.queryByRole('link')).toBeNull();
-    expect(screen.getAllByText('Szczegóły → wkrótce')).toHaveLength(5);
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
+      ['1', '2', '3', '4', '5'].map((id) => `/produkt/produkt-${id}`),
+    );
+    expect(screen.getByText('Tanqueray London Dry Gin').closest('a')!.textContent).toContain('Szczegóły →');
+    expect(screen.queryByText('wkrótce')).toBeNull();
   });
 });
 

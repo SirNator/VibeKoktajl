@@ -202,7 +202,7 @@ function Produkty({
         const { produkt, brakTanszego } = polecany(rodzaj, wersja);
         return (
           <li key={`${skladnik.rodzaj}-${i}`} className="skladnik">
-            <MiniaturaProduktu adres={produkt?.miniatura ?? null} />
+            <MiniaturaProduktu adres={produkt?.miniatura ?? null} kategoria={rodzaj.kategoria} />
             <div>
               <p className="wyroznienie">
                 {nazwa && `${nazwa} · `}

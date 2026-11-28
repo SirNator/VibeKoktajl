@@ -20,6 +20,7 @@ vi.mock('../../src/dane/przegladarka.ts', () => ({ klientPrzegladarki: () => ({}
 const pozycja = (id: string, rodzaj: string, nazwa: string, reszta: Partial<PozycjaBarku>): PozycjaBarku => ({
   id,
   produktId: `produkt-${id}`,
+  produktKlucz: `produkt-${id}`,
   nazwa,
   marka: 'bez marki',
   wycofany: false,
@@ -36,6 +37,7 @@ const LIMONKI = pozycja('p-limonka', 'limonka', 'Limonka', { liczbaSztuk: 6 });
 
 const rodzaj = (nazwa: string, jednostka: 'ml' | 'szt' = 'ml') => ({
   nazwa,
+  kategoria: 'inne' as const,
   jednostka,
   premium: null,
   dyskont: null,

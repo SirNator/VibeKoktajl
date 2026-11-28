@@ -9,7 +9,7 @@ export type OdczytBarku = { ok: true; pozycje: PozycjaBarku[] } | { ok: false; b
 
 // Produkt wiążą z rodzajami trzy klucze obce, więc trzeba wskazać właściwy.
 const KOLUMNY = `id, produkt_id, pojemnosc_ml, liczba_sztuk, stan, dodano,
-  produkty ( nazwa, marka, wycofany,
+  produkty ( klucz, nazwa, marka, wycofany,
     rodzaje_skladnikow!produkty_rodzaj_id_fkey ( klucz, nazwa, kategoria ) )`;
 
 interface Wiersz {
@@ -20,6 +20,7 @@ interface Wiersz {
   stan: number | null;
   dodano: string;
   produkty: {
+    klucz: string;
     nazwa: string;
     marka: string;
     wycofany: boolean;
@@ -38,6 +39,7 @@ export async function odczytajBarek(supabase: SupabaseClient): Promise<OdczytBar
     pozycje: (data as unknown as Wiersz[]).map(({ produkty, ...wiersz }) => ({
       id: wiersz.id,
       produktId: wiersz.produkt_id,
+      produktKlucz: produkty.klucz,
       nazwa: produkty.nazwa,
       marka: produkty.marka,
       wycofany: produkty.wycofany,

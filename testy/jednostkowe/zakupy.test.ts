@@ -13,6 +13,7 @@ const produkt = (
 
 const rodzaj = (nazwa: string, premium: ProduktPolecany, reszta: Partial<RodzajDrinka> = {}): RodzajDrinka => ({
   nazwa,
+  kategoria: 'inne',
   jednostka: 'ml',
   premium,
   dyskont: null,

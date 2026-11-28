@@ -46,6 +46,7 @@ const KATALOG: ProduktKatalogu[] = [
 const GIN_W_BARKU: PozycjaBarku = {
   id: 'poz-gin',
   produktId: 'gin',
+  produktKlucz: 'gin',
   marka: 'Marka',
   nazwa: 'Gin',
   wycofany: false,
@@ -60,6 +61,7 @@ const RUM_W_BARKU: PozycjaBarku = {
   ...GIN_W_BARKU,
   id: 'poz-rum',
   produktId: 'rum',
+  produktKlucz: 'rum',
   nazwa: 'Ciemny rum',
   rodzaj: { klucz: 'rum-ciemny', nazwa: 'Ciemny rum', kategoria: 'mocne_alkohole' },
   pojemnoscMl: 1000,

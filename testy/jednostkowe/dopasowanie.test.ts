@@ -148,6 +148,7 @@ describe('F11: suwaki', () => {
 
 const rodzaj = (nazwa: string, jednostka: 'ml' | 'szt' = 'ml'): RodzajDrinka => ({
   nazwa,
+  kategoria: 'inne',
   jednostka,
   premium: { nazwa, marka: 'bez marki', siec: null, miniatura: null, pojemnoscStandardowa: 700 },
   dyskont: null,
@@ -195,6 +196,7 @@ describe('F11 w odejmowaniu z barku (F16, F16-I8)', () => {
   const pozycja = (id: string, rodzaj: string, pojemnoscMl: number, stan: number): PozycjaBarku => ({
     id,
     produktId: id,
+    produktKlucz: id,
     nazwa: rodzaj,
     marka: 'bez marki',
     wycofany: false,

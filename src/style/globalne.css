@@ -481,6 +481,22 @@ a.przycisk-drugorzedny {
   overflow-wrap: anywhere;
 }
 
+/* Opis pozycji jest linkiem do produktu: wygląda jak tekst, a „Szczegóły →” go zdradza. */
+.pozycja-link {
+  display: block;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pozycja-link .pozycja-szczegoly {
+  color: var(--text);
+}
+
+.pozycja-link:hover .pozycja-szczegoly {
+  text-decoration: underline;
+}
+
 .pozycja-nazwa {
   color: var(--text);
 }
@@ -885,13 +901,19 @@ a.przycisk-drugorzedny {
   border-radius: var(--promien);
 }
 
+/* Zdjęcia produktów mają często białe tło: przygaszone nie rażą na czerni (DESIGN.md). */
+img.miniatura,
+img.zdjecie-produktu {
+  filter: brightness(0.9);
+}
+
 .miniatura.obraz-zastepczy {
   display: flex;
 }
 
-.miniatura svg {
-  width: 32px;
-  height: 38px;
+.miniatura .sylwetka {
+  width: 100%;
+  height: 100%;
 }
 
 .skladnik-siec {
@@ -1023,4 +1045,58 @@ a.przycisk-drugorzedny {
 .przycisk-usun-konto:disabled:hover {
   color: var(--text);
   border-color: var(--err);
+}
+
+/* Szczegóły produktu (E3). Link powrotu nie rozciąga się na całą szerokość. */
+.produkt .przycisk-powrot {
+  align-self: flex-start;
+}
+
+/* Ciemny kwadrat z linią; zdjęcie w całości, bez przycinania. */
+.ramka-zdjecia {
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  padding: var(--odstep-4);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--promien);
+}
+
+.zdjecie-produktu {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.zdjecie-produktu.obraz-zastepczy {
+  display: flex;
+}
+
+.zdjecie-produktu .sylwetka {
+  width: 100%;
+  height: 100%;
+}
+
+.strona ul.cechy-smaku,
+.strona ul.pasujace-drinki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-2) var(--odstep-4);
+  margin: var(--odstep-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cechy-smaku .znacznik {
+  color: var(--text);
+}
+
+.cechy-produktu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--odstep-3) var(--odstep-5);
 }

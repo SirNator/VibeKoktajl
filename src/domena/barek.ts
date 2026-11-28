@@ -41,6 +41,8 @@ export interface ProduktKatalogu {
 export interface PozycjaBarku {
   id: string;
   produktId: string;
+  /** Klucz produktu w katalogu: z niego powstaje adres ekranu produktu. */
+  produktKlucz: string;
   nazwa: string;
   marka: string;
   wycofany: boolean;

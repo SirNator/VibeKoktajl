@@ -30,6 +30,7 @@ const ZAMIENNIK = 'Koktajl 0%: sok jabłkowy zamiast alkoholu.';
 
 const rodzaj = (nazwa: string, reszta: Partial<RodzajDrinka> = {}): RodzajDrinka => ({
   nazwa,
+  kategoria: 'inne',
   jednostka: 'ml',
   premium: { nazwa, marka: 'Marka', siec: null, miniatura: null, pojemnoscStandardowa: 700 },
   dyskont: null,
@@ -386,6 +387,7 @@ describe('odejmowanie z barku (F16) z ustawieniami drinka', () => {
   const pozycja = (rodzajSkladnika: string): PozycjaBarku => ({
     id: rodzajSkladnika,
     produktId: rodzajSkladnika,
+    produktKlucz: rodzajSkladnika,
     nazwa: rodzajSkladnika,
     marka: 'bez marki',
     wycofany: false,

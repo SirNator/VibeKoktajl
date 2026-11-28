@@ -16,6 +16,7 @@ import {
 const POZYCJA: PozycjaBarku = {
   id: '1',
   produktId: 'produkt-1',
+  produktKlucz: 'produkt-1',
   nazwa: 'Gin',
   marka: 'Marka',
   wycofany: false,

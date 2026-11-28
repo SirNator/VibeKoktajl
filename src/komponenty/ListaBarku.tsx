@@ -2,6 +2,7 @@
 
 // E2: dodawanie, karty kategorii z pozycjami barku i usuwanie „✕”. Zapisy idą z przeglądarki
 // prosto do bazy; pozycja znika i pojawia się „Usunięto” dopiero po zapisie.
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { usunPozycje } from '../dane/barek.ts';
@@ -17,6 +18,7 @@ import {
   type PozycjaBarku,
   type ProduktKatalogu,
 } from '../domena/barek.ts';
+import { adresProduktu } from '../domena/produkt.ts';
 import { DodawanieProduktu, type DodanaPozycja } from './DodawanieProduktu.tsx';
 import { useGotowy } from './useGotowy.ts';
 
@@ -127,7 +129,8 @@ export function ListaBarku({
               const stan = stanWProcentach(pozycja);
               return (
                 <li key={pozycja.id} className={pozycja.id === nowa ? 'pozycja pozycja-nowa' : 'pozycja'}>
-                  <div className="pozycja-opis">
+                  {/* Cały opis prowadzi do produktu, więc można kliknąć też nazwę. */}
+                  <Link className="pozycja-opis pozycja-link" href={adresProduktu(pozycja.produktKlucz)}>
                     <p className="pozycja-nazwa">
                       {nazwa}
                       {pozycja.id === nowa && <span className="znacznik znacznik-nowy"> nowy</span>}
@@ -136,9 +139,8 @@ export function ListaBarku({
                       {pozycja.rodzaj.nazwa} · {ilosc(pozycja)}
                     </p>
                     {pozycja.wycofany && <p className="znacznik znacznik-uwaga">wycofany</p>}
-                    {/* Ekran produktu buduje F07; do tego czasu to nie jest link. */}
-                    <p className="znacznik">Szczegóły → wkrótce</p>
-                  </div>
+                    <p className="znacznik pozycja-szczegoly">Szczegóły →</p>
+                  </Link>
                   {stan !== null && (
                     <div className="pozycja-stan">
                       <span className="pasek" aria-hidden="true">

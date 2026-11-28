@@ -6,6 +6,7 @@ Wersja 1 (ciemny ze złotym akcentem) jest w historii gita.
 Poprawki z 16.11.2026 (DEC-22): etykiety, znaczniki i nawigacja mają 14 px zamiast 11–12 px; fonty są serwowane z własnej domeny aplikacji, nie z serwerów Google.
 Poprawki z 26.11.2026 (F01, za zgodą właściciela): dopisany wygląd logowania i rejestracji; doprecyzowana nawigacja na ekranie powitalnym.
 Poprawka z 26.11.2026 (wybór właściciela, PA-2, DEC-25): zamiast gradientu z sylwetką szklanki — fotorealistyczne obrazy drinków z Gemini (wcześniejszy wybór ilustracji zastąpiony).
+Poprawka z 28.11.2026 (F07, wybór właściciela, DEC-22): ramka zdjęć produktów (wariant ciemny) i grafika zastępcza według kategorii.
 
 Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
@@ -73,6 +74,8 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px, jedno zdanie, pole imienia i przycisk główny.
 - **Logowanie i rejestracja:** karta jak na ekranie powitalnym, dwie zakładki-pigułki, pola z linią na dole, błąd pod polem w kolorze błędu (`--err`), jeden przycisk główny.
 - **„Zdjęcia” drinków:** fotorealistyczne obrazy w jednym stylu — czarne tło, poświata w kolorze drinka, czarny granitowy blat z odbiciem, kryształ szlifowany w romby (kubki metalowe bez wzoru); proporcje 4:3, 0 px zaokrąglenia — jedyny element z kolorem. Opis stylu (wzorzec zaakceptowany 26.11.2026): `docs/wzor-grafik/prompt-gemini.md`; pliki: `tresci/zdjecia/przepisy/`. Cienie i poświata na obrazach nie podlegają zasadzie „bez cieni i gradientów w interfejsie”.
+- **Zdjęcia produktów:** ciemny kwadrat `--surface2` o boku najwyżej 320 px, linia 1 px `--border`, 0 px zaokrąglenia, margines wewnętrzny 16 px. Zdjęcie w całości (bez przycinania), przygaszone do 90% jasności, żeby białe tło nie raziło na czerni. Miniatury przy składnikach drinka (64 px, bez linii i marginesu) są przygaszone tak samo.
+- **Produkt bez zdjęcia:** w tym samym miejscu biała sylwetka z linii, bez napisu, według kategorii: butelka mocnego alkoholu, butelka wina, butelka piwa, a dla „inne” słoik. Czytnik ekranu czyta „Brak zdjęcia produktu”. Dotyczy dużego zdjęcia i miniatur; drink bez obrazu ma ikonę kieliszka.
 - **Stopka „Prototyp — dane fikcyjne”:** mono 11 px, wersaliki, na czarnym tle.
 
 ## Odstępstwa od źródła (świadome)

@@ -81,6 +81,7 @@ describe('sztuki i „do uzupełnienia”', () => {
 
 const rodzaj = (nazwa: string, reszta: Partial<RodzajDrinka> = {}): RodzajDrinka => ({
   nazwa,
+  kategoria: 'inne',
   jednostka: 'ml',
   premium: { nazwa: `${nazwa} premium`, marka: 'Marka', siec: null, miniatura: null, pojemnoscStandardowa: 700 },
   dyskont: { nazwa: `${nazwa} tani`, marka: 'Marka', siec: 'Sklep', miniatura: null, pojemnoscStandardowa: 500 },

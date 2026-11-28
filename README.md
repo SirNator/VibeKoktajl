@@ -26,7 +26,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F12 | Wybór drinka i lista zakupów | MVP-1 | zrobione | testy 726/726, w tym jeden wybór na konto, odczyt w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze i telefonie (lista, zastąpienie wyboru, brakująca limonka, „Masz wszystko, co potrzeba”, drugie konto, brak sieci, ten sam wybór na telefonie); Faza C (zbiorcza K2, 27.11.2026): WARNING (`docs/weryfikacja/K2.md`); K2-Z2 poprawione 27.11.2026, K2-Z3 (komunikat bez sieci) poprawione przy F16 |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | zrobione | testy 820/820, w tym jednorazowe odjęcie (także dwa równoczesne wywołania), „wszystko albo nic” i odmowa dla drugiego konta na bazie deweloperskiej; migracja wysłana tam 27.11.2026; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze kroki z README, także klawiaturę po braku sieci i wąskie okno (nie na telefonie); Faza C (27.11.2026): WARNING (`docs/weryfikacja/F16.md`), 2 drobne znaleziska F16-Z1 i F16-Z2 poprawione 27.11.2026 (testy 833/833; w F16-Z1 bez rzadkiego przypadku butelek i sztuk naraz) |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | zrobione | testy 903/903, w tym zapis suwaków widziany w drugiej sesji, odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze suwaki, wersję bez alkoholu, listę zakupów i podsumowanie odejmowania, brak sieci i drugie konto, a na telefonie zachowane ustawienia (bez przesuwania suwaków na telefonie i bez samego odjęcia); Faza C (zbiorcza K3) jeszcze nie |
-| F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
+| F07 | Szczegóły produktu | MVP-2 | zrobione | testy 1036/1036, w tym odczyt produktu i brak cudzej ilości dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); sprawdzenie ręczne i Faza C (zbiorcza K3) jeszcze nie |
 | F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
 | F14 | Usunięcie konta i danych | MVP-2 | zrobione | testy 982/982, w tym usunięcie kont tymczasowych na bazie deweloperskiej (dane drugiego konta i `tester_b` bez zmian, odmowa usunięcia cudzego konta, błąd usługi zostawia dane); usunięcie przez uruchomioną aplikację i bazę deweloperską; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na bazie deweloperskiej potwierdzenie z anulowaniem, brak sieci, usunięcie, nieudane logowanie, brak wierszy w czterech tabelach i pusty barek nowego konta z tym samym nickiem (nie na telefonie); Faza C (obowiązkowa) 28.11.2026: WARNING, `npm test` 982/982, 76 prób na bazie deweloperskiej bez niezgodności, 2 drobne znaleziska (`docs/weryfikacja/F14.md`), oba poprawione po raporcie (testy 998/998) |
 
@@ -39,11 +39,12 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
-- Zdjęcie ma 31 z 87 produktów; pozostałe mają na ekranie drinka prostą grafikę z kieliszkiem (ostateczny wygląd powstaje ze szczegółami produktu, F07). Barek to lista bez zdjęć. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
+- Zdjęcie ma 31 z 87 produktów; pozostałe mają na ekranie produktu i drinka sylwetkę butelki albo słoika według kategorii (słoik dostają też np. limonka i lód). Barek to lista bez zdjęć. Po wymianie zdjęcia produktu przez ok. godzinę może być widać stare. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
 - Sztuki aplikacja liczy tylko wtedy, gdy przepis podaje je w sztukach (limonka, cytryna, pomarańcza): wtedy pokazuje „za mało” i ile dokupić. Przy innych jednostkach (np. cukier w łyżeczkach, kawa w ml, mięta w listkach) sprawdza tylko, czy produkt jest w barku.
 - Okazję z własnego opisu aplikacja rozpoznaje po słowach kluczowych, bez rozumienia zdania.
-- „Szczegóły” produktu i „Dopasowanie do jedzenia” jeszcze nie działają.
+- „Dopasowanie do jedzenia” jeszcze nie działa.
+- Ze szczegółów produktu nie można go dodać ani edytować; dodaje się tylko z barku.
 - Odjęcia z barku nie można cofnąć ani poprawić ręcznie: pozycję trzeba usunąć i dodać od nowa. Po odjęciu lista zakupów znika do czasu nowego wyboru.
 - Stan butelki po odjęciu jest zaokrąglany do pełnych procentów (nie niżej niż 1%).
 - Pamiętany jest tylko ostatni wybrany drink; nowy wybór zastępuje poprzedni.
@@ -309,6 +310,19 @@ npm run start
 7. Spróbuj się zalogować tym nickiem i hasłem — „Nieprawidłowy nick lub hasło”.
 8. W panelu Supabase: w „Authentication” → „Users” konta nie ma; w „Table Editor” w tabelach `profile` (kolumna `id`) oraz `pozycje_barku`, `ustawienia_drinka` i `wybory_drinka` (kolumna `wlasciciel`) filtr „równa się” skopiowanemu UID nie zwraca żadnego wiersza.
 9. Załóż konto z tym samym nickiem — aplikacja pyta o imię, a barek jest pusty (F14-KA6). Na koniec usuń to konto tak samo.
+
+**Sprawdzenie ręczne szczegółów produktu (F07):**
+
+1. Uruchom `npm.cmd run dane:startowe` (dokłada brakujące produkty startowe), potem `npm.cmd run dev` (jeśli już działa, odśwież stronę). Zaloguj się jako `tester_b` i kliknij „Barek”.
+2. Kliknij nazwę „Tanqueray London Dry Gin”: zdjęcie w ciemnym kwadracie bez podpisu, „Mocne alkohole”, nazwa, „Gin”, opis, cechy smaku, pojemność i stan z Twojego barku, moc, pochodzenie i lista „Pasuje do drinków” (F07-KA1).
+3. Kliknij jeden z drinków — otwiera się ekran drinka (F07-KA5). Wróć przyciskiem „Wstecz” przeglądarki, potem „← Wróć do barku”.
+4. Kliknij „Freeway Tonic Water”: zamiast zdjęcia biała sylwetka słoika (F07-KA2).
+5. http://localhost:3000/produkt/castelgy-london-dry — sylwetka butelki i „Stan w Twoim barku: nie masz tego produktu”.
+6. http://localhost:3000/produkt/bacardi-carta-blanca (produkt z barku `tester_a`) — widzisz opis, ale „nie masz tego produktu” (F07-KA4; o ile `tester_b` go sobie nie dodał).
+7. http://localhost:3000/produkt/nie-ma-takiego — „Nie znaleziono produktu” i przycisk powrotu (F07-KA3).
+8. Zaloguj się jako `tester_a` i otwórz „Limonka”: liczba sztuk bez procentu.
+9. Na ekranie drinka (np. http://localhost:3000/drink/mojito) małe obrazki produktów bez zdjęcia to sylwetki.
+10. W wąskim oknie nic nie trzeba przewijać w bok.
 
 **Testy:**
 

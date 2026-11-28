@@ -21,6 +21,7 @@ const pozycja = (rodzaj: string, reszta: Partial<PozycjaBarku>): PozycjaBarku =>
   return {
     id: `p${numer}`,
     produktId: `produkt-${numer}`,
+    produktKlucz: `produkt-${numer}`,
     nazwa: NAZWY[rodzaj],
     marka: 'bez marki',
     wycofany: false,

@@ -5,6 +5,8 @@ import { TRASA_USUWANIA_KONTA } from './usuwanie-konta.ts';
 export const EKRAN_LOGOWANIA = '/';
 export const EKRAN_PO_ZALOGOWANIU = '/powitanie';
 export const EKRAN_BARKU = '/barek';
+/** Z kluczem produktu z katalogu. */
+export const EKRAN_PRODUKTU = '/produkt';
 export const EKRAN_OKAZJI = '/okazja';
 export const EKRAN_PROPOZYCJI = '/propozycje';
 /** Bez klucza przepisu: ostatnio oglądany drink. */

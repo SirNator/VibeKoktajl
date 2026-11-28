@@ -44,6 +44,7 @@ const DRINK: DaneDrinka = {
   rodzaje: {
     rum: {
       nazwa: 'Rum',
+      kategoria: 'mocne_alkohole',
       jednostka: 'ml',
       premium: produkt('Drogi', 700),
       dyskont: produkt('Tani', 500, 'Sklep Testowy'),
@@ -52,6 +53,7 @@ const DRINK: DaneDrinka = {
     },
     likier: {
       nazwa: 'Likier',
+      kategoria: 'mocne_alkohole',
       jednostka: 'ml',
       premium: produkt('Jedyny', 700),
       dyskont: null,

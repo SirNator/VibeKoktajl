@@ -64,6 +64,7 @@ const DRINK: DaneDrinka = {
   rodzaje: {
     'rum-bialy': {
       nazwa: 'Biały rum',
+      kategoria: 'mocne_alkohole',
       jednostka: 'ml',
       premium: produkt('Carta Droga', 'Wytwórnia'),
       dyskont: produkt('Rum Tani', 'Marka Sklepu', 'Sklep Testowy'),
@@ -72,6 +73,7 @@ const DRINK: DaneDrinka = {
     },
     likier: {
       nazwa: 'Likier',
+      kategoria: 'mocne_alkohole',
       jednostka: 'ml',
       premium: produkt('Likier Jedyny', 'Destylarnia', 'Sklep Premium'),
       dyskont: null,
@@ -80,6 +82,7 @@ const DRINK: DaneDrinka = {
     },
     cukier: {
       nazwa: 'Cukier',
+      kategoria: 'inne',
       jednostka: 'szt',
       premium: bezMarki('Cukier'),
       dyskont: bezMarki('Cukier'),
@@ -88,6 +91,7 @@ const DRINK: DaneDrinka = {
     },
     limonka: {
       nazwa: 'Limonka',
+      kategoria: 'inne',
       jednostka: 'szt',
       premium: LIMONKA,
       dyskont: LIMONKA,
@@ -228,6 +232,11 @@ describe('zakładki ze składnikami', () => {
       fireEvent.error(document.querySelector('img.miniatura')!);
     });
     expect(miniatury()).toEqual(['DIV', 'IMG', 'DIV', 'DIV']);
+    // Od F07 zastępcza miniatura to sylwetka według kategorii rodzaju.
+    expect(screen.getAllByRole('img', { name: 'Brak zdjęcia produktu' })).toHaveLength(3);
+    expect(
+      [...document.querySelectorAll('.miniatura svg')].map((s) => s.getAttribute('data-kategoria')),
+    ).toEqual(['mocne_alkohole', 'inne', 'inne']);
   });
 
   it('bez obrazu drinka jest grafika zastępcza', async () => {

@@ -2,6 +2,7 @@
 // i ustawienia drinka zalogowanego użytkownika. Czyje to dane, wynika z sesji; pilnują tego
 // reguły w bazie (N1).
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Kategoria } from '../domena/barek.ts';
 import type { JednostkaSkladnika, Rola } from '../domena/braki.ts';
 import { BEZ_DOPASOWANIA, type Dopasowanie } from '../domena/dopasowanie.ts';
 import type { DaneDrinka, ProduktPolecany, Wersja } from '../domena/drink.ts';
@@ -17,7 +18,7 @@ const POLECANY = 'nazwa, marka, siec_sklepow, zdjecie, pojemnosc_standardowa, mo
 // Rodzaj wiążą z produktami trzy klucze obce, więc trzeba wskazać właściwe.
 const PRZEPIS = `id, klucz, nazwa, opis, zdjecie, kroki, zamiennik_bezalkoholowy,
   skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow (
-    klucz, nazwa, jednostka, alkohol, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
+    klucz, nazwa, kategoria, jednostka, alkohol, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
     premium:produkty!rodzaje_produkt_premium ( ${POLECANY} ),
     dyskont:produkty!rodzaje_produkt_dyskont ( ${POLECANY} ) ) )`;
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
@@ -61,6 +62,7 @@ interface WierszPrzepisu {
     rodzaje_skladnikow: {
       klucz: string;
       nazwa: string;
+      kategoria: Kategoria;
       jednostka: 'ml' | 'szt';
       alkohol: boolean;
       zamiennik_alkoholowy: string | null;
@@ -139,6 +141,7 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
           r.klucz,
           {
             nazwa: r.nazwa,
+            kategoria: r.kategoria,
             jednostka: r.jednostka,
             premium: polecany(r.premium),
             dyskont: polecany(r.dyskont),
