@@ -25,7 +25,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | zrobione | testy 681/681, w tym zapis zakładki widziany w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze zakładki premium i dyskontową Cuba Libre na 6 osób (nie sprawdził zapisanej zakładki na drugim urządzeniu ani telefonu); Faza C (zbiorcza K2, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K2.md`) |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | zrobione | testy 726/726, w tym jeden wybór na konto, odczyt w drugiej sesji i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer, 375 i 320 px); 27.11.2026 właściciel sprawdził ręcznie na komputerze i telefonie (lista, zastąpienie wyboru, brakująca limonka, „Masz wszystko, co potrzeba”, drugie konto, brak sieci, ten sam wybór na telefonie); Faza C (zbiorcza K2, 27.11.2026): WARNING (`docs/weryfikacja/K2.md`); K2-Z2 poprawione 27.11.2026, K2-Z3 (komunikat bez sieci) poprawione przy F16 |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | zrobione | testy 820/820, w tym jednorazowe odjęcie (także dwa równoczesne wywołania), „wszystko albo nic” i odmowa dla drugiego konta na bazie deweloperskiej; migracja wysłana tam 27.11.2026; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); ręcznie przez właściciela jeszcze nie; Faza C (27.11.2026): WARNING (`docs/weryfikacja/F16.md`), 2 drobne znaleziska F16-Z1 i F16-Z2 poprawione 27.11.2026 (testy 833/833; w F16-Z1 bez rzadkiego przypadku butelek i sztuk naraz) |
-| F11 | Dopasowanie smaku i mocy | MVP-2 | do zrobienia | — |
+| F11 | Dopasowanie smaku i mocy | MVP-2 | zrobione | testy 903/903, w tym zapis suwaków widziany w drugiej sesji, odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); ręcznie przez właściciela jeszcze nie; Faza C (zbiorcza K3) jeszcze nie |
 | F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
 | F14 | Usunięcie konta i danych | MVP-2 | do zrobienia | — |
@@ -49,7 +49,8 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Pamiętany jest tylko ostatni wybrany drink; nowy wybór zastępuje poprzedni.
 - Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
 - Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
-- Ilości na ekranie drinka są dokładnie z przepisu: suwaków smaku i mocy jeszcze nie ma.
+- Suwaki smaku i mocy zmieniają ekran drinka, listę zakupów i odejmowanie z barku, ale nie karty propozycji: karta może mówić „Masz wszystko”, a ekran drinka „za mało”.
+- Zamiennik bezalkoholowy to opis: jego składników nie ma na liście zakupów, nie są odejmowane z barku, a zmiany, które opis wprowadza w pozostałych składnikach, nie są wliczone w ilości.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
@@ -280,6 +281,21 @@ npm run start
 9. Dwie karty: wybierz drink, otwórz http://localhost:3000/wybor w dwóch kartach przeglądarki. W pierwszej odejmij, w drugiej (bez odświeżania) kliknij „Przygotowałem — odejmij z barku” — od razu pokazuje „Odjęto z barku ✓”, a barek nie zmienia się drugi raz.
 10. Nie ma czego odjąć: zaloguj się jako `tester_b` (barek z ginem i tonikiem), wybierz Cuba Libre i kliknij „Przygotowałem — odejmij z barku” — „Nie ma czego odjąć z barku” i tylko przycisk „Anuluj”.
 11. W wąskim oknie przeglądarki (albo na telefonie) nic nie trzeba przewijać w bok. Usunięte pozycje kont testowych przywraca `npm.cmd run dane:startowe`.
+
+**Sprawdzenie ręczne suwaków smaku i mocy (F11):**
+
+1. Uruchom `npm.cmd run dane:startowe`, potem `npm.cmd run dev` (jeśli już działa, odśwież stronę), zaloguj się jako `tester_a` i wejdź na http://localhost:3000/drink/mojito?osoby=6. Pod składnikami jest karta „Dostosuj do swojego gustu” z trzema suwakami. Jeśli któryś nie stoi na środku, kliknij „Przywróć przepis”.
+2. Przesuń „Kwaśność” o jeden w lewo (−1): sok z limonki zmienia się ze 120 ml na 90 ml.
+3. Przesuń „Moc” na −1: biały rum zmienia się z 300 ml na 225 ml i pojawia się „Zamiennik bezalkoholowy” z przyciskiem „Użyj zamiennika”.
+4. Kliknij „Użyj zamiennika”: w obu zakładkach z produktami zamiast rumu jest blok „Zamiast alkoholu”, a przy suwaku mocy napis „bez alkoholu”.
+5. Odśwież stronę — ustawienia zostały. Wyloguj się, zaloguj na telefonie (jak w kroku 4 sprawdzenia konta: `npm.cmd run build`, `npm.cmd run start`, adres z linii „Network”) i otwórz Mojito — suwaki stoją tak samo (F11-KA4).
+6. Kliknij „Wybieram ten drink”: na liście zakupów nie ma rumu. Kliknij „Przygotowałem — odejmij z barku”: w podsumowaniu nie ma rumu, a sok z limonki (jeśli go masz) ubywa 90 ml. Kliknij „Anuluj”.
+7. Wróć na Mojito i kliknij „Przywróć przepis”: wszystkie suwaki na środku, ilości jak w przepisie.
+8. Margarita (http://localhost:3000/drink/margarita?osoby=2): „Moc” −1 i „Użyj zamiennika” — znikają tequila i likier pomarańczowy, a suwak słodyczy jest wyszarzony z opisem.
+9. Przepis bez kwaśnych składników (http://localhost:3000/drink/negroni): suwak kwaśności wyszarzony z napisem „Ten drink nie ma kwaśnych składników”.
+10. Błąd zapisu: w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i przesuń suwak — ilości się zmieniają i pojawia się „Brak połączenia z internetem. VibeKoktajl działa online.”. Wyłącz „Offline” i przesuń suwak jeszcze raz — komunikat znika.
+11. Zaloguj się jako `tester_b` i otwórz Mojito — suwaki stoją na środku (ustawienia `tester_a` są tylko jego konta).
+12. W wąskim oknie nic nie trzeba przewijać w bok.
 
 **Testy:**
 

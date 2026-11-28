@@ -7,6 +7,7 @@ import EkranDrinka from '../../src/app/drink/[klucz]/page.tsx';
 import EkranOstatniegoDrinka from '../../src/app/drink/page.tsx';
 import { odczytajDrinka, zapiszWersje } from '../../src/dane/drink.ts';
 import { odczytajImie } from '../../src/dane/profil.ts';
+import { BEZ_DOPASOWANIA } from '../../src/domena/dopasowanie.ts';
 import type { DaneDrinka, ProduktPolecany } from '../../src/domena/drink.ts';
 import { BEZ_WYBORU } from '../../src/domena/wybory.ts';
 import { OstatniDrink } from '../../src/komponenty/OstatniDrink.tsx';
@@ -21,7 +22,11 @@ import { wstrzymana } from './pomoc.ts';
 
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
-vi.mock('../../src/dane/drink.ts', () => ({ odczytajDrinka: vi.fn(), zapiszWersje: vi.fn() }));
+vi.mock('../../src/dane/drink.ts', () => ({
+  odczytajDrinka: vi.fn(),
+  zapiszDopasowanie: vi.fn(),
+  zapiszWersje: vi.fn(),
+}));
 vi.mock('../../src/dane/profil.ts', () => ({ odczytajImie: vi.fn() }));
 vi.mock('../../src/dane/przegladarka.ts', () => ({ klientPrzegladarki: () => ({}) }));
 vi.mock('../../src/dane/serwer.ts', () => ({ klientSerwera: async () => ({}), wymagajUzytkownika: vi.fn() }));
@@ -51,10 +56,10 @@ const DRINK: DaneDrinka = {
   kroki: ['Wlej rum.', 'Zamieszaj.'],
   zamiennikBezalkoholowy: 'Koktajl 0%: woda zamiast rumu.',
   skladniki: [
-    { rodzaj: 'rum-bialy', ilosc: 60, jednostka: 'ml' },
-    { rodzaj: 'likier', ilosc: 120, jednostka: 'ml' },
-    { rodzaj: 'cukier', ilosc: 1, jednostka: 'lyzeczki' },
-    { rodzaj: 'limonka', ilosc: 0.25, jednostka: 'szt' },
+    { rodzaj: 'rum-bialy', ilosc: 60, jednostka: 'ml', rola: 'baza', alkohol: true },
+    { rodzaj: 'likier', ilosc: 120, jednostka: 'ml', rola: 'slodki', alkohol: true },
+    { rodzaj: 'cukier', ilosc: 1, jednostka: 'lyzeczki', rola: 'slodki', alkohol: false },
+    { rodzaj: 'limonka', ilosc: 0.25, jednostka: 'szt', rola: 'dekoracja', alkohol: false },
   ],
   rodzaje: {
     'rum-bialy': {
@@ -95,6 +100,7 @@ const DRINK: DaneDrinka = {
     { rodzaj: 'limonka', pojemnoscMl: null, liczbaSztuk: 2, stan: null },
   ],
   wersja: 'premium',
+  dopasowanie: BEZ_DOPASOWANIA,
 };
 
 const pokaz = async (osoby = 6, zmiany: Partial<DaneDrinka> = {}) => {
@@ -165,12 +171,12 @@ describe('E6: nagłówek i banner', () => {
     expect(screen.getByRole('link', { name: 'zmień liczbę osób' }).getAttribute('href')).toBe('/okazja');
   });
 
-  it('„Wybieram ten drink” jest aktywny (F12), a suwaków jeszcze nie ma', async () => {
+  it('„Wybieram ten drink” jest aktywny (F12) i są trzy suwaki (F11)', async () => {
     await pokaz();
 
     expect(zakladka('Wybieram ten drink').disabled).toBe(false);
     expect(screen.queryByText('wkrótce')).toBeNull();
-    expect(screen.queryByRole('slider')).toBeNull();
+    expect(screen.getAllByRole('slider')).toHaveLength(3);
   });
 });
 

@@ -7,7 +7,7 @@ import {
   naglowekSkladnikow,
   polecany,
   zamienniki,
-  type DaneDrinka,
+  type SkladDrinka,
   type RodzajDrinka,
   type Wersja,
 } from '../../src/domena/drink.ts';
@@ -89,7 +89,7 @@ const rodzaj = (nazwa: string, reszta: Partial<RodzajDrinka> = {}): RodzajDrinka
   ...reszta,
 });
 
-const DRINK: Pick<DaneDrinka, 'skladniki' | 'rodzaje' | 'barek'> = {
+const DRINK: SkladDrinka = {
   skladniki: [
     { rodzaj: 'rum', ilosc: 60, jednostka: 'ml' },
     { rodzaj: 'sok', ilosc: 20, jednostka: 'ml' },

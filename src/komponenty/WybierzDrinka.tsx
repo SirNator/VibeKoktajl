@@ -5,7 +5,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { klientPrzegladarki } from '../dane/przegladarka.ts';
-import { zapiszWybor } from '../dane/wybor.ts';
+import { zapiszWybor, type ZapisWyboru } from '../dane/wybor.ts';
 import { EKRAN_WYBORU } from '../domena/dostep.ts';
 import type { Wersja } from '../domena/drink.ts';
 import { KOMUNIKATY } from '../domena/konto.ts';
@@ -13,7 +13,18 @@ import { pojedynczo } from '../domena/pojedynczo.ts';
 import { KOMUNIKATY_ZAKUPOW } from '../domena/zakupy.ts';
 import { useGotowy } from './useGotowy.ts';
 
-export function WybierzDrinka({ przepisId, osoby, wersja }: { przepisId: string; osoby: number; wersja: Wersja }) {
+export function WybierzDrinka({
+  przepisId,
+  osoby,
+  wersja,
+  zapiszUstawienia,
+}: {
+  przepisId: string;
+  osoby: number;
+  wersja: Wersja;
+  /** Dopisuje suwaki, których jeszcze nie ma w bazie: z niej liczy się lista zakupów (F11). */
+  zapiszUstawienia: () => Promise<ZapisWyboru>;
+}) {
   const router = useRouter();
   const gotowy = useGotowy();
   const [raz] = useState(pojedynczo);
@@ -25,7 +36,8 @@ export function WybierzDrinka({ przepisId, osoby, wersja }: { przepisId: string;
     void raz(async () => {
       ustawZapisuje(true);
       ustawBlad(null);
-      const zapis = await zapiszWybor(klientPrzegladarki(), przepisId, osoby, wersja);
+      let zapis = await zapiszUstawienia();
+      if (zapis === true) zapis = await zapiszWybor(klientPrzegladarki(), przepisId, osoby, wersja);
       if (zapis === true) {
         uruchom(() => {
           router.push(EKRAN_WYBORU);

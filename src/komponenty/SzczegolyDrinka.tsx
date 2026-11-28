@@ -1,14 +1,21 @@
 'use client';
 
 // E6: szczegóły drinka (karta F10): braki na liczbę osób, produkty premium i dyskontowe,
-// zamienniki i przygotowanie. Wybrana wersja produktów zapisuje się w ustawieniach drinka,
-// a „Wybieram ten drink” zapisuje ją razem z liczbą osób jako wybór (karta F12).
+// zamienniki i przygotowanie. Suwaki smaku i mocy (karta F11) zmieniają ilości i braki od razu.
+// Wybrana wersja produktów i suwaki zapisują się w ustawieniach drinka, a „Wybieram ten drink”
+// zapisuje wersję razem z liczbą osób jako wybór (karta F12).
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { zapiszWersje } from '../dane/drink.ts';
+import { zapiszDopasowanie, zapiszWersje } from '../dane/drink.ts';
 import { klientPrzegladarki } from '../dane/przegladarka.ts';
 import { nazwaZMarka } from '../domena/barek.ts';
+import {
+  KOMUNIKATY_DOPASOWANIA,
+  dopasujDrink,
+  takieSameUstawienia,
+  type Dopasowanie,
+} from '../domena/dopasowanie.ts';
 import { EKRAN_OKAZJI, EKRAN_PROPOZYCJI } from '../domena/dostep.ts';
 import {
   KOMUNIKATY_DRINKA,
@@ -23,8 +30,10 @@ import {
   type Zakladka,
 } from '../domena/drink.ts';
 import { iloscSkladnika } from '../domena/format.ts';
+import { KOMUNIKATY } from '../domena/konto.ts';
 import { osoby as opisOsob } from '../domena/wybory.ts';
-import { zapisywanieWersji } from '../domena/zapis-wersji.ts';
+import { zapisywanie, zapisywanieWersji } from '../domena/zapis-wersji.ts';
+import { DopasowanieSmaku } from './DopasowanieSmaku.tsx';
 import { MiniaturaProduktu, ObrazDrinka } from './ObrazDrinka.tsx';
 import { zapamietajDrinka } from './pamiecWyborow.ts';
 import { useGotowy } from './useGotowy.ts';
@@ -44,7 +53,20 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
       return zapisano;
     }, drink.wersja),
   );
-  // Przed załadowaniem skryptu zakładek nie da się przełączyć.
+  const [dopasowanie, ustawDopasowanie] = useState(drink.dopasowanie);
+  const [bladUstawien, ustawBladUstawien] = useState<string | null>(null);
+  const [zapisSuwakow] = useState(() =>
+    zapisywanie(
+      async (nowe: Dopasowanie) => {
+        const zapis = await zapiszDopasowanie(klientPrzegladarki(), drink.id, nowe);
+        if (zapis === true) router.refresh();
+        return zapis;
+      },
+      drink.dopasowanie,
+      takieSameUstawienia,
+    ),
+  );
+  // Przed załadowaniem skryptu zakładek i suwaków nie da się ruszyć.
   const gotowy = useGotowy();
 
   // Krok „Drink” na pasku wraca do ostatnio oglądanego drinka.
@@ -58,7 +80,23 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
     void zapiszZmiane(nowaWersja);
   }
 
-  const braki = doDokupienia(drink, osoby);
+  /** Zapisuje suwaki (bez argumentu ponawia nieudany zapis) i pokazuje albo chowa błąd. */
+  async function zapiszSuwaki(nowe?: Dopasowanie) {
+    const zapis = await zapisSuwakow(nowe);
+    ustawBladUstawien(
+      zapis === true ? null : zapis === 'brak_sieci' ? KOMUNIKATY.brakSieci : KOMUNIKATY_DOPASOWANIA.bladZapisu,
+    );
+    return zapis;
+  }
+
+  // Ustawienie działa na ekranie od razu, także gdy zapis się nie uda.
+  function dopasuj(nowe: Dopasowanie) {
+    ustawDopasowanie(nowe);
+    void zapiszSuwaki(nowe);
+  }
+
+  const dopasowany = dopasujDrink(drink, dopasowanie);
+  const braki = doDokupienia(dopasowany, osoby);
 
   return (
     <>
@@ -105,11 +143,19 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
           ))}
         </div>
         {zakladka === 'zamienniki' ? (
-          <Zamienniki drink={drink} />
+          <Zamienniki drink={dopasowany} bezAlkoholu={dopasowanie.bezAlkoholu} />
         ) : (
-          <Produkty drink={drink} osoby={osoby} wersja={zakladka} />
+          <Produkty drink={dopasowany} osoby={osoby} wersja={zakladka} bezAlkoholu={dopasowanie.bezAlkoholu} />
         )}
       </section>
+
+      <DopasowanieSmaku
+        drink={drink}
+        dopasowanie={dopasowanie}
+        gotowy={gotowy}
+        blad={bladUstawien}
+        onZmiana={dopasuj}
+      />
 
       <section className="karta karta-szeroka" aria-labelledby="przygotowanie">
         <h2 id="przygotowanie">Przygotowanie</h2>
@@ -120,14 +166,36 @@ export function SzczegolyDrinka({ drink, osoby }: { drink: DaneDrinka; osoby: nu
         </ol>
       </section>
 
-      <WybierzDrinka przepisId={drink.id} osoby={osoby} wersja={wersja} />
+      <WybierzDrinka
+        przepisId={drink.id}
+        osoby={osoby}
+        wersja={wersja}
+        zapiszUstawienia={() => zapiszSuwaki()}
+      />
     </>
   );
 }
 
-function Produkty({ drink, osoby, wersja }: { drink: DaneDrinka; osoby: number; wersja: Wersja }) {
+function Produkty({
+  drink,
+  osoby,
+  wersja,
+  bezAlkoholu,
+}: {
+  drink: DaneDrinka;
+  osoby: number;
+  wersja: Wersja;
+  bezAlkoholu: boolean;
+}) {
   return (
     <ul className="lista-skladnikow">
+      {/* Jeden blok zamiast wszystkich składników z alkoholem: bez ilości i bez produktu. */}
+      {bezAlkoholu && (
+        <li className="blok-bez-alkoholu">
+          <p className="wyroznienie">{KOMUNIKATY_DOPASOWANIA.zamiastAlkoholu}</p>
+          <p>{drink.zamiennikBezalkoholowy}</p>
+        </li>
+      )}
       {drink.skladniki.map((skladnik, i) => {
         const rodzaj = drink.rodzaje[skladnik.rodzaj];
         const { nazwa, ilosc } = iloscSkladnika(skladnik, rodzaj.nazwa, osoby);
@@ -155,12 +223,14 @@ function Produkty({ drink, osoby, wersja }: { drink: DaneDrinka; osoby: number; 
   );
 }
 
-function Zamienniki({ drink }: { drink: DaneDrinka }) {
+function Zamienniki({ drink, bezAlkoholu }: { drink: DaneDrinka; bezAlkoholu: boolean }) {
+  // W wersji bez alkoholu nie podpowiadamy alternatyw z alkoholem.
+  const lista = zamienniki(drink).filter((z) => !bezAlkoholu || z.zamiennikBezalkoholowy);
   return (
     <>
       <p className="uwaga">{KOMUNIKATY_DRINKA.zamiennikiWstep}</p>
       <ul className="lista-zamiennikow">
-        {zamienniki(drink).map((z) => (
+        {lista.map((z) => (
           <li key={z.rodzaj}>
             <p>
               <span className="wyroznienie">{z.nazwa}</span>{' '}
@@ -168,7 +238,7 @@ function Zamienniki({ drink }: { drink: DaneDrinka }) {
                 {z.masz ? '✓ masz' : 'brakuje'}
               </span>
             </p>
-            {z.zamiennikAlkoholowy && (
+            {!bezAlkoholu && z.zamiennikAlkoholowy && (
               <p className="zamiennik">
                 <span>Alternatywa z alkoholem:</span> {z.zamiennikAlkoholowy}
               </p>

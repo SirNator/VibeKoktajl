@@ -3,15 +3,18 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { odczytajDopasowanie } from '../../src/dane/drink.ts';
 import type { Wybor } from '../../src/dane/wybor.ts';
 import { odczytajDoOdjecia, odejmijZBarku, type OdczytDoOdjecia, type Odjecie } from '../../src/dane/zuzycie.ts';
 import type { PozycjaBarku } from '../../src/domena/barek.ts';
+import { BEZ_DOPASOWANIA } from '../../src/domena/dopasowanie.ts';
 import { ListaZakupow } from '../../src/komponenty/ListaZakupow.tsx';
 import { wstrzymana } from './pomoc.ts';
 
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 vi.mock('../../src/dane/zuzycie.ts', () => ({ odczytajDoOdjecia: vi.fn(), odejmijZBarku: vi.fn() }));
+vi.mock('../../src/dane/drink.ts', () => ({ odczytajDopasowanie: vi.fn() }));
 vi.mock('../../src/dane/przegladarka.ts', () => ({ klientPrzegladarki: () => ({}) }));
 
 const pozycja = (id: string, rodzaj: string, nazwa: string, reszta: Partial<PozycjaBarku>): PozycjaBarku => ({
@@ -50,13 +53,14 @@ const WYBOR: Wybor = {
     kroki: ['Zamieszaj.'],
     zamiennikBezalkoholowy: 'Woda.',
     skladniki: [
-      { rodzaj: 'rum', ilosc: 60, jednostka: 'ml' },
-      { rodzaj: 'limonka', ilosc: 0.25, jednostka: 'szt' },
-      { rodzaj: 'lod', ilosc: null, jednostka: 'do_uzupelnienia' },
+      { rodzaj: 'rum', ilosc: 60, jednostka: 'ml', rola: 'baza', alkohol: true },
+      { rodzaj: 'limonka', ilosc: 0.25, jednostka: 'szt', rola: 'dekoracja', alkohol: false },
+      { rodzaj: 'lod', ilosc: null, jednostka: 'do_uzupelnienia', rola: 'dodatek', alkohol: false },
     ],
     rodzaje: { rum: rodzaj('Rum'), limonka: rodzaj('Limonka', 'szt'), lod: rodzaj('Lód', 'szt') },
     barek: [],
     wersja: 'premium',
+    dopasowanie: BEZ_DOPASOWANIA,
   },
   osoby: 6,
   wersja: 'premium',
@@ -92,6 +96,7 @@ const pokaz = async (zmiany: Partial<Wybor> = {}) => {
 };
 
 beforeEach(() => {
+  vi.mocked(odczytajDopasowanie).mockResolvedValue({ ok: true, dopasowanie: BEZ_DOPASOWANIA });
   vi.mocked(odczytajDoOdjecia).mockResolvedValue(odczyt([RUM, LIMONKI]));
   vi.mocked(odejmijZBarku).mockResolvedValue({ ok: true });
 });

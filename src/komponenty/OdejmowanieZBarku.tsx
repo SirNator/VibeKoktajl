@@ -4,9 +4,12 @@
 // barek i pokazuje podsumowanie, a barek zmienia dopiero „Odejmij”.
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { odczytajDopasowanie } from '../dane/drink.ts';
 import type { Wybor } from '../dane/wybor.ts';
 import { klientPrzegladarki } from '../dane/przegladarka.ts';
 import { odczytajDoOdjecia, odejmijZBarku } from '../dane/zuzycie.ts';
+import { dopasujDrink } from '../domena/dopasowanie.ts';
+import { KOMUNIKATY } from '../domena/konto.ts';
 import { pojedynczo } from '../domena/pojedynczo.ts';
 import { KOMUNIKATY_ZUZYCIA, opisBraku, opisZmiany, planZuzycia, type PlanZuzycia } from '../domena/zuzycie.ts';
 import { useGotowy } from './useGotowy.ts';
@@ -79,13 +82,20 @@ export function OdejmowanieZBarku({
 
   const przygotuj = () =>
     wykonaj(async () => {
-      const odczyt = await odczytajDoOdjecia(klientPrzegladarki());
+      const klient = klientPrzegladarki();
+      const [odczyt, ustawienia] = await Promise.all([
+        odczytajDoOdjecia(klient),
+        odczytajDopasowanie(klient, wybor.drink.id),
+      ]);
       if (!odczyt.ok) niepowodzenie(odczyt.blad, false);
       // Na innym urządzeniu wybrano inny drink.
       else if (odczyt.wybor?.data !== wybor.data) niepowodzenie(KOMUNIKATY_ZUZYCIA.blad, true);
       else if (odczyt.wybor.odjeto) zakonczone();
-      else {
-        ustawPodsumowanie({ ...planZuzycia(wybor.drink, odczyt.pozycje, wybor.osoby), data: wybor.data });
+      else if (!ustawienia.ok) {
+        niepowodzenie(ustawienia.brakSieci ? KOMUNIKATY.brakSieci : KOMUNIKATY_ZUZYCIA.blad, false);
+      } else {
+        const drink = dopasujDrink(wybor.drink, ustawienia.dopasowanie);
+        ustawPodsumowanie({ ...planZuzycia(drink, odczyt.pozycje, wybor.osoby), data: wybor.data });
       }
     });
 

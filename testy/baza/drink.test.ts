@@ -42,7 +42,7 @@ describe('odczyt szczegółów drinka', () => {
     expect(drink).toMatchObject({ klucz: 'mojito', nazwa: 'Mojito', id: mojito, wersja: 'premium' });
     expect(drink.kroki.length).toBeGreaterThanOrEqual(2);
     expect(drink.zamiennikBezalkoholowy).toContain('Mojito 0%');
-    expect(drink.skladniki[0]).toEqual({ rodzaj: 'rum-bialy', ilosc: 50, jednostka: 'ml' });
+    expect(drink.skladniki[0]).toEqual({ rodzaj: 'rum-bialy', ilosc: 50, jednostka: 'ml', rola: 'baza', alkohol: true });
     expect(drink.skladniki.at(-1)!.rodzaj).toBe('limonka');
     const rum = drink.rodzaje['rum-bialy'];
     expect(rum.premium).toMatchObject({ marka: expect.any(String), nazwa: expect.any(String) });

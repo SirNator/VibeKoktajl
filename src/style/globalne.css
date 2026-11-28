@@ -899,8 +899,49 @@ a.przycisk-drugorzedny {
 }
 
 .lista-zamiennikow li,
-.lista-zakupow li {
+.lista-zakupow li,
+.blok-bez-alkoholu {
   padding: var(--odstep-3) 0;
+}
+
+/* Suwaki smaku i mocy (F11): biały suwak na całą szerokość, pod nim opis skali. */
+.suwak {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-1);
+}
+
+.suwak label,
+.suwak-skala {
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.suwak label span {
+  color: var(--text);
+}
+
+.suwak input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+.suwak input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.suwak-skala {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--odstep-2);
+  color: var(--muted);
+  letter-spacing: 0;
 }
 
 .przyciski-wyboru {

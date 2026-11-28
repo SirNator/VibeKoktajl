@@ -3,6 +3,9 @@
 
 export type JednostkaSkladnika = 'ml' | 'szt' | 'listki' | 'krople' | 'lyzeczki' | 'do_uzupelnienia';
 
+/** Rola smakowa składnika w przepisie; po niej działają suwaki (F11). */
+export type Rola = 'baza' | 'kwasny' | 'slodki' | 'dodatek' | 'dekoracja';
+
 export interface Skladnik {
   /** Klucz rodzaju składnika. */
   rodzaj: string;

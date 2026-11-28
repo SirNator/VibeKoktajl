@@ -1,25 +1,41 @@
-// Dane ekranu szczegółów drinka (karta F10): jeden przepis z polecanymi produktami, barek
+// Dane ekranu szczegółów drinka (karty F10 i F11): jeden przepis z polecanymi produktami, barek
 // i ustawienia drinka zalogowanego użytkownika. Czyje to dane, wynika z sesji; pilnują tego
 // reguły w bazie (N1).
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { JednostkaSkladnika } from '../domena/braki.ts';
+import type { JednostkaSkladnika, Rola } from '../domena/braki.ts';
+import { BEZ_DOPASOWANIA, type Dopasowanie } from '../domena/dopasowanie.ts';
 import type { DaneDrinka, ProduktPolecany, Wersja } from '../domena/drink.ts';
 import { KUBELEK_ZDJEC, sciezkaMiniatury } from '../domena/zdjecia-produktow.ts';
 import { KUBELEK_PRZEPISOW } from '../domena/zdjecia-przepisow.ts';
-import { wKolejnosci, type Rola } from './dobor.ts';
+import { wKolejnosci } from './dobor.ts';
+import type { ZapisWyboru } from './wybor.ts';
 
 /** `drink: null` oznacza, że takiego przepisu nie ma. */
 export type OdczytDrinka = { ok: true; drink: DaneDrinka | null } | { ok: false };
 
-const POLECANY = 'nazwa, marka, siec_sklepow, zdjecie, pojemnosc_standardowa';
+const POLECANY = 'nazwa, marka, siec_sklepow, zdjecie, pojemnosc_standardowa, moc';
 // Rodzaj wiążą z produktami trzy klucze obce, więc trzeba wskazać właściwe.
 const PRZEPIS = `id, klucz, nazwa, opis, zdjecie, kroki, zamiennik_bezalkoholowy,
   skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow (
-    klucz, nazwa, jednostka, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
+    klucz, nazwa, jednostka, alkohol, zamiennik_alkoholowy, zamiennik_bezalkoholowy,
     premium:produkty!rodzaje_produkt_premium ( ${POLECANY} ),
     dyskont:produkty!rodzaje_produkt_dyskont ( ${POLECANY} ) ) )`;
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
   produkty ( rodzaje_skladnikow!produkty_rodzaj_id_fkey ( klucz ) )`;
+const SUWAKI = 'kwasnosc, slodycz, moc, bez_alkoholu';
+
+interface WierszSuwakow {
+  kwasnosc: number;
+  slodycz: number;
+  moc: number;
+  bez_alkoholu: boolean;
+}
+
+/** Brak wiersza oznacza, że przy tym drinku nic jeszcze nie zmieniono. */
+const dopasowanie = (wiersz: WierszSuwakow | null): Dopasowanie =>
+  wiersz
+    ? { kwasnosc: wiersz.kwasnosc, slodycz: wiersz.slodycz, moc: wiersz.moc, bezAlkoholu: wiersz.bez_alkoholu }
+    : BEZ_DOPASOWANIA;
 
 interface WierszProduktu {
   nazwa: string;
@@ -27,6 +43,7 @@ interface WierszProduktu {
   siec_sklepow: string | null;
   zdjecie: string | null;
   pojemnosc_standardowa: number;
+  moc: number;
 }
 
 interface WierszPrzepisu {
@@ -45,6 +62,7 @@ interface WierszPrzepisu {
       klucz: string;
       nazwa: string;
       jednostka: 'ml' | 'szt';
+      alkohol: boolean;
       zamiennik_alkoholowy: string | null;
       zamiennik_bezalkoholowy: string | null;
       premium: WierszProduktu | null;
@@ -60,6 +78,13 @@ interface WierszBarku {
   produkty: { rodzaje_skladnikow: { klucz: string } };
 }
 
+/**
+ * Czy składnik odpada w wersji bez alkoholu. Samo oznaczenie rodzaju nie wystarcza: Angostura
+ * nie jest oznaczona jako alkohol, a jej produkt ma 44,7%.
+ */
+const maAlkohol = ({ alkohol, premium, dyskont }: WierszPrzepisu['skladniki_przepisu'][number]['rodzaje_skladnikow']) =>
+  alkohol || [premium, dyskont].some((produkt) => (produkt?.moc ?? 0) > 0);
+
 export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): Promise<OdczytDrinka> {
   // Adres z niedozwolonymi znakami nie może być kluczem przepisu.
   if (!/^[a-z0-9-]+$/.test(klucz)) return { ok: true, drink: null };
@@ -70,7 +95,7 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
     supabase.from('pozycje_barku').select(BAREK),
     supabase
       .from('ustawienia_drinka')
-      .select('wersja_produktow, przepisy!inner ( klucz )')
+      .select(`wersja_produktow, ${SUWAKI}, przepisy!inner ( klucz )`)
       .eq('przepisy.klucz', klucz)
       .maybeSingle(),
   ]);
@@ -90,6 +115,7 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
       pojemnoscStandardowa: produkt.pojemnosc_standardowa,
     };
   const skladniki = [...wiersz.skladniki_przepisu].sort(wKolejnosci);
+  const zapisane = ustawienia.data as unknown as (WierszSuwakow & { wersja_produktow: Wersja }) | null;
 
   return {
     ok: true,
@@ -105,6 +131,8 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
         rodzaj: s.rodzaje_skladnikow.klucz,
         ilosc: s.ilosc,
         jednostka: s.jednostka,
+        rola: s.rola,
+        alkohol: maAlkohol(s.rodzaje_skladnikow),
       })),
       rodzaje: Object.fromEntries(
         skladniki.map(({ rodzaje_skladnikow: r }) => [
@@ -125,7 +153,8 @@ export async function odczytajDrinka(supabase: SupabaseClient, klucz: string): P
         liczbaSztuk: pozycja.liczba_sztuk,
         stan: pozycja.stan,
       })),
-      wersja: (ustawienia.data as { wersja_produktow: Wersja } | null)?.wersja_produktow ?? 'premium',
+      wersja: zapisane?.wersja_produktow ?? 'premium',
+      dopasowanie: dopasowanie(zapisane),
     },
   };
 }
@@ -140,6 +169,48 @@ export async function zapiszWersje(supabase: SupabaseClient, przepisId: string, 
       .from('ustawienia_drinka')
       .upsert({ przepis_id: przepisId, wersja_produktow: wersja }, { onConflict: 'wlasciciel,przepis_id' });
     return !error;
+  } catch {
+    return false;
+  }
+}
+
+/** `brakSieci`: zapytanie w ogóle nie dotarło do usługi. */
+export type OdczytDopasowania = { ok: true; dopasowanie: Dopasowanie } | { ok: false; brakSieci: boolean };
+
+/** Świeży odczyt suwaków jednego drinka: przed odjęciem z barku mogły się zmienić gdzie indziej. */
+export async function odczytajDopasowanie(supabase: SupabaseClient, przepisId: string): Promise<OdczytDopasowania> {
+  try {
+    // Bez filtra po koncie: reguły bazy pokazują tylko własny wiersz.
+    const { data, error, status } = await supabase
+      .from('ustawienia_drinka')
+      .select(SUWAKI)
+      .eq('przepis_id', przepisId)
+      .maybeSingle();
+    if (error) return { ok: false, brakSieci: status === 0 };
+    return { ok: true, dopasowanie: dopasowanie(data as unknown as WierszSuwakow | null) };
+  } catch {
+    return { ok: false, brakSieci: false };
+  }
+}
+
+/**
+ * Zapisuje suwaki i wersję bez alkoholu. Wybranej zakładki nie rusza; właściciela nadaje baza
+ * z sesji, a zakresu −2…+2 pilnuje ograniczenie w bazie.
+ */
+export async function zapiszDopasowanie(
+  supabase: SupabaseClient,
+  przepisId: string,
+  { kwasnosc, slodycz, moc, bezAlkoholu }: Dopasowanie,
+): Promise<ZapisWyboru> {
+  try {
+    const { error, status } = await supabase
+      .from('ustawienia_drinka')
+      .upsert(
+        { przepis_id: przepisId, kwasnosc, slodycz, moc, bez_alkoholu: bezAlkoholu },
+        { onConflict: 'wlasciciel,przepis_id' },
+      );
+    if (!error) return true;
+    return status === 0 ? 'brak_sieci' : false;
   } catch {
     return false;
   }

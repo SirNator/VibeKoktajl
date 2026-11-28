@@ -7,6 +7,7 @@ import EkranWyboru from '../../src/app/wybor/page.tsx';
 import { zapiszWersje } from '../../src/dane/drink.ts';
 import { odczytajImie } from '../../src/dane/profil.ts';
 import { odczytajWybor, zapiszWybor, type Wybor } from '../../src/dane/wybor.ts';
+import { BEZ_DOPASOWANIA } from '../../src/domena/dopasowanie.ts';
 import type { DaneDrinka, ProduktPolecany } from '../../src/domena/drink.ts';
 import { ListaZakupow } from '../../src/komponenty/ListaZakupow.tsx';
 import { SzczegolyDrinka } from '../../src/komponenty/SzczegolyDrinka.tsx';
@@ -14,7 +15,7 @@ import { wstrzymana } from './pomoc.ts';
 
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
-vi.mock('../../src/dane/drink.ts', () => ({ zapiszWersje: vi.fn() }));
+vi.mock('../../src/dane/drink.ts', () => ({ zapiszDopasowanie: vi.fn(), zapiszWersje: vi.fn() }));
 vi.mock('../../src/dane/wybor.ts', () => ({ odczytajWybor: vi.fn(), zapiszWybor: vi.fn() }));
 vi.mock('../../src/dane/profil.ts', () => ({ odczytajImie: vi.fn() }));
 vi.mock('../../src/dane/przegladarka.ts', () => ({ klientPrzegladarki: () => ({}) }));
@@ -37,8 +38,8 @@ const DRINK: DaneDrinka = {
   kroki: ['Zamieszaj.'],
   zamiennikBezalkoholowy: 'Woda.',
   skladniki: [
-    { rodzaj: 'rum', ilosc: 60, jednostka: 'ml' },
-    { rodzaj: 'likier', ilosc: 20, jednostka: 'ml' },
+    { rodzaj: 'rum', ilosc: 60, jednostka: 'ml', rola: 'baza', alkohol: true },
+    { rodzaj: 'likier', ilosc: 20, jednostka: 'ml', rola: 'slodki', alkohol: true },
   ],
   rodzaje: {
     rum: {
@@ -60,6 +61,7 @@ const DRINK: DaneDrinka = {
   },
   barek: [],
   wersja: 'premium',
+  dopasowanie: BEZ_DOPASOWANIA,
 };
 
 const WYBOR: Wybor = {

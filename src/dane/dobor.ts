@@ -1,7 +1,7 @@
 // Dane do doboru drinków i kart propozycji (karty F08 i F09): okazje, przepisy ze składnikami
 // i barek zalogowanego użytkownika. Tylko odczyt; czyj to barek, wynika z sesji (N1).
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { JednostkaSkladnika } from '../domena/braki.ts';
+import type { JednostkaSkladnika, Rola } from '../domena/braki.ts';
 import type { DanePropozycji } from '../domena/karty.ts';
 import type { Moc, Smak } from '../domena/wybory.ts';
 import { KUBELEK_PRZEPISOW } from '../domena/zdjecia-przepisow.ts';
@@ -11,8 +11,7 @@ export type OdczytDoboru = { ok: true; dane: DanePropozycji } | { ok: false };
 const PRZEPISY = `klucz, nazwa, opis, sposob_podania, zdjecie, profile_smaku, moc, popularny,
   skladniki_przepisu ( ilosc, jednostka, rola, rodzaje_skladnikow ( klucz, nazwa ) ),
   przepisy_okazje ( okazje ( klucz ) )`;
-const ROLE = ['baza', 'kwasny', 'slodki', 'dodatek', 'dekoracja'] as const;
-export type Rola = (typeof ROLE)[number];
+const ROLE: readonly Rola[] = ['baza', 'kwasny', 'slodki', 'dodatek', 'dekoracja'];
 // Produkt wiążą z rodzajami trzy klucze obce, więc trzeba wskazać właściwy.
 const BAREK = `pojemnosc_ml, liczba_sztuk, stan,
   produkty ( rodzaje_skladnikow!produkty_rodzaj_id_fkey ( klucz, nazwa, alkohol ) )`;

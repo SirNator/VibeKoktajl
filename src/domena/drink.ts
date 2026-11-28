@@ -10,6 +10,7 @@ import {
   type Skladnik,
   type Zapas,
 } from './braki.ts';
+import type { Dopasowanie, SkladnikDrinka } from './dopasowanie.ts';
 import { iloscSkladnika, mililitry, pelneSztuki } from './format.ts';
 import { naOsoby, type OpisDrinka } from './karty.ts';
 import { forma } from './wybory.ts';
@@ -54,13 +55,22 @@ export interface DaneDrinka extends Omit<OpisDrinka, 'sposobPodania'> {
   kroki: string[];
   /** Zamiennik bezalkoholowy całego drinka. */
   zamiennikBezalkoholowy: string;
-  /** W kolejności wyświetlania. */
-  skladniki: Skladnik[];
+  /** Ilości z przepisu, w kolejności wyświetlania. */
+  skladniki: SkladnikDrinka[];
   /** Według klucza rodzaju składnika. */
   rodzaje: Record<string, RodzajDrinka>;
   barek: Zapas[];
   /** Ostatnio zapisana wersja; przy pierwszym wejściu „premium”. */
   wersja: Wersja;
+  /** Ostatnio zapisane suwaki i wersja bez alkoholu (F11). */
+  dopasowanie: Dopasowanie;
+}
+
+/** To, z czego liczą się braki, lista zakupów i zamienniki. */
+export interface SkladDrinka {
+  skladniki: Skladnik[];
+  rodzaje: Record<string, RodzajDrinka>;
+  barek: Zapas[];
 }
 
 export const KOMUNIKATY_DRINKA = {
@@ -82,7 +92,7 @@ export const naglowekBannera = (braki: number, osoby: number) =>
 
 /** Linijki bannera: po jednej na rodzaj składnika, którego brakuje albo jest za mało. */
 export function doDokupienia(
-  { skladniki, rodzaje, barek }: Pick<DaneDrinka, 'skladniki' | 'rodzaje' | 'barek'>,
+  { skladniki, rodzaje, barek }: SkladDrinka,
   osoby: number,
 ): { rodzaj: string; nazwa: string; opis: string | null }[] {
   return [...statusyRodzajow(skladniki, barek, osoby)]
@@ -119,7 +129,7 @@ export function polecany(
 }
 
 /** Rodzaje składników, które mają zamiennik, z informacją, czy produkt tego rodzaju jest w barku. */
-export function zamienniki({ skladniki, rodzaje, barek }: Pick<DaneDrinka, 'skladniki' | 'rodzaje' | 'barek'>) {
+export function zamienniki({ skladniki, rodzaje, barek }: SkladDrinka) {
   return [...new Set(skladniki.map((s) => s.rodzaj))]
     .map((rodzaj) => ({ rodzaj, ...rodzaje[rodzaj], masz: barek.some((z) => z.rodzaj === rodzaj) }))
     .filter((r) => r.zamiennikAlkoholowy || r.zamiennikBezalkoholowy);

@@ -1,11 +1,12 @@
 'use client';
 
-// E7: wybrany drink i lista rzeczy do kupienia (karta F12). Lista liczy się z aktualnego barku,
-// więc po dodaniu produktu skraca się sama. Po odjęciu z barku (karta F16) znika, bo zużyte
+// E7: wybrany drink i lista rzeczy do kupienia (karta F12). Lista liczy się z aktualnego barku
+// i suwaków drinka (karta F11), więc po dodaniu produktu skraca się sama. Po odjęciu z barku (karta F16) znika, bo zużyte
 // składniki wyglądałyby na brakujące (decyzja właściciela 27.11.2026, PA-18).
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Wybor } from '../dane/wybor.ts';
+import { dopasujDrink } from '../domena/dopasowanie.ts';
 import { EKRAN_BARKU, EKRAN_PROPOZYCJI } from '../domena/dostep.ts';
 import { KOMUNIKATY_DRINKA } from '../domena/drink.ts';
 import { KOMUNIKATY_ZAKUPOW, gratulacje, listaZakupow, naglowekWyboru } from '../domena/zakupy.ts';
@@ -16,7 +17,8 @@ export function ListaZakupow({ wybor, imie }: { wybor: Wybor; imie: string | nul
   // Data wyboru, z którego właśnie odjęto: ekran zmienia się od razu, zanim wrócą świeże dane.
   const [odjetyWybor, ustawOdjetyWybor] = useState<string | null>(null);
   const odjeto = wybor.odjetoZBarku || odjetyWybor === wybor.data;
-  const pozycje = odjeto ? [] : listaZakupow(wybor.drink, wybor.osoby, wybor.wersja);
+  const drink = dopasujDrink(wybor.drink, wybor.drink.dopasowanie);
+  const pozycje = odjeto ? [] : listaZakupow(drink, wybor.osoby, wybor.wersja);
   const komunikat = useRef<HTMLParagraphElement>(null);
 
   // Kliknięty przycisk staje się nieaktywny, więc zaznaczenie przechodzi na komunikat.

@@ -2,7 +2,7 @@
 // Czysta logika: bez bazy i bez przeglądarki. Statusy składników liczy domena/braki.ts.
 import { nazwaZMarka, pojemnosc } from './barek.ts';
 import { dostepneMl, dostepneSzt, potrzebneMl, potrzebneSzt, statusyRodzajow, type Skladnik } from './braki.ts';
-import { KOMUNIKATY_DRINKA, polecany, type DaneDrinka, type Wersja } from './drink.ts';
+import { KOMUNIKATY_DRINKA, polecany, type SkladDrinka, type Wersja } from './drink.ts';
 import { iloscSkladnika, mililitry, pelneSztuki } from './format.ts';
 import { naOsoby } from './karty.ts';
 
@@ -40,7 +40,7 @@ export interface PozycjaZakupow {
  * 27.11.2026).
  */
 function ileDokupic(
-  { skladniki, rodzaje, barek }: Pick<DaneDrinka, 'skladniki' | 'rodzaje' | 'barek'>,
+  { skladniki, rodzaje, barek }: SkladDrinka,
   rodzaj: string,
   osoby: number,
 ): { opis: string | null; ml: number } {
@@ -63,7 +63,7 @@ function ileDokupic(
 
 /** Po jednej pozycji na rodzaj składnika, którego brakuje albo jest za mało. */
 export function listaZakupow(
-  drink: Pick<DaneDrinka, 'skladniki' | 'rodzaje' | 'barek'>,
+  drink: SkladDrinka,
   osoby: number,
   wersja: Wersja,
 ): PozycjaZakupow[] {
