@@ -17,7 +17,7 @@ Użytkownik poznaje charakter produktu z barku i widzi, do jakich drinków pasuj
 Czyta Produkt, Pozycję w barku zalogowanego użytkownika i Przepisy (przez Składnik przepisu). Bez zapisu.
 
 ## Kryteria akceptacji
-- F07-KA1 [ręcznie]: Gdy kliknę „Gin Lubuski” w barku, to widzę jego zdjęcie, opis, cechy smaku, pojemność z mojego barku i listę drinków z ginem.
+- F07-KA1 [ręcznie]: Gdy kliknę „Tanqueray London Dry Gin” w barku, to widzę jego zdjęcie, opis, cechy smaku, pojemność z mojego barku i listę drinków z ginem.
 - F07-KA2 [test]: Gdy produkt nie ma zdjęcia, to widzę grafikę zastępczą, a nie pusty obszar ani błąd.
 - F07-KA3 [test]: Gdy otworzę adres produktu, którego nie ma w katalogu, to widzę „Nie znaleziono produktu” i przycisk powrotu.
 - F07-KA4 [test]: Gdy „tester_b” otworzy adres produktu z barku „tester_a”, to widzi dane katalogowe, ale „Stan w Twoim barku: nie masz tego produktu” (bez danych „tester_a”).
