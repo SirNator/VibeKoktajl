@@ -24,12 +24,14 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C K3: PASS) | „F11: Dopasowanie smaku i mocy” |
 | F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F14: Usunięcie konta i danych” |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | zrobione (sprawdzone ręcznie na komputerze; Faza C K3: WARNING, K3-Z1 poprawione) | „F07: Szczegóły produktu” |
-| F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | zrobione (sprawdzenie na telefonach czeka na adres https://; Faza C K3: PASS w części sprawdzalnej) | „F13: Instalacja jako PWA” |
+| F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | zrobione (sprawdzone ręcznie na komputerze; telefony czekają na adres https://; Faza C K3: PASS w części sprawdzalnej) | „F13: Instalacja jako PWA” |
 
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** Twoje sprawdzenie ręczne F13 na komputerze (README); F13 na telefonach (KA2–KA4) wymaga adresu `https://`, czyli wdrożenia na Vercel (Z-7, PA-1) — zaproponuję je krok po kroku i bez Twojej zgody niczego nie wyślę. Za zgodą właściciela z 28.11.2026 w karcie F07 (KA1) jest „Tanqueray London Dry Gin” zamiast produktu spoza katalogu. Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+**Teraz:** wszystkie karty są zbudowane i po Fazie C. F13 na telefonach (KA2–KA4) wymaga adresu `https://`, czyli wdrożenia na Vercel (Z-7, PA-1) — to Twoja decyzja, krok po kroku; bez Twojej zgody nic nie jest wysyłane ani wdrażane. Commity od F07 nie są wysłane na GitHub (osobna decyzja). Za zgodą właściciela z 28.11.2026 w karcie F07 (KA1) jest „Tanqueray London Dry Gin” zamiast produktu spoza katalogu. Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+
+28.11.2026 właściciel sprawdził F13 ręcznie na komputerze, w przeglądarce Edge, na zbudowanej aplikacji (`localhost:3001`) i bazie deweloperskiej, krok po kroku, bez uwag: opis aplikacji w panelu „Application” → „Manifest” i ikona instalowania (F13-KA1); w pamięci podręcznej tylko `offline.html` (KA5); po zatrzymaniu serwera ekran „Brak połączenia”, a po uruchomieniu go i „Spróbuj ponownie” wraca barek bez ponownego logowania (część KA4 na komputerze). Nie sprawdzano Chrome, samego zainstalowania ani telefonów (KA2–KA4).
 
 28.11.2026 właściciel sprawdził F07 ręcznie na bazie deweloperskiej, krok po kroku, na komputerze i na wersji po poprawkach K3, na koncie `tester_b`, bez uwag: barek z oboma produktami; ekran „Tanqueray London Dry Gin” (F07-KA1), także w wąskim oknie z kwadratową ramką i bez przewijania w bok; drink z listy „Pasuje do drinków” i oba powroty (F07-KA5); sylwetka słoika przy toniku bez zdjęcia (KA2); cudzy produkt jako „nie masz tego produktu” (KA4) i „Nie znaleziono produktu” (KA3). Nie sprawdzano prawdziwego telefonu, produktu na sztuki, sylwetki butelki ani miniatur przy składnikach.
 
