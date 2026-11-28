@@ -1,10 +1,11 @@
 // F14: reguły trasy usuwania konta na atrapach usługi (bez sieci). Nicki są zmyślone.
 // Prawdziwe usuwanie sprawdza testy/baza/usuwanie-konta.test.ts.
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import konfiguracjaNext from '../../next.config.ts';
 import { DELETE } from '../../src/app/api/konto/route.ts';
 import { czytajZrodla } from '../../src/dane/zrodla.ts';
 import { poprosOUsuniecie } from '../../src/dane/usuwanie-konta.ts';
@@ -100,6 +101,19 @@ describe('trasa usuwania konta', () => {
     );
 
     expect(wynik.status).toBe(200);
+  });
+
+  it('zapytanie bez nagłówka Origin przechodzi: i tak decyduje sesja', async () => {
+    const odpowiedz = await DELETE(
+      new Request('http://aplikacja.test/api/konto', {
+        method: 'DELETE',
+        headers: { host: 'aplikacja.test' },
+        body: JSON.stringify({ nick: 'probny_1' }),
+      }),
+    );
+
+    expect(odpowiedz.status).toBe(200);
+    expect(atrapy.deleteUser).toHaveBeenCalledExactlyOnceWith(ID, false);
   });
 
   it.each([
@@ -260,6 +274,11 @@ describe('źródła danych (A16)', () => {
         adres: 'https://world.openfoodfacts.org/terms-of-use',
       },
     });
+  });
+
+  it('plik z listą trafia do wdrożenia razem z ekranem konta', () => {
+    expect(konfiguracjaNext.outputFileTracingIncludes?.['/konto']).toContain('./tresci/zrodla.yaml');
+    expect(existsSync(new URL('../../tresci/zrodla.yaml', import.meta.url))).toBe(true);
   });
 
   it.each([

@@ -54,8 +54,37 @@ export interface KontoTymczasowe {
   usun(): Promise<void>;
 }
 
+/** Konta założone w tym pliku testów i jeszcze nieskasowane oraz te, które dopiero powstają. */
+const nieskasowane = new Set<string>();
+const powstajace = new Set<Promise<KontoTymczasowe>>();
+
 /** Konto zakładane administracyjnie (bez limitów publicznej rejestracji) i kasowane po teście. */
-export async function kontoTymczasowe(): Promise<KontoTymczasowe> {
+export function kontoTymczasowe(): Promise<KontoTymczasowe> {
+  const konto = zalozKonto();
+  powstajace.add(konto);
+  const koniec = () => void powstajace.delete(konto);
+  konto.then(koniec, koniec);
+  return konto;
+}
+
+/**
+ * Kasuje konta, których test sam nie usunął: bo nie udało się ich zalogować albo przygotowanie
+ * przerwało się przy innym koncie. Po każdym pliku testów wywołuje to sprzatanie.ts.
+ */
+export async function usunPozostaleKonta(): Promise<void> {
+  // Gdy przygotowanie padło na jednym koncie z pary, drugie może jeszcze powstawać.
+  await Promise.allSettled(powstajace);
+  let nieudane = 0;
+  for (const id of nieskasowane) {
+    const { error } = await administrator().auth.admin.deleteUser(id);
+    // „user_not_found”: konto usunął już sam test inną drogą.
+    if (error && error.code !== 'user_not_found') nieudane += 1;
+    else nieskasowane.delete(id);
+  }
+  if (nieudane > 0) throw new Error(`Nie usunięto kont tymczasowych: ${nieudane}`);
+}
+
+async function zalozKonto(): Promise<KontoTymczasowe> {
   const admin = administrator();
   const email = adresTechniczny(`tmp_${randomBytes(6).toString('hex')}`);
   const haslo = randomBytes(18).toString('base64url');
@@ -63,6 +92,8 @@ export async function kontoTymczasowe(): Promise<KontoTymczasowe> {
   const utworzone = await admin.auth.admin.createUser({ email, password: haslo, email_confirm: true });
   if (utworzone.error) throw new Error(`Nie założono konta tymczasowego (kod: ${utworzone.error.code})`);
   const id = utworzone.data.user.id;
+  // Zapisujemy od razu: logowanie poniżej może się nie udać (limit usługi).
+  nieskasowane.add(id);
 
   async function nowaSesja() {
     const zalogowany = gosc();
@@ -78,6 +109,7 @@ export async function kontoTymczasowe(): Promise<KontoTymczasowe> {
     async usun() {
       const { error } = await admin.auth.admin.deleteUser(id);
       if (error) throw new Error(`Nie usunięto konta tymczasowego (kod: ${error.code})`);
+      nieskasowane.delete(id);
     },
   };
 }

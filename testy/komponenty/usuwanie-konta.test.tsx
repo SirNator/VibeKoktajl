@@ -174,6 +174,47 @@ describe('potwierdzenie usunięcia', () => {
     expect(przejdz).toHaveBeenCalledExactlyOnceWith('/');
     expect(auth.signOut).not.toHaveBeenCalled();
   });
+
+  it('ponowienie chowa poprzedni komunikat błędu na czas czekania', async () => {
+    const serwer = wstrzymana<Response>();
+    pobierz.mockResolvedValueOnce(odpowiedz(500, 'blad')).mockReturnValueOnce(serwer.obietnica);
+    await otworz();
+    wpisz('probny_1');
+    await kliknij(przycisk('Usuń na zawsze'));
+    expect(screen.queryByRole('alert')).not.toBeNull();
+
+    await kliknij(przycisk('Usuń na zawsze'));
+
+    expect(screen.queryByRole('alert')).toBeNull();
+    await act(async () => serwer.zakoncz(odpowiedz(500, 'blad')));
+    expect(screen.getByRole('alert').textContent).toBe('Nie udało się usunąć konta. Spróbuj ponownie');
+  });
+
+  it('„Anuluj” po błędzie usuwa też komunikat', async () => {
+    pobierz.mockResolvedValue(odpowiedz(500, 'blad'));
+    await otworz();
+    wpisz('probny_1');
+    await kliknij(przycisk('Usuń na zawsze'));
+
+    await kliknij(przycisk('Anuluj'));
+    await kliknij(przycisk('Usuń konto'));
+
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('w czasie usuwania wpisanego nicku nie można zmienić, po błędzie znów można', async () => {
+    const serwer = wstrzymana<Response>();
+    pobierz.mockReturnValue(serwer.obietnica);
+    await otworz();
+    wpisz('probny_1');
+    expect(pole().readOnly).toBe(false);
+
+    await kliknij(przycisk('Usuń na zawsze'));
+    expect(pole().readOnly).toBe(true);
+
+    await act(async () => serwer.zakoncz(odpowiedz(500, 'blad')));
+    expect(pole().readOnly).toBe(false);
+  });
 });
 
 describe('ekran logowania po usunięciu', () => {
@@ -204,6 +245,14 @@ describe('sekcje ekranu konta', () => {
     for (const slowo of ['Nick', 'Imię', 'Barek, ustawienia drinków', 'dziennikach', 'kopiach']) {
       expect(container.textContent).toContain(slowo);
     }
+  });
+
+  it('„Twoje dane” mówią, że usunięcie konta jest trwałe, i co wtedy znika', () => {
+    const { container } = render(<ZbieraneDane />);
+
+    expect(container.textContent).toContain(
+      'usuwa trwale konto, imię, barek, ustawienia drinków i wybrany drink',
+    );
   });
 
   it('„Źródła danych”: licencjonowane widać od razu, pozostałe w rozwijanej liście', () => {

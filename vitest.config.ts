@@ -44,6 +44,7 @@ export default defineConfig({
         test: {
           name: 'baza',
           include: ['testy/baza/**/*.test.ts'],
+          setupFiles: ['testy/baza/sprzatanie.ts'],
           fileParallelism: false,
           testTimeout: 60_000,
           hookTimeout: 120_000,
