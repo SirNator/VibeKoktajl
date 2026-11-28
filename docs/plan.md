@@ -21,7 +21,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (częściowo sprawdzone ręcznie na komputerze; Faza C K2: PASS z uwagami) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C K2: WARNING) | „F12: Wybór drinka i lista zakupów” |
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (Faza C: WARNING; czeka na sprawdzenie ręczne) | „F16: Odejmowanie zużytych ilości z barku” |
-| F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (czeka na sprawdzenie ręczne; Faza C zbiorcza K3) | „F11: Dopasowanie smaku i mocy” |
+| F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C zbiorcza K3) | „F11: Dopasowanie smaku i mocy” |
 | F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | do zrobienia | — |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F11 i F16 (README). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F14 (po niej obowiązkowa Faza C).
+**Teraz:** sprawdzenie ręczne F16 (README). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F14 (po niej obowiązkowa Faza C).
+
+28.11.2026 właściciel sprawdził F11 ręcznie na bazie deweloperskiej, krok po kroku, bez uwag: na komputerze przeliczanie kwaśności i mocy na Mojito, wersja bez alkoholu w zakładkach i po odświeżeniu, lista zakupów i podsumowanie odejmowania bez rumu (zakończone „Anuluj”, więc samego odjęcia nie wykonano), „Przywróć przepis”, Margarita bez alkoholu, nieaktywna kwaśność przy Negroni, komunikat bez sieci i jego zniknięcie, osobne ustawienia drugiego konta; po wylogowaniu na komputerze te same ustawienia na telefonie (F11-KA4). Przesuwania suwaków na telefonie nie sprawdzano.
 
 F11 zbudowana 28.11.2026, bez zmian w bazie (suwaki i „bez alkoholu” mają kolumny w `ustawienia_drinka` od F00), razem z F16-I8. Decyzje właściciela 27.11.2026: PA-7 i PA-21 (sekcja 13.1). `npm test` 903/903, w tym na bazie deweloperskiej zapis suwaków widziany w drugiej sesji (KA4), odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta (KA6). Ekrany (drink, lista, podsumowanie odejmowania; komputer i 320 px) sprawdzone w przeglądarce na udawanej usłudze, nie na prawdziwej usłudze i nie na telefonie. F11 sprawdza zbiorcza Faza C po F13 (DEC-20).
 
