@@ -18,6 +18,7 @@
     "tresci:sprawdz": "node skrypty/sprawdz-tresci.ts",
     "import:proba": "node skrypty/import.ts proba",
     "import:zapisz": "node skrypty/import.ts zapisz",
+    "pwa:pliki": "node skrypty/pwa.ts",
     "sprawdz:logowanie": "node skrypty/sprawdz-logowanie.ts"
   },
   "dependencies": {

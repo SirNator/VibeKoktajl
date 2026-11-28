@@ -27,14 +27,15 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F16 | Odejmowanie zużytych ilości z barku | MVP-2 | zrobione | testy 820/820, w tym jednorazowe odjęcie (także dwa równoczesne wywołania), „wszystko albo nic” i odmowa dla drugiego konta na bazie deweloperskiej; migracja wysłana tam 27.11.2026; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze kroki z README, także klawiaturę po braku sieci i wąskie okno (nie na telefonie); Faza C (27.11.2026): WARNING (`docs/weryfikacja/F16.md`), 2 drobne znaleziska F16-Z1 i F16-Z2 poprawione 27.11.2026 (testy 833/833; w F16-Z1 bez rzadkiego przypadku butelek i sztuk naraz) |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | zrobione | testy 903/903, w tym zapis suwaków widziany w drugiej sesji, odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze suwaki, wersję bez alkoholu, listę zakupów i podsumowanie odejmowania, brak sieci i drugie konto, a na telefonie zachowane ustawienia (bez przesuwania suwaków na telefonie i bez samego odjęcia); Faza C (zbiorcza K3) jeszcze nie |
 | F07 | Szczegóły produktu | MVP-2 | zrobione | testy 1036/1036, w tym odczyt produktu i brak cudzej ilości dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); sprawdzenie ręczne i Faza C (zbiorcza K3) jeszcze nie |
-| F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
+| F13 | Instalacja jako PWA | MVP-2 | zrobione | testy 1118/1118, w tym pamięć podręczna bez danych i pola instalacji; w przeglądarce na zbudowanej aplikacji (komputer): w pamięci podręcznej tylko ekran „Brak połączenia”, ekran po zatrzymaniu serwera i działający przycisk „Spróbuj ponownie” (bez logowania); instalacja na telefonach (KA2–KA4) i Faza C (zbiorcza K3) jeszcze nie |
 | F14 | Usunięcie konta i danych | MVP-2 | zrobione | testy 982/982, w tym usunięcie kont tymczasowych na bazie deweloperskiej (dane drugiego konta i `tester_b` bez zmian, odmowa usunięcia cudzego konta, błąd usługi zostawia dane); usunięcie przez uruchomioną aplikację i bazę deweloperską; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na bazie deweloperskiej potwierdzenie z anulowaniem, brak sieci, usunięcie, nieudane logowanie, brak wierszy w czterech tabelach i pusty barek nowego konta z tym samym nickiem (nie na telefonie); Faza C (obowiązkowa) 28.11.2026: WARNING, `npm test` 982/982, 76 prób na bazie deweloperskiej bez niezgodności, 2 drobne znaleziska (`docs/weryfikacja/F14.md`), oba poprawione po raporcie (testy 998/998) |
 
 ## Zmiany względem specyfikacji
 - W nagłówku obok „Konto” jest przycisk „Zakupy” prowadzący do listy zakupów (decyzja właściciela 27.11.2026).
 
 ## Znane ograniczenia
-- Aplikacja działa tylko online.
+- Aplikacja działa tylko online: bez internetu zamiast otwieranej strony widać ekran „Brak połączenia”.
+- Zainstalowana aplikacja ma trzymać się pionu na Androidzie; iPhone tego nie wymusza. Czarny ekran startowy mają iPhone’y o rozmiarach z listy w `src/domena/pwa.ts` (bez iPadów).
 - Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło ma zmieniać właściciel aplikacji, ale panel Supabase tego nie umożliwia, a skrypt do tego jeszcze nie istnieje (wymagany przed prawdziwymi użytkownikami).
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
@@ -323,6 +324,35 @@ npm run start
 8. Zaloguj się jako `tester_a` i otwórz „Limonka”: liczba sztuk bez procentu.
 9. Na ekranie drinka (np. http://localhost:3000/drink/mojito) małe obrazki produktów bez zdjęcia to sylwetki.
 10. W wąskim oknie nic nie trzeba przewijać w bok.
+
+**Sprawdzenie ręczne instalacji na komputerze (F13, KA1 i KA5):** potrzebna jest zbudowana aplikacja; przy `npm run dev` ekran „Brak połączenia” się nie włącza.
+
+1. Zatrzymaj `npm run dev` (Ctrl+C w jego oknie), potem uruchom po kolei dwa polecenia:
+
+```powershell
+npm.cmd run build
+```
+
+```powershell
+npm.cmd run start
+```
+
+2. W Chrome otwórz http://localhost:3000, naciśnij F12 i wybierz „Application” („Aplikacja”) → „Manifest”: nazwa VibeKoktajl, ikony z kieliszkiem, brak błędów instalacji; w pasku adresu jest ikona instalowania (KA1).
+3. Zaloguj się jako `tester_a`, otwórz „Barek” i „Konto”. W tym samym panelu „Cache storage” → `vibekoktajl-…`: jest tylko `/offline.html` (KA5).
+4. Wróć na „Barek”. Zatrzymaj serwer (Ctrl+C w jego oknie) — dla przeglądarki to tak, jakby nie było sieci — i odśwież stronę: widać kieliszek, „Brak połączenia z internetem. VibeKoktajl działa online.” i przycisk „Spróbuj ponownie”.
+5. Uruchom znów `npm.cmd run start`, poczekaj, aż wypisze adres, i kliknij „Spróbuj ponownie” — wraca barek. Na koniec zatrzymaj serwer. Jeśli później przy `npm run dev` pokaże się ekran „Brak połączenia”, sprawdź, czy serwer działa.
+
+**Sprawdzenie ręczne na telefonach (F13, KA2–KA4):** potrzebny jest adres `https://` (wdrożenie aplikacji, jeszcze go nie ma). Sposób z domową siecią Wi-Fi z kroku 4 sprawdzenia konta tu nie wystarczy.
+
+1. Android, Chrome: otwórz adres, menu ⋮ → „Zainstaluj aplikację” (albo „Dodaj do ekranu głównego” → „Zainstaluj”). Na ekranie głównym jest kieliszek z napisem VibeKoktajl; po uruchomieniu nie ma paska adresu, a po obróceniu telefonu ekran zostaje w pionie (KA2).
+2. iPhone, Safari: otwórz adres, „Udostępnij” → „Do ekranu początkowego” (jeśli jest przełącznik otwierania jako aplikacji internetowej, zostaw go włączony). Sprawdź ikonę i nazwę. Po uruchomieniu z ikony: czarny ekran z kieliszkiem, bez paska adresu; zaloguj się (osobno niż w Safari) (KA3).
+3. Na obu: zaloguj się, zamknij aplikację, włącz tryb samolotowy (i wyłącz Wi-Fi), otwórz z ikony — ekran „Brak połączenia”. Wyłącz tryb samolotowy, poczekaj na sieć i dotknij „Spróbuj ponownie” — widzisz swój barek (KA4).
+
+**Ikony i ekran „Brak połączenia”:** po zmianie rysunku, kolorów, czcionek albo treści odtwórz pliki (bez sieci i bez `.env`) i zapisz je razem ze zmianą:
+
+```powershell
+npm run pwa:pliki
+```
 
 **Testy:**
 

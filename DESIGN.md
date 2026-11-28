@@ -7,6 +7,7 @@ Poprawki z 16.11.2026 (DEC-22): etykiety, znaczniki i nawigacja mają 14 px zami
 Poprawki z 26.11.2026 (F01, za zgodą właściciela): dopisany wygląd logowania i rejestracji; doprecyzowana nawigacja na ekranie powitalnym.
 Poprawka z 26.11.2026 (wybór właściciela, PA-2, DEC-25): zamiast gradientu z sylwetką szklanki — fotorealistyczne obrazy drinków z Gemini (wcześniejszy wybór ilustracji zastąpiony).
 Poprawka z 28.11.2026 (F07, wybór właściciela, DEC-22): ramka zdjęć produktów (wariant ciemny) i grafika zastępcza według kategorii.
+Poprawka z 28.11.2026 (F13, wybór właściciela, DEC-22): ikona aplikacji, ekran startowy i ekran „Brak połączenia”.
 
 Charakter: surowy, monochromatyczny luksus. Czysta czerń, biały tekst, nagłówki WERSALIKAMI z szerokim odstępem liter, brak ozdobników. Jedynym kolorem są „zdjęcia” drinków i stany składników (mam / brakuje).
 
@@ -77,6 +78,9 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Zdjęcia produktów:** ciemny kwadrat `--surface2` o boku najwyżej 320 px, linia 1 px `--border`, 0 px zaokrąglenia, margines wewnętrzny 16 px. Zdjęcie w całości (bez przycinania), przygaszone do 90% jasności, żeby białe tło nie raziło na czerni. Miniatury przy składnikach drinka (64 px, bez linii i marginesu) są przygaszone tak samo.
 - **Produkt bez zdjęcia:** w tym samym miejscu biała sylwetka z linii, bez napisu, według kategorii: butelka mocnego alkoholu, butelka wina, butelka piwa, a dla „inne” słoik. Czytnik ekranu czyta „Brak zdjęcia produktu”. Dotyczy dużego zdjęcia i miniatur; drink bez obrazu ma ikonę kieliszka.
 - **Stopka „Prototyp — dane fikcyjne”:** mono 11 px, wersaliki, na czarnym tle.
+- **Ikona aplikacji:** kieliszek z ekranu powitalnego (biała linia, zielona kropla) na czarnym tle, bez napisu. Linie trochę grubsze, żeby były widoczne w małym rozmiarze. Margines taki, żeby telefon nie obciął kieliszka przy przycinaniu do koła.
+- **Ekran startowy:** czarny, z kieliszkiem pośrodku. Na Androidzie układ ustawia sam telefon i może dodać nazwę aplikacji.
+- **Ekran „Brak połączenia”:** karta jak na ekranie powitalnym: ikona kieliszka, tekst „Brak połączenia z internetem. VibeKoktajl działa online.” i przycisk główny „Spróbuj ponownie”. Bez nagłówka i zakładek.
 
 ## Odstępstwa od źródła (świadome)
 - Tekst 18 px i EB Garamond zamiast Cormorant Garamond 16 px — czytelność list składników.

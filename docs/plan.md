@@ -24,12 +24,14 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C zbiorcza K3) | „F11: Dopasowanie smaku i mocy” |
 | F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F14: Usunięcie konta i danych” |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | zrobione (sprawdzenie ręczne jeszcze nie; Faza C zbiorcza K3) | „F07: Szczegóły produktu” |
-| F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | do zrobienia | — |
+| F13 | Instalacja jako PWA | MVP-2 | Średni | K3 / 14 | F00 | zrobione (sprawdzenie na telefonach czeka na adres https://; Faza C zbiorcza K3) | „F13: Instalacja jako PWA” |
 
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F07 (README), potem następna karta budowy: F13 (przed nią decyzje o ikonie aplikacji i ekranie „Brak połączenia”, DEC-22), a po niej zbiorcza Faza C dla K3. Do Twojej decyzji: F07-KA1 wymienia „Gin Lubuski”, którego nie ma w katalogu — propozycja: „Tanqueray London Dry Gin” w karcie. Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+**Teraz:** zbiorcza Faza C dla K3 (F11, F07, F13) — F13 była ostatnią kartą budowy. Twoje sprawdzenia ręczne (README): F07 oraz F13 na komputerze; F13 na telefonach (KA2–KA4) wymaga adresu `https://`, czyli wdrożenia na Vercel (Z-7, PA-1) — zaproponuję je krok po kroku i bez Twojej zgody niczego nie wyślę. Do Twojej decyzji: F07-KA1 wymienia „Gin Lubuski”, którego nie ma w katalogu — propozycja: „Tanqueray London Dry Gin” w karcie. Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+
+F13 zbudowana 28.11.2026, bez zmian w bazie. Przed budową właściciel wybrał ikonę z zieloną kroplą i ekran „Brak połączenia” w karcie (oba warianty A, `DESIGN.md`). `npm test` 1118/1118, w tym 82 nowe testy: pola opisu aplikacji, ikony i ekrany startowe, włączanie skryptu w tle (KA1) oraz brak zapisanych danych w pamięci podręcznej (KA5). W przeglądarce na zbudowanej aplikacji (komputer, `localhost`): skrypt w tle się włącza, w pamięci podręcznej jest tylko `offline.html`, po zatrzymaniu serwera widać ekran „Brak połączenia” (także 375 px), a „Spróbuj ponownie” wczytuje stronę z serwera (niezalogowanego odesłało na logowanie; przy tej próbie ekran był wstawiony przy działającym serwerze). Nie sprawdzone: instalacja na Androidzie i iPhonie, panel „Aplikacja” w Chrome, powrót do barku po zalogowaniu. KA2–KA4 i ręczna część KA1 czekają na właściciela. F11, F07 i F13 obejmie zbiorcza Faza C K3 (DEC-20).
 
 F07 zbudowana 28.11.2026, bez zmian w bazie. Przed budową właściciel wybrał ciemną ramkę zdjęć (wariant A) i sylwetki zastępcze według kategorii (`DESIGN.md`). `npm test` 1036/1036, w tym na bazie deweloperskiej odczyt produktu ze zdjęciem i bez, przepisy z jego rodzajem i brak cudzej ilości dla drugiego konta (KA4, konta tymczasowe). Ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px), nie na prawdziwej usłudze i nie na telefonie; prawdziwych zdjęć produktów w nowej ramce nie oglądałem. Po przebiegu testów zmieniła się jedna reguła stylu (biały napis „Szczegóły →”). KA1 i KA5 czekają na sprawdzenie ręczne. F07 obejmie zbiorcza Faza C po F13 (DEC-20).
 
@@ -345,6 +347,8 @@ Zbudowane 28.11.2026: trasa `DELETE /api/konto` (`src/app/api/konto/route.ts`), 
 
 **F13 · PWA (Średni).** D-A3. Testy: pola manifestu i rejestracja service workera (KA1 — U-16), KA5 (brak danych w pamięci podręcznej) automatycznie; KA2–KA4 ręcznie na telefonach. Kolejna wersja usuwa stare pliki (wersja nazwy pamięci podręcznej).
 
+Zbudowane 28.11.2026: stałe w `domena/pwa.ts`, manifest w `app/manifest.ts`, rejestracja w `komponenty/RejestracjaSerwisu.tsx`, skrypt w tle `public/sw.js`. Ikony, ekrany startowe iPhone’a (12 rozmiarów), `public/offline.html` i numer wersji w `sw.js` tworzy `npm run pwa:pliki` (`skrypty/pwa-pliki.ts`); po zmianie rysunku, kolorów, czcionek albo treści ekranu trzeba je odtworzyć, inaczej test nie przejdzie. `offline.html` jest samodzielny (czcionki wpisane w plik), więc w pamięci podręcznej leży jeden plik. Dla KA5 klient usługi w przeglądarce pobiera odpowiedzi z `cache: no-store` (`dane/przegladarka.ts`). `src/proxy.ts` bez zmian: omija już `.js`, `.html`, `.png` i `.webmanifest` (pilnuje tego test). Zachowania spoza karty: z ikony otwiera się barek (`start_url`), a bez sesji logowanie; ekran „Brak połączenia” pojawia się przy otwieraniu strony, nie sam w trakcie korzystania; nie próbuje łączyć się sam; dodana mała ikona karty przeglądarki (`app/icon.png`); na iPhonie czarny pasek systemowy. Ograniczenia: iPhone według dostępnej wiedzy nie stosuje blokady pionu z manifestu; iPhone o rozmiarze spoza listy i iPady nie mają własnego ekranu startowego; na iPhonie aplikacja z ekranu początkowego wymaga osobnego zalogowania (D-A3). Wszystkie trzy do potwierdzenia na telefonie.
+
 ## 11. Później
 Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do jedzenia”, historia zużycia, reset hasła e-mailem, tryb offline, ekran administratora, propozycje agenta). Dopisane w Fazie A:
 - blokada konta po nieudanych próbach albo CAPTCHA (Turnstile/hCaptcha) — poza MVP (decyzja PA-9);
@@ -388,6 +392,7 @@ Z §3 specyfikacji bez zmian (druga ścieżka, wiele drinków, „dopasowanie do
 - (F16) zapamiętanie listy zakupów sprzed odjęcia (wymaga nowego pola i zmiany specyfikacji; przy PA-18 właściciel wybrał ukrycie listy);
 - (F16) zalogowany użytkownik z pominięciem formularza może we własnym wyborze zmienić „odjęto z barku”, a we własnym barku ilości (cudzych danych to nie dotyczy; K2-I6); blokady nie dodano, bo karta jej nie wymaga;
 
+- (F13) blokada pionu na iPhonie (np. prośba o obrócenie telefonu), ekrany startowe dla iPadów i nowych rozmiarów iPhone’ów, samoczynne ponowienie po powrocie sieci;
 - (F14) eksport danych i okres karencji przed usunięciem konta (poza zakresem karty);
 - (F14) usunięcie konta bez znajomości hasła przy odblokowanym urządzeniu: potwierdzeniem jest tylko nick (karta nie wymaga hasła; specyfikacja §7 opisuje to ograniczenie);
 - (F14) „Informacja o danych” i „Twoje dane” przejrzeć przed publikacją razem z warunkami Supabase i hostingu (kopie, dzienniki, czas przechowywania);

@@ -67,6 +67,24 @@ describe('kod wysyłany do przeglądarki', () => {
     if (prawdziwy) expect(plikiZawierajace(prawdziwy).length).toBe(0);
   });
 
+  // F13-KA1 i KA5, na wyniku tego samego budowania.
+  it('strony wskazują opis aplikacji, ikonę iPhone’a i ekran startowy', () => {
+    const strona = readFileSync(join(KATALOG, '.next/server/app/dane.html'), 'utf8');
+    expect(strona).toContain('<link rel="manifest" href="/manifest.webmanifest"');
+    expect(strona).toMatch(/<link rel="apple-touch-icon" href="\/apple-icon\.png[^"]*"[^>]*sizes="180x180"/);
+    expect(strona).toContain('<meta name="apple-mobile-web-app-capable" content="yes"');
+    expect(strona).toContain('<meta name="apple-mobile-web-app-title" content="VibeKoktajl"');
+    expect(strona).toContain('<meta name="theme-color" content="#000000"');
+    expect(strona).toMatch(/<link href="\/ikony\/start-1170x2532\.png" media="[^"]+" rel="apple-touch-startup-image"/);
+  });
+
+  it('żaden ekran z danymi użytkownika nie powstaje jako gotowy plik', () => {
+    const gotowe = ['barek', 'konto', 'powitanie', 'okazja', 'propozycje', 'wybor', 'drink'].filter((ekran) =>
+      existsSync(join(KATALOG, `.next/server/app/${ekran}.html`)),
+    );
+    expect(gotowe).toEqual([]);
+  });
+
   it('ma własne pliki fontów i nie odwołuje się do serwerów Google', () => {
     expect(pliki.some((plik) => plik.sciezka.endsWith('.woff2'))).toBe(true);
     expect(plikiZawierajace('fonts.googleapis.com')).toEqual([]);

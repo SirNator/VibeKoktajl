@@ -20,6 +20,18 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Ekran konta czyta listę źródeł z pliku treści, więc plik musi trafić do wdrożenia.
   outputFileTracingIncludes: { '/konto': ['./tresci/zrodla.yaml'] },
+  // Skrypt działający w tle (F13) nie może zostać w niczyjej pamięci, inaczej telefon trzymałby starą wersję.
+  async headers() {
+    return [
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+        ],
+      },
+    ];
+  },
 };
 
 export default config;

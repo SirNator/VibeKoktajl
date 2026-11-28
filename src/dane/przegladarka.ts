@@ -7,5 +7,9 @@ export function klientPrzegladarki() {
   return createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
+    {
+      // Odpowiedzi z danymi barku i profilu nie zostają w pamięci podręcznej przeglądarki (F13-KA5).
+      global: { fetch: (adres, opcje) => fetch(adres, { ...opcje, cache: 'no-store' }) },
+    },
   );
 }
