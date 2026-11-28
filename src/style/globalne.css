@@ -1059,6 +1059,8 @@ img.zdjecie-produktu {
   width: 100%;
   max-width: 320px;
   aspect-ratio: 1;
+  /* Bez tego pionowe zdjęcie na wąskim ekranie rozciągało ramkę i nie była kwadratem. */
+  min-height: 0;
   padding: var(--odstep-4);
   background: var(--surface2);
   border: 1px solid var(--border);

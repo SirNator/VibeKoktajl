@@ -1,7 +1,9 @@
 // F13-KA1: zbudowana aplikacja włącza skrypt działający w tle. F13-KA5: odpowiedzi usługi nie zostają
 // w pamięci podręcznej przeglądarki. Bez sieci.
 import { render } from '@testing-library/react';
+import { Children, isValidElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import Uklad from '../../src/app/layout.tsx';
 import { klientPrzegladarki } from '../../src/dane/przegladarka.ts';
 import { RejestracjaSerwisu } from '../../src/komponenty/RejestracjaSerwisu.tsx';
 
@@ -52,6 +54,15 @@ describe('włączanie skryptu działającego w tle', () => {
     render(<RejestracjaSerwisu />);
 
     expect(obsluga).toHaveBeenCalled();
+  });
+
+  it('układ wszystkich stron zawiera to włączenie', () => {
+    // Układ to <html> z <body>; oglądamy jego elementy bez wyświetlania całej strony.
+    const body = Uklad({ children: null }).props.children;
+    const rodzaje = Children.toArray(body.props.children).map((element) => isValidElement(element) && element.type);
+
+    expect(body.type).toBe('body');
+    expect(rodzaje).toContain(RejestracjaSerwisu);
   });
 });
 

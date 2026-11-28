@@ -145,6 +145,16 @@ describe('karta „Dostosuj do swojego gustu”', () => {
     expect(router.refresh).toHaveBeenCalled();
   });
 
+  // Bez zmiany zakładki, która odświeża ekran sama.
+  it('sam zapis suwaków też odświeża zapamiętane ekrany', async () => {
+    await pokaz();
+
+    await przesun('Kwaśność', -1);
+
+    expect(zapiszWersje).not.toHaveBeenCalled();
+    expect(router.refresh).toHaveBeenCalledOnce();
+  });
+
   it('banner z brakami przelicza się od razu', async () => {
     // Na 10 osób rumu trzeba 400 ml, a w barku jest 500 ml; po +2 trzeba już 600 ml.
     await pokaz({ barek: [{ rodzaj: 'rum', pojemnoscMl: 500, liczbaSztuk: null, stan: 100 }] }, 10);

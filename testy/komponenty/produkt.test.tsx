@@ -181,6 +181,13 @@ describe('F07-KA2: grafika zastępcza', () => {
     expect(style).toMatch(/\.zdjecie-produktu \{[^}]*object-fit: contain;/);
     expect(style).toMatch(/img\.miniatura,\s*img\.zdjecie-produktu \{\s*filter: brightness\(0\.9\);\s*\}/);
   });
+
+  // Udawana przeglądarka nie układa strony, więc pilnujemy samej linii; wymiary sprawdza się na ekranie.
+  it('style: pionowe zdjęcie nie może rozciągnąć ramki ponad kwadrat', () => {
+    const style = readFileSync('src/style/globalne.css', 'utf8');
+
+    expect(style).toMatch(/\.ramka-zdjecia \{[^}]*min-height: 0;/);
+  });
 });
 
 describe('ekran produktu', () => {
