@@ -978,3 +978,49 @@ a.przycisk-drugorzedny {
   gap: var(--odstep-2);
   text-align: center;
 }
+
+/* Ekran konta (E8, F14): sekcje oddzielone linią, przez całą szerokość karty. */
+.sekcja-konta {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--odstep-4);
+  padding-top: var(--odstep-5);
+  border-top: 1px solid var(--border);
+}
+
+.lista-zrodel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-4);
+  overflow-wrap: anywhere;
+}
+
+.wiecej-zrodel {
+  align-self: stretch;
+}
+
+.wiecej-zrodel summary {
+  min-height: 44px;
+  padding: var(--odstep-3) 0;
+  color: var(--muted);
+  font-family: var(--font-etykiety);
+  font-size: var(--rozmiar-etykiety);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.przyciski-usuwania {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-3);
+}
+
+/* Nieodwracalne działanie ma obrys w kolorze błędu. */
+.przycisk-usun-konto,
+.przycisk-usun-konto:disabled:hover {
+  color: var(--text);
+  border-color: var(--err);
+}

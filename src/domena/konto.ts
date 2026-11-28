@@ -63,6 +63,11 @@ export function nickZAdresu(adres: string | undefined): string {
   return domena === DOMENA_TECHNICZNA ? nick : '';
 }
 
+/** Czy wpisany w potwierdzeniu nick to nick z sesji (wielkość liter nie ma znaczenia, A17). */
+export function nickZgodny(wpisany: string, nickZSesji: string): boolean {
+  return nickZSesji !== '' && poprawnyNick(wpisany) === nickZSesji;
+}
+
 function bladHasla(haslo: string): string | undefined {
   // Liczymy znaki, nie bajty ani jednostki UTF-16 (emoji to jeden znak).
   if ([...haslo].length < MIN_ZNAKOW_HASLA) return KOMUNIKATY.krotkieHaslo;

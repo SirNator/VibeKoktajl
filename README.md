@@ -28,7 +28,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F11 | Dopasowanie smaku i mocy | MVP-2 | zrobione | testy 903/903, w tym zapis suwaków widziany w drugiej sesji, odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze suwaki, wersję bez alkoholu, listę zakupów i podsumowanie odejmowania, brak sieci i drugie konto, a na telefonie zachowane ustawienia (bez przesuwania suwaków na telefonie i bez samego odjęcia); Faza C (zbiorcza K3) jeszcze nie |
 | F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
-| F14 | Usunięcie konta i danych | MVP-2 | do zrobienia | — |
+| F14 | Usunięcie konta i danych | MVP-2 | zrobione | testy 982/982, w tym usunięcie kont tymczasowych na bazie deweloperskiej (dane drugiego konta i `tester_b` bez zmian, odmowa usunięcia cudzego konta, błąd usługi zostawia dane); usunięcie przez uruchomioną aplikację i bazę deweloperską; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); sprawdzenia ręcznego właściciela jeszcze nie było; Faza C (obowiązkowa) jeszcze nie |
 
 ## Zmiany względem specyfikacji
 - W nagłówku obok „Konto” jest przycisk „Zakupy” prowadzący do listy zakupów (decyzja właściciela 27.11.2026).
@@ -50,6 +50,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
 - Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
 - Suwaki smaku i mocy zmieniają ekran drinka, listę zakupów i odejmowanie z barku, ale nie karty propozycji: karta może mówić „Masz wszystko”, a ekran drinka „za mało”.
+- Po usunięciu konta dane aplikacji znikają, ale dziennik zdarzeń usługi logowania może nadal zawierać nick, dopóki właściciel nie zmieni ustawienia usługi (pytanie PA-22 w `docs/plan.md`).
 - Zamiennik bezalkoholowy to opis: jego składników nie ma na liście zakupów, nie są odejmowane z barku, a zmiany, które opis wprowadza w pozostałych składnikach, nie są wliczone w ilości.
 
 ## Bezpieczeństwo i dane
@@ -296,6 +297,18 @@ npm run start
 10. Błąd zapisu: w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i przesuń suwak — ilości się zmieniają i pojawia się „Brak połączenia z internetem. VibeKoktajl działa online.”. Wyłącz „Offline” i przesuń suwak jeszcze raz — komunikat znika.
 11. Zaloguj się jako `tester_b` i otwórz Mojito — suwaki stoją na środku (ustawienia `tester_a` są tylko jego konta).
 12. W wąskim oknie nic nie trzeba przewijać w bok.
+
+**Sprawdzenie ręczne usuwania konta (F14):** tylko na nowym koncie próbnym — nie na `tester_a` ani `tester_b`.
+
+1. Uruchom `npm.cmd run dev` (jeśli już działa, odśwież stronę), otwórz prywatne okno przeglądarki, „Załóż konto” z nickiem `proba_usun` i zmyślonym hasłem, podaj zmyślone imię. Dodaj do barku jeden produkt, otwórz http://localhost:3000/drink/mojito?osoby=2, przesuń suwak i kliknij „Wybieram ten drink”.
+2. W panelu Supabase: „Authentication” → „Users” → konto `proba_usun@vibekoktajl.invalid` → skopiuj „UID”.
+3. W aplikacji kliknij „Konto”. Widzisz nick, „Wyloguj się”, „Twoje dane”, „Źródła danych” (Open Food Facts z licencją, reszta po rozwinięciu „Pozostałe źródła”) i „Usuń konto”.
+4. „Usuń konto” — pojawia się ostrzeżenie. Wpisz inny nick: „Usuń na zawsze” jest wyszarzony. Wpisz `proba_usun`: przycisk się włącza. „Anuluj” zamyka potwierdzenie i nic nie jest usuwane.
+5. Bez sieci: otwórz potwierdzenie jeszcze raz, wpisz nick, w narzędziach przeglądarki (F12 → „Network”/„Sieć”) włącz „Offline” i kliknij „Usuń na zawsze” — „Brak połączenia z internetem. VibeKoktajl działa online.”. Wyłącz „Offline”.
+6. Kliknij „Usuń na zawsze” — otwiera się ekran logowania z napisem „Konto zostało usunięte”.
+7. Spróbuj się zalogować tym nickiem i hasłem — „Nieprawidłowy nick lub hasło”.
+8. W panelu Supabase: w „Authentication” → „Users” konta nie ma; w „Table Editor” w tabelach `profile` (kolumna `id`) oraz `pozycje_barku`, `ustawienia_drinka` i `wybory_drinka` (kolumna `wlasciciel`) filtr „równa się” skopiowanemu UID nie zwraca żadnego wiersza.
+9. Załóż konto z tym samym nickiem — aplikacja pyta o imię, a barek jest pusty (F14-KA6). Na koniec usuń to konto tak samo.
 
 **Testy:**
 

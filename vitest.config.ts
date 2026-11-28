@@ -1,4 +1,12 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+
+// „server-only” obsługuje samo Next.js; w testach zastępuje je pusty plik z jego paczki.
+const resolve = {
+  alias: {
+    'server-only': fileURLToPath(new URL('./node_modules/next/dist/compiled/server-only/empty.js', import.meta.url)),
+  },
+};
 
 export default defineConfig({
   test: {
@@ -7,6 +15,7 @@ export default defineConfig({
     projects: [
       {
         // Bez sieci i bez pliku .env.
+        resolve,
         test: { name: 'jednostkowe', include: ['testy/jednostkowe/**/*.test.ts'] },
       },
       {
@@ -31,6 +40,7 @@ export default defineConfig({
       },
       {
         // Wymaga pliku .env z kluczami projektu deweloperskiego.
+        resolve,
         test: {
           name: 'baza',
           include: ['testy/baza/**/*.test.ts'],

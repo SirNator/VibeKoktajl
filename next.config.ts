@@ -18,6 +18,8 @@ const config: NextConfig = {
   // Next nie dopisuje własnych instrukcji do AGENTS.md ani CLAUDE.md.
   agentRules: false,
   poweredByHeader: false,
+  // Ekran konta czyta listę źródeł z pliku treści, więc plik musi trafić do wdrożenia.
+  outputFileTracingIncludes: { '/konto': ['./tresci/zrodla.yaml'] },
 };
 
 export default config;
