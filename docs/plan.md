@@ -20,7 +20,7 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 | F09 | Propozycje z brakami i przeliczeniem | MVP-1 | Średni | K2 / 7–8 | F08 | zrobione (sprawdzone ręcznie na komputerze; Faza C K2: PASS z uwagą) | „F09: Propozycje z brakami i przeliczeniem” |
 | F10 | Szczegóły drinka: zakładki i przygotowanie | MVP-1 | Średni | K2 / 8 | F09 | zrobione (częściowo sprawdzone ręcznie na komputerze; Faza C K2: PASS z uwagami) | „F10: Szczegóły drinka: zakładki i przygotowanie” |
 | F12 | Wybór drinka i lista zakupów | MVP-1 | Średni | K2 / 9 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C K2: WARNING) | „F12: Wybór drinka i lista zakupów” |
-| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (Faza C: WARNING; czeka na sprawdzenie ręczne) | „F16: Odejmowanie zużytych ilości z barku” |
+| F16 | Odejmowanie zużytych ilości z barku | MVP-2 | Wysoki | K3 / 10–11 | F12 | zrobione (Faza C: WARNING; sprawdzone ręcznie) | „F16: Odejmowanie zużytych ilości z barku” |
 | F11 | Dopasowanie smaku i mocy | MVP-2 | Średni | K3 / 11–12 | F10 | zrobione (sprawdzone ręcznie na komputerze i telefonie; Faza C zbiorcza K3) | „F11: Dopasowanie smaku i mocy” |
 | F14 | Usunięcie konta i danych | MVP-2 | Wysoki | K3 / 12–13 | F01, F05 | do zrobienia | — |
 | F07 | Szczegóły produktu | MVP-2 | Średni | K3 / 13 | F05 | do zrobienia | — |
@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz:** sprawdzenie ręczne F16 (README). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13). Następna karta budowy: F14 (po niej obowiązkowa Faza C).
+**Teraz:** następna karta budowy: F14 (po niej obowiązkowa Faza C). Zaległe sprawdzenia ręczne: zapisana zakładka na drugim urządzeniu (F10-KA4) i opis okazji (README, sprawdzenie F08, krok 13).
+
+28.11.2026 właściciel sprawdził F16 ręcznie na bazie deweloperskiej, krok po kroku, na komputerze i na wersji już z F11, bez uwag: podsumowanie Cuba Libre na 6 osób (rum 100% → 57%, limonki 6 → 4); „Anuluj” bez zmian w barku; „Odejmij”, po odświeżeniu przycisk nadal nieaktywny; przy 10 osobach rum zużyty w całości znika, zostaje 1 limonka; cukier w łyżeczkach nie ubywa; bez sieci przy „Odejmij” komunikat o połączeniu, podsumowanie i zaznaczenie na przycisku zostają, po włączeniu sieci odjęcie przechodzi; w dwóch kartach odjęte tylko raz (43%); drugie konto widzi „Nie ma czego odjąć z barku”; wąskie okno (podgląd telefonu w przeglądarce). Nie sprawdzano prawdziwego telefonu ani czytnika ekranu. Po sprawdzeniu barek `tester_a` różni się od danych startowych (rum 43%, bez limonek, 1 cukier).
 
 28.11.2026 właściciel sprawdził F11 ręcznie na bazie deweloperskiej, krok po kroku, bez uwag: na komputerze przeliczanie kwaśności i mocy na Mojito, wersja bez alkoholu w zakładkach i po odświeżeniu, lista zakupów i podsumowanie odejmowania bez rumu (zakończone „Anuluj”, więc samego odjęcia nie wykonano), „Przywróć przepis”, Margarita bez alkoholu, nieaktywna kwaśność przy Negroni, komunikat bez sieci i jego zniknięcie, osobne ustawienia drugiego konta; po wylogowaniu na komputerze te same ustawienia na telefonie (F11-KA4). Przesuwania suwaków na telefonie nie sprawdzano.
 
