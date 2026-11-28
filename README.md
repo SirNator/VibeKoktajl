@@ -28,7 +28,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | F11 | Dopasowanie smaku i mocy | MVP-2 | zrobione | testy 903/903, w tym zapis suwaków widziany w drugiej sesji, odrzucenie wartości spoza −2…+2 i odmowa dla drugiego konta na bazie deweloperskiej; ekrany sprawdzone w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na komputerze suwaki, wersję bez alkoholu, listę zakupów i podsumowanie odejmowania, brak sieci i drugie konto, a na telefonie zachowane ustawienia (bez przesuwania suwaków na telefonie i bez samego odjęcia); Faza C (zbiorcza K3) jeszcze nie |
 | F07 | Szczegóły produktu | MVP-2 | do zrobienia | — |
 | F13 | Instalacja jako PWA | MVP-2 | do zrobienia | — |
-| F14 | Usunięcie konta i danych | MVP-2 | zrobione | testy 982/982, w tym usunięcie kont tymczasowych na bazie deweloperskiej (dane drugiego konta i `tester_b` bez zmian, odmowa usunięcia cudzego konta, błąd usługi zostawia dane); usunięcie przez uruchomioną aplikację i bazę deweloperską; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); sprawdzenia ręcznego właściciela jeszcze nie było; Faza C (obowiązkowa) jeszcze nie |
+| F14 | Usunięcie konta i danych | MVP-2 | zrobione | testy 982/982, w tym usunięcie kont tymczasowych na bazie deweloperskiej (dane drugiego konta i `tester_b` bez zmian, odmowa usunięcia cudzego konta, błąd usługi zostawia dane); usunięcie przez uruchomioną aplikację i bazę deweloperską; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 320 px); 28.11.2026 właściciel sprawdził ręcznie na bazie deweloperskiej potwierdzenie z anulowaniem, brak sieci, usunięcie, nieudane logowanie, brak wierszy w czterech tabelach i pusty barek nowego konta z tym samym nickiem (nie na telefonie); Faza C (obowiązkowa) jeszcze nie |
 
 ## Zmiany względem specyfikacji
 - W nagłówku obok „Konto” jest przycisk „Zakupy” prowadzący do listy zakupów (decyzja właściciela 27.11.2026).
@@ -50,7 +50,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
 - Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
 - Suwaki smaku i mocy zmieniają ekran drinka, listę zakupów i odejmowanie z barku, ale nie karty propozycji: karta może mówić „Masz wszystko”, a ekran drinka „za mało”.
-- Po usunięciu konta dane aplikacji znikają, ale dziennik zdarzeń usługi logowania może nadal zawierać nick, dopóki właściciel nie zmieni ustawienia usługi (pytanie PA-22 w `docs/plan.md`).
+- Po usunięciu konta dane aplikacji znikają, ale dzienniki usługi Supabase mogą przez pewien czas zawierać nick. Dziennik zdarzeń logowania w bazie deweloperskiej jest pusty (sprawdzone 28.11.2026); na produkcji trzeba to sprawdzić przed prawdziwymi danymi (PA-22 w `docs/plan.md`).
 - Zamiennik bezalkoholowy to opis: jego składników nie ma na liście zakupów, nie są odejmowane z barku, a zmiany, które opis wprowadza w pozostałych składnikach, nie są wliczone w ilości.
 
 ## Bezpieczeństwo i dane
