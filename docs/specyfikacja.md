@@ -1,5 +1,5 @@
 # Specyfikacja MVP: VibeKoktajl
-Wersja 9 · 26.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3), DEC-16–DEC-22 po Fazie A: sztuki bez %, zużyte produkty znikają z barku, grafika zastępcza, TheCocktailDB wyłączona, F15 w porcjach, Faza C, pola techniczne, rozmiary tekstu (v4), DEC-23 ilustracje drinków zamiast zdjęć (v5), DEC-24 składniki w innej jednostce niż w barku (v6), DEC-25 obrazy drinków z Gemini zamiast ilustracji (v7), doprecyzowane rozpoznawanie produktów przy ponownym imporcie (v8), w A18 lista pojemności „inne” zamiast przedziału (v9) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
+Wersja 10 · 28.11.2026 · Zmiany: akceptacja A12–A20 (v2), DEC-15 „martini” = wermut (v3), DEC-16–DEC-22 po Fazie A: sztuki bez %, zużyte produkty znikają z barku, grafika zastępcza, TheCocktailDB wyłączona, F15 w porcjach, Faza C, pola techniczne, rozmiary tekstu (v4), DEC-23 ilustracje drinków zamiast zdjęć (v5), DEC-24 składniki w innej jednostce niż w barku (v6), DEC-25 obrazy drinków z Gemini zamiast ilustracji (v7), doprecyzowane rozpoznawanie produktów przy ponownym imporcie (v8), w A18 lista pojemności „inne” zamiast przedziału (v9), w A15 i §7 zapomniane hasło zmienia właściciel poleceniem zamiast w panelu usługi (v10) · Źródła: `docs/brief.md` (wersja 2), `prototyp/index.html` (v8), `docs/wnioski-z-testow.md`, `docs/plan-testu.md`, `DESIGN.md` (v2), odpowiedzi właściciela z 16.11.2026, `docs/szkic-specyfikacji.md` (szkic 1–2).
 
 ## 1. Cel i użytkownicy
 VibeKoktajl jest dla osób w wieku ok. 30–50 lat, które planują spotkanie i chcą przygotować drinka dopasowanego do okazji. Znają podstawowe drinki, szukają inspiracji i niestandardowych smaków. Dziś muszą same szukać przepisów i proporcji, sprawdzać, co mają w domu, i zgadywać, jaki tańszy produkt zastąpi drogi. Aplikacja dobiera co najmniej 5 propozycji na podstawie wirtualnego barku, przelicza składniki na liczbę gości, podaje konkretne produkty premium i dyskontowe oraz listę zakupów do sklepu. Barek i ustawienia są zapisane i dostępne na komputerze i telefonie.
@@ -230,7 +230,7 @@ Ostatni wybrany drink użytkownika, do listy zakupów i odejmowania z barku. Jed
 **Funkcje z modelem AI:** nie dotyczy — MVP nie wywołuje modelu AI; własny opis okazji dopasowuje reguła (A6). Research treści (F15) wykonuje agent w trakcie budowy, nie aplikacja.
 
 **Ograniczenia:**
-- Bez e-maila nie ma samodzielnego resetu hasła: zapomniane hasło oznacza utratę dostępu, dopóki właściciel nie zmieni hasła w panelu usługi (A15).
+- Bez e-maila nie ma samodzielnego resetu hasła: zapomniane hasło oznacza utratę dostępu, dopóki właściciel nie zmieni hasła poleceniem uruchamianym na swoim komputerze (A15).
 - Nick może zdradzać tożsamość, jeśli użytkownik wpisze imię i nazwisko — aplikacja go nie sprawdza.
 - Zabezpieczenia nie chronią przed kimś, kto ma dostęp do odblokowanego urządzenia z zalogowaną sesją.
 
@@ -347,7 +347,7 @@ Kolejność w tabeli to proponowana kolejność budowy.
 - A12: Na start ok. 40 przepisów: popularne klasyki oraz co najmniej 5 przepisów dla każdej bazy: rum, wermut (np. Martini), prosecco, gin, whisky; każda okazja ma co najmniej 5 przepisów — zaakceptowane: 16.11.2026.
 - A13: Gdy dokładnych trafień jest mniej niż 5, lista uzupełnia się drinkami najbliższymi kryteriom, oznaczonymi „Podobne”; wybrana baza zawsze obowiązuje, a gdy baza ma mniej niż 5 przepisów, pokazujemy wszystkie dla tej bazy z informacją — zaakceptowane: 16.11.2026.
 - A14: Odejmowanie z barku następuje po osobnym kliknięciu „Przygotowałem — odejmij z barku” na ekranie E7, a nie w chwili wyboru — bo wybór zwykle następuje przed zakupami i spotkaniem — zaakceptowane: 16.11.2026.
-- A15: W MVP brak samodzielnego resetu hasła; właściciel zmienia hasło w panelu usługi na prośbę użytkownika — zaakceptowane: 16.11.2026.
+- A15: W MVP brak samodzielnego resetu hasła; właściciel zmienia hasło na prośbę użytkownika poleceniem uruchamianym na swoim komputerze (panel usługi tego nie umożliwia) — zaakceptowane: 16.11.2026, zmienione 28.11.2026.
 - A16: Źródła zdjęć i danych wymienione w jednym miejscu (ekran E8, sekcja „Źródła danych”), jeśli licencja tego wymaga — bez podpisów przy zdjęciach (DEC-11) — zaakceptowane: 16.11.2026.
 - A17: Nick 3–20 znaków (litery bez polskich znaków, cyfry, „_”), unikalny bez względu na wielkość liter; hasło min. 8 znaków; po 5 nieudanych próbach logowania komunikat i chwilowa blokada według możliwości usługi — zaakceptowane: 16.11.2026.
 - A18: Pojemności do wyboru jak w prototypie: mocne alkohole 200/500/700/1000 ml, wino 375/750/1500 ml, piwo 330/500 ml, inne 200/250/330/500/1000/1500 ml; sztuki 1–20 — zaakceptowane: 16.11.2026; lista „inne” zamiast przedziału 200–1500 ml: 26.11.2026.

@@ -15,6 +15,7 @@
     "test:szybkie": "npm run typy && npm run lint && vitest run --project jednostkowe --project komponenty --project build",
     "test": "npm run typy && npm run lint && vitest run",
     "dane:startowe": "node skrypty/dane-startowe.ts",
+    "haslo:zmien": "node skrypty/zmien-haslo.ts",
     "tresci:sprawdz": "node skrypty/sprawdz-tresci.ts",
     "import:proba": "node skrypty/import.ts proba",
     "import:zapisz": "node skrypty/import.ts zapisz",

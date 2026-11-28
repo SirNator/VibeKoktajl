@@ -13,9 +13,9 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 | ID | Funkcja | Priorytet | Status | Weryfikacja |
 |---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; 26.11.2026 właściciel potwierdził ekran startowy i panel Supabase |
-| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 poprawione przy F04, K1-Z4 przed publikacją; przy części produktów i zamienników źródła są słabe |
-| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026 |
-| F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4 |
+| F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 poprawione przy F04, K1-Z4 poprawione 28.11.2026 (ostrzeżenie o alkoholu w ekstrakcie migdałowym, wgrane na bazę deweloperską); przy części produktów i zamienników źródła są słabe |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; 28.11.2026 po weryfikacji MVP: ciasteczko sesji z „Secure” pod `https://` (MVP-Z1, sprawdzone testami i lokalnie na udawanej usłudze, nie na podglądzie) i polecenie zmiany zapomnianego hasła (MVP-Z2, testy na kontach tymczasowych, właściciel nie sprawdził ręcznie); testy 1169/1169, bez osobnej weryfikacji tych poprawek |
+| F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4; polska strona „nie znaleziono” 28.11.2026 (F02-Z6, MVP-Z6; testy i przeglądarka na udawanej usłudze) |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; 27.11.2026 właściciel sprawdził w panelu składniki i role Mojito (zgodne); Faza C (zbiorcza K2, 27.11.2026): PASS (`docs/weryfikacja/K2.md`) |
 | F05 | Barek: przegląd i usuwanie | MVP-1 | zrobione | testy 367/367, w tym dwa konta i dwie sesje na bazie deweloperskiej; ekran sprawdzony w przeglądarce na udawanej usłudze (komputer i 375 px); 26.11.2026 właściciel sprawdził barek ręcznie na komputerze i telefonie (usuwanie, pusty barek, drugie konto, brak sieci); Faza C: WARNING (`docs/weryfikacja/F05.md`), 4 drobne znaleziska F05-Z1…Z4 poprawione przy F06 (26.11.2026); układ 5 produktów w 3 kategoriach sprawdzony ręcznie 27.11.2026 |
@@ -36,7 +36,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 ## Znane ograniczenia
 - Aplikacja działa tylko online: bez internetu zamiast otwieranej strony widać ekran „Brak połączenia”.
 - Zainstalowana aplikacja trzyma się pionu na Androidzie; iPhone według dostępnej wiedzy tego nie wymusza. Czarny ekran startowy mają mieć iPhone’y o rozmiarach z listy w `src/domena/pwa.ts` (bez iPadów). Przy sprawdzeniu na iPhonie (28.11.2026) nie sprawdzano obracania telefonu ani innych rozmiarów ekranu.
-- Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło ma zmieniać właściciel aplikacji, ale panel Supabase tego nie umożliwia, a skrypt do tego jeszcze nie istnieje (wymagany przed prawdziwymi użytkownikami).
+- Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło zmienia właściciel aplikacji poleceniem na swoim komputerze (sekcja „Zapomniane hasło”).
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
 - Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
@@ -371,6 +371,32 @@ npm run test:szybkie
 ```powershell
 npm run tresci:sprawdz
 ```
+
+## Zapomniane hasło
+Aplikacja nie ma e-maili, a panel Supabase nie pozwala wpisać nowego hasła, więc zmienia je właściciel aplikacji na prośbę użytkownika. Potrzebny jest plik z kluczami z „Jak uruchomić lokalnie”. Polecenie uruchom **samodzielnie, w osobnym oknie PowerShell** w folderze projektu (nie przez agenta i nie w jego terminalu), a przy prawdziwych kontach nie wklejaj tego, co pokaże, do rozmowy z agentem.
+
+```powershell
+npm.cmd run haslo:zmien
+```
+
+1. Polecenie pokazuje adres projektu i pyta o nick konta.
+2. Pyta dwa razy o nowe hasło (8 znaków lub więcej). Przy wpisywaniu nic się nie pojawia — to celowe.
+3. Wpisz `TAK` i naciśnij Enter. Zobaczysz „Hasło zostało zmienione.”; wcześniejsze logowania tego konta przestają działać.
+4. Przekaż hasło użytkownikowi bezpieczną drogą. Aplikacja nie ma dziś zmiany hasła przez użytkownika.
+
+Nicku ani hasła nie dopisuj do polecenia — zostałyby w historii terminala. Przy komunikacie „Nie ma konta o takim nicku” sprawdź pisownię nicku; przy braku połączenia uruchom polecenie jeszcze raz. Ctrl+C przerywa bez zmian. Na produkcji (plik `.env.production`) polecenie wymaga wpisania słowa `PRODUKCJA`:
+
+```powershell
+npm.cmd run haslo:zmien -- --produkcja
+```
+
+**Sprawdzenie ręczne poprawek po weryfikacji MVP:**
+
+1. Zmiana hasła: uruchom polecenie wyżej, wpisz `tester_b` i dwa razy zmyślone hasło, potem `TAK`. Uruchom `npm.cmd run dev` i zaloguj się jako `tester_b`: nowe hasło działa, stare pokazuje „Nieprawidłowy nick lub hasło”. Hasło z pliku `.env` przywraca `npm.cmd run dane:startowe`.
+2. Nieznany adres: po zalogowaniu wejdź na http://localhost:3000/nie-ma-takiej-strony — „Nie znaleziono strony” po polsku, a „Wróć do aplikacji” prowadzi na ekran powitalny.
+3. Zamiennik: wejdź na http://localhost:3000/drink/mai-tai, wybierz „Zamienniki Produktów” — przy syropie migdałowym w wersji bez alkoholu jest „Uwaga: ekstrakt migdałowy może zawierać alkohol…”.
+4. Ciasteczko lokalnie: na http://localhost:3000 po zalogowaniu, F12 → „Application” („Aplikacja”) → „Cookies”: przy ciasteczku `sb-…-auth-token` kolumna „Secure” jest pusta i logowanie działa (tak samo na telefonie w sieci domowej, krok 4 sprawdzenia konta).
+5. Ciasteczko na podglądzie (dopiero po wysłaniu zmian na GitHub): wyloguj się i zaloguj na koncie testowym pod `https://vibe-koktajl.vercel.app` — w tym samym miejscu przy ciasteczku jest znacznik w kolumnie „Secure”.
 
 ## Wdrożenie podglądu
 Od 28.11.2026 aplikacja działa pod adresem `https://vibe-koktajl.vercel.app` (Vercel, darmowy plan Hobby; serwer we Frankfurcie, ustawiony w `vercel.json`). Korzysta z **deweloperskiej** bazy Supabase, więc obowiązują tylko dane fikcyjne. Adres jest publiczny: każdy, kto go zna, może założyć konto, dlatego go nie udostępniaj.

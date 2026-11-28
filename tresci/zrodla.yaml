@@ -390,6 +390,11 @@
   adres: https://www.mixlybeverageco.com
   uzycie: zamienniki składników
 
+- klucz: nielsen-massey
+  nazwa: Nielsen-Massey
+  adres: https://nielsenmassey.com
+  uzycie: skład ekstraktu migdałowego (uwaga przy zamienniku)
+
 - klucz: pbs-food
   nazwa: PBS Food
   adres: https://www.pbs.org/food

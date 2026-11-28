@@ -28,6 +28,8 @@ vi.mock('next/headers', () => ({
       else przegladarka.ciasteczka.delete(name);
     },
   }),
+  // Serwer czyta z nagłówków, czy połączenie jest szyfrowane; tu „przeglądarka” działa po „http”.
+  headers: async () => new Headers(),
 }));
 
 interface Konto extends KontoTymczasowe {

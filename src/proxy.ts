@@ -2,6 +2,7 @@
 // Danych strzegą reguły w bazie; to przekierowanie jest dodatkową warstwą.
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { ustawieniaCiasteczek } from './domena/ciasteczka.ts';
 import { przekierowanie } from './domena/dostep.ts';
 import {
   ZMIENNE_APLIKACJI,
@@ -25,6 +26,9 @@ export async function proxy(zadanie: NextRequest) {
       process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
       {
+        cookieOptions: ustawieniaCiasteczek(
+          zadanie.headers.get('x-forwarded-proto') ?? zadanie.nextUrl.protocol,
+        ),
         cookies: {
           getAll: () => zadanie.cookies.getAll(),
           setAll: (nowe, doUstawienia) => {
