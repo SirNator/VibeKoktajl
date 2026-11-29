@@ -1,5 +1,7 @@
 # Weryfikacja poprawek po weryfikacji MVP (Z1, Z2, Z5, Z6) · VibeKoktajl
-Faza C · 28–29.11.2026 · commit `4994e26` „MVP: poprawki po weryfikacji (Z1, Z2, Z5, Z6)” (lokalny, niewysłany) · osobna sesja · niczego nie poprawiałem
+Faza C · 28–29.11.2026 · commit `4994e26` „MVP: poprawki po weryfikacji (Z1, Z2, Z5, Z6)” (w chwili weryfikacji lokalny, niewysłany) · osobna sesja · niczego nie poprawiałem
+
+**Uzupełnienie z 29.11.2026, po raporcie:** `main` został wysłany, a podgląd sprawdzony (sekcja „Sprawdzenie po wdrożeniu”). „Secure” działa. Reszta raportu opisuje stan sprzed wysłania; werdykt i oba znaleziska bez zmian.
 
 ## Werdykt: WARNING
 **Nic nie blokuje wysłania `main` na GitHub. Można go bezpiecznie wysłać.** Wysłanie od razu wdroży publiczny podgląd, więc po nim trzeba zrobić sprawdzenie z sekcji „Po wdrożeniu” (tych zmian w prawdziwej przeglądarce pod `https://` nikt jeszcze nie widział).
@@ -98,8 +100,27 @@ Uwaga: nagłówek nie ma „Cześć, {imię}!”, które `DESIGN.md` przewiduje 
 
 Jeśli logowanie na podglądzie przestanie działać, zapisz ekran; w Vercel można wrócić do poprzedniego wdrożenia (to Twoja decyzja).
 
+## Sprawdzenie po wdrożeniu (29.11.2026)
+Na polecenie właściciela wysłałem `main` na GitHub (`3d52f3e..4429c20`).
+
+| Co | Wynik | Kto i jak |
+|---|---|---|
+| Nowa wersja na podglądzie | spełnione | ja, bez logowania: nieistniejący adres z końcówką `.png` pokazuje polską stronę (404) |
+| Ekran logowania, `http://` → `https://`, `/barek` bez logowania | spełnione | ja: 200; przekierowanie 308; odesłanie 307 na logowanie |
+| Sesja sprzed zmiany (bez „Secure”) | spełnione | ja, skrypt z kontem tymczasowym: działa dalej, a po odświeżeniu dostaje „Secure” i użytkownik zostaje zalogowany |
+| Nagłówek klienta `x-forwarded-proto: http` | nie zdejmuje „Secure” | ja, jedno takie zapytanie ze skryptu |
+| Usunięcie konta przez aplikację | spełnione | ja, skrypt: 200, ciasteczko skasowane (z „Secure”), potem `/barek` odsyła na logowanie |
+| Kod przeglądarki na podglądzie | zawiera regułę „Secure przy `https`” | ja, odczyt wdrożonych plików (pierwszy, zbyt wąski wzorzec jej nie znalazł) |
+| „Nie znaleziono strony” i ostrzeżenie w Mai Tai po zalogowaniu | spełnione | ja, skrypt |
+| „Secure” po zalogowaniu w prawdziwej przeglądarce | spełnione | **sprawdzenie właściciela** (odpowiedź „ma”); przeglądarki i urządzenia nie zapisano |
+
+Po próbie konto tymczasowe usunięte (4 konta, 0 tymczasowych). Skrypt i zapis: `mvp-poprawki-proba-podglad` w folderze notatek.
+
+**Z listy „Po wdrożeniu” nadal bez potwierdzenia:** wylogowanie i usunięcie konta klikane w przeglądarce (punkty 3 i 5), wejście po ponad godzinie w przeglądarce (punkty 2 i 4; skrypt tylko udawał wygaśnięcie) i logowanie na telefonie (punkt 8). Panelu Vercel (punkt 1) nie oglądałem; nowa wersja działa.
+
 ## Czego nie sprawdziłem
-- podglądu z tymi zmianami (nie są wysłane) i prawdziwej przeglądarki pod `https://`;
+(stan z chwili weryfikacji; to, co sprawdzono po wdrożeniu, jest w sekcji wyżej)
+- podglądu z tymi zmianami (nie były wysłane) i prawdziwej przeglądarki pod `https://`;
 - logowania i wylogowania w prawdziwej przeglądarce ani na telefonie pod adresem sieci domowej (hasła wpisuję w przeglądarce tylko pod `localhost` i tylko do udawanej usługi);
 - polecenia zmiany hasła z prawdziwej klawiatury (zostaje Twoje sprawdzenie z `README.md`) i na produkcji (projektu produkcyjnego nie ma);
 - odrzucenia słabego hasła przez prawdziwą usługę;
