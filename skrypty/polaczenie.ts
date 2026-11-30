@@ -24,5 +24,9 @@ export function polaczenie(tryb: Tryb) {
   const drugi = plikEnv(tryb === 'dev' ? 'prod' : 'dev')?.NEXT_PUBLIC_SUPABASE_URL;
   const odmowa = odmowaSrodowiska(tryb, zmienne.SRODOWISKO, adres, drugi);
   if (odmowa) throw new BladSkryptu(odmowa);
-  return { adres, baza: klient(adres, zmienne.SUPABASE_SECRET_KEY!.trim()) };
+  return {
+    adres,
+    baza: klient(adres, zmienne.SUPABASE_SECRET_KEY!.trim()),
+    kluczPubliczny: zmienne.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
+  };
 }

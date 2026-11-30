@@ -14,7 +14,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 |---|---|---|---|---|
 | F00 | Fundament i zabezpieczenia | MVP-1 | zrobione | testy 92/92; Faza C: WARNING, poprawione Z-02, Z-04, Z-07; 26.11.2026 właściciel potwierdził ekran startowy i panel Supabase |
 | F15 | Treści startowe z researchu | MVP-1 | zrobione | 58 rodzajów, 87 produktów, 40 przepisów, 6 okazji i zamienniki zaakceptowane przez właściciela 26.11.2026; `tresci:sprawdz` bez błędów, testy 226/226; Faza C (zbiorcza K1, 27.11.2026): PASS z uwagami (`docs/weryfikacja/K1.md`), K1-Z3 poprawione przy F04, K1-Z4 poprawione 28.11.2026 (ostrzeżenie o alkoholu w ekstrakcie migdałowym, wgrane na bazę deweloperską; otwarta drobna uwaga MPP-Z2: rada „wybierz bezalkoholowy” nie ma źródła); przy części produktów i zamienników źródła są słabe |
-| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; 28.11.2026 po weryfikacji MVP: ciasteczko sesji z „Secure” pod `https://` (MVP-Z1) i polecenie zmiany zapomnianego hasła (MVP-Z2, testy na kontach tymczasowych, właściciel nie sprawdził ręcznie); testy 1169/1169; Faza C tych poprawek (28–29.11.2026): WARNING (`docs/weryfikacja/MVP-poprawki.md`), otwarta drobna uwaga MPP-Z1 (po zmianie hasła wcześniejsze logowanie ma dostęp do danych jeszcze do godziny); 29.11.2026 na wdrożonym podglądzie „Secure” sprawdzone skryptem (odświeżenie sesji i usunięcie konta), a właściciel potwierdził je po zalogowaniu w przeglądarce (logowania na telefonie po tej zmianie nie potwierdzono) |
+| F01 | Konto: rejestracja, logowanie, wylogowanie | MVP-1 | zrobione | testy 177/177; Faza C: WARNING, poprawione Z2 i Z4; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; 28.11.2026 po weryfikacji MVP: ciasteczko sesji z „Secure” pod `https://` (MVP-Z1) i polecenie zmiany zapomnianego hasła (MVP-Z2, testy na kontach tymczasowych; właściciel sprawdził ręcznie 29.11.2026, działa); testy 1169/1169; Faza C tych poprawek (28–29.11.2026): WARNING (`docs/weryfikacja/MVP-poprawki.md`), otwarta drobna uwaga MPP-Z1 (po zmianie hasła wcześniejsze logowanie ma dostęp do danych jeszcze do godziny); 29.11.2026 na wdrożonym podglądzie „Secure” sprawdzone skryptem (odświeżenie sesji i usunięcie konta), a właściciel potwierdził je po zalogowaniu w przeglądarce (logowania na telefonie po tej zmianie nie potwierdzono) |
 | F02 | Powitanie i imię w profilu | MVP-1 | zrobione | testy 206/206; sprawdzone ręcznie na komputerze i telefonie 26.11.2026; Faza C: WARNING, poprawione Z3 i Z4; polska strona „nie znaleziono” 28.11.2026 (F02-Z6, MVP-Z6; testy i przeglądarka na udawanej usłudze, 29.11.2026 także skryptem na wdrożonym podglądzie) |
 | F03 | Katalog produktów: import i zdjęcia | MVP-1 | zrobione | testy 301/301; import na bazie deweloperskiej 26.11.2026: 58 rodzajów, 87 produktów, 31 zdjęć; Faza C: WARNING (`docs/weryfikacja/F03.md`), poprawione F03-Z1…Z5; 26.11.2026 właściciel sprawdził zdjęcia w panelu Supabase (bez uwag) |
 | F04 | Przepisy, okazje i zamienniki: import | MVP-1 | zrobione | testy 476/476, w tym import próbny i odmowa zapisu z konta `tester_a` na bazie deweloperskiej; 27.11.2026 migracja i import tam: 40 przepisów, 6 okazji, zamienniki przy 55 rodzajach, 40 obrazów; 27.11.2026 właściciel sprawdził w panelu składniki i role Mojito (zgodne); Faza C (zbiorcza K2, 27.11.2026): PASS (`docs/weryfikacja/K2.md`) |
@@ -127,7 +127,7 @@ Przepisy i okazje import rozpoznaje po kluczu, a po zmianie klucza po nazwie, wi
 
 Błędny kod kreskowy poprawiasz w pliku produktu razem z `zdjecie.adres` — zdjęcie pobiera się tylko, gdy ten adres to strona w Open Food Facts z tym samym kodem. Jeśli raport mówi, że kod ma w bazie inny produkt, którego import nie zmienia, usuń mu w panelu kod (`produkty_wewn`, `kod_kreskowy`) i zdjęcie (`produkty`, `zdjecie`), a potem uruchom przebieg próbny; przy produkcie „poprawionym ręcznie”, który mają poprawić pliki, wystarczy odznaczyć `poprawiony_recznie`.
 
-Na produkcji robi to wyłącznie właściciel: osobny plik `.env.production` (ten sam wzór, `SRODOWISKO=prod`), wysłana tam migracja i polecenie niżej; zapis wymaga wpisania słowa `PRODUKCJA`.
+Na produkcji robi to wyłącznie właściciel, w osobnej kopii projektu, której agent nie otwiera: osobny plik `.env.production` (ten sam wzór, `SRODOWISKO=prod`), wysłana tam migracja i polecenie niżej; zapis wymaga wpisania słowa `PRODUKCJA`. Przed potwierdzeniem porównaj wypisany adres projektu z panelem.
 
 ```powershell
 npm.cmd run import:zapisz -- --produkcja
@@ -384,11 +384,26 @@ npm.cmd run haslo:zmien
 3. Wpisz `TAK` i naciśnij Enter. Zobaczysz „Hasło zostało zmienione.”; wcześniejsze logowania tego konta przestają działać.
 4. Przekaż hasło użytkownikowi bezpieczną drogą. Aplikacja nie ma dziś zmiany hasła przez użytkownika.
 
-Nicku ani hasła nie dopisuj do polecenia — zostałyby w historii terminala. Przy komunikacie „Nie ma konta o takim nicku” sprawdź pisownię nicku; przy braku połączenia uruchom polecenie jeszcze raz. Ctrl+C przerywa bez zmian. Na produkcji (plik `.env.production`) polecenie wymaga wpisania słowa `PRODUKCJA`:
+Nicku ani hasła nie dopisuj do polecenia — zostałyby w historii terminala. Przy komunikacie „Nie ma konta o takim nicku” sprawdź pisownię nicku; przy braku połączenia uruchom polecenie jeszcze raz. Ctrl+C przerywa bez zmian. Na produkcji (plik `.env.production`, tylko w osobnej kopii projektu) polecenie wymaga wpisania słowa `PRODUKCJA`:
 
 ```powershell
 npm.cmd run haslo:zmien -- --produkcja
 ```
+
+## Test dwóch kont
+Warunek bramki prawdziwych danych. Polecenie z pominięciem ekranów sprawdza, że drugie konto i gość nie czytają ani nie zmieniają danych pierwszego, że konta nie zmieniają treści ani magazynów zdjęć, że ochrona wierszy jest na każdej tabeli i że usunięcie konta usuwa jego dane. Zakłada dwa konta tymczasowe (nicki `tmp_…`) i je usuwa; treści nie zmienia, także gdyby któraś reguła nie działała. Na bazie deweloperskiej:
+
+```powershell
+npm.cmd run test:dwoch-kont
+```
+
+Na produkcji uruchamia je wyłącznie właściciel, w osobnym oknie PowerShell, w osobnej kopii projektu (najpierw `git pull`, żeby mieć aktualny kod). Przed wpisaniem `PRODUKCJA` porównaj wypisany adres z panelem:
+
+```powershell
+npm.cmd run test:dwoch-kont -- --produkcja
+```
+
+Na końcu powinno być „Wynik: wszystkie … sprawdzeń w porządku.”. Przy jakimkolwiek „ŹLE” nie wpuszczaj prawdziwych użytkowników i opisz agentowi nazwy sprawdzeń (bez adresu projektu). Test nie sprawdza ekranów aplikacji ani tego, czy dziennik logowania jest pusty (`PA-22` w `docs/plan.md`).
 
 **Sprawdzenie ręczne poprawek po weryfikacji MVP:**
 
@@ -401,7 +416,8 @@ npm.cmd run haslo:zmien -- --produkcja
 ## Wdrożenie podglądu
 Od 28.11.2026 aplikacja działa pod adresem `https://vibe-koktajl.vercel.app` (Vercel, darmowy plan Hobby; serwer we Frankfurcie, ustawiony w `vercel.json`). Korzysta z **deweloperskiej** bazy Supabase, więc obowiązują tylko dane fikcyjne. Adres jest publiczny: każdy, kto go zna, może założyć konto, dlatego go nie udostępniaj.
 
-- **Aktualizacja:** każde wysłanie gałęzi `main` na GitHub wdraża nową wersję.
+- **Produkcja:** od 30.11.2026 osobny projekt w Vercel, `https://vibekoktajl-produkcja.vercel.app`, z **produkcyjną** bazą Supabase. Bramka prawdziwych danych jeszcze nie przeszła, więc adresu nikomu nie udostępniaj (rejestracja jest otwarta).
+- **Aktualizacja:** każde wysłanie gałęzi `main` na GitHub wdraża nową wersję w obu projektach, więc także na produkcji.
 - **Zmienne w Vercel** („Environment Variables” w menu projektu, tylko „Production”): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (bez przedrostka `NEXT_PUBLIC_`). Wartości wpisuje właściciel; po zmianie trzeba wdrożyć ponownie.
 - **Ustawienie konta Vercel:** „Data Preferences” → „Improve models with my data” wyłączone.
 - **Nie dodawaj** integracji Supabase proponowanej przez Vercel: aplikacja łączy się z bazą przez zmienne.
