@@ -30,12 +30,41 @@ beforeAll(async () => {
   tresciPrzed = await liczbyTresci();
 });
 
+/** Klient, który zapamiętuje, jakim poleceniem skrypt dopisuje wiersze do tabel. */
+function zapamietujacy(zapisy: { tabela: string; metoda: string }[]) {
+  const klient = gosc();
+  const from = klient.from.bind(klient);
+  klient.from = ((tabela: string) => {
+    const zapytanie = from(tabela) as unknown as Record<'insert' | 'upsert', (...a: unknown[]) => unknown>;
+    for (const metoda of ['insert', 'upsert'] as const) {
+      const oryginal = zapytanie[metoda].bind(zapytanie);
+      zapytanie[metoda] = (...argumenty) => {
+        zapisy.push({ tabela, metoda });
+        return oryginal(...argumenty);
+      };
+    }
+    return zapytanie;
+  }) as unknown as typeof klient.from;
+  return klient;
+}
+
 describe('przy działających regułach dostępu', () => {
   let wyniki: Wynik[];
+  const zapisy: { tabela: string; metoda: string }[] = [];
 
   beforeAll(async () => {
-    wyniki = await sprawdzDwaKonta({ admin: administrator(), nowyKlient: gosc });
+    wyniki = await sprawdzDwaKonta({ admin: administrator(), nowyKlient: () => zapamietujacy(zapisy) });
   });
+
+  // BR-Z1: „upsert” na istniejący wiersz dostaje odmowę także przy zbyt szerokiej regule dodawania.
+  it.each(['profile', 'pozycje_barku', 'ustawienia_drinka', 'wybory_drinka'])(
+    '%s: dopisanie w cudzym imieniu to zwykłe dodanie',
+    (tabela) => {
+      // Dwa własne wiersze (konto A i B) i jedna próba w cudzym imieniu.
+      const metody = zapisy.filter((zapis) => zapis.tabela === tabela).map((zapis) => zapis.metoda);
+      expect(metody).toEqual(['insert', 'insert', 'insert']);
+    },
+  );
 
   it('żadne sprawdzenie nie jest „ŹLE”', () => {
     expect(zle(wyniki)).toEqual([]);

@@ -38,6 +38,15 @@ describe('„Źródła danych”', () => {
     );
   });
 
+  // BR-Z4: układ (osobne wiersze) sprawdzono w przeglądarce; tu pilnujemy wspólnej ramki linków.
+  it('oba linki do licencji są w jednej ramce, która układa je jeden pod drugim', () => {
+    render(<ZrodlaDanych zrodla={zrodlaZPliku([zeZdjeciami])} />);
+
+    const ramka = screen.getByRole('link', { name: 'Warunki licencji Baza próbna' }).parentElement;
+    expect(ramka?.className).toBe('linki-licencji');
+    expect(screen.getByRole('link', { name: 'Licencja zdjęć: CC próbna' }).parentElement).toBe(ramka);
+  });
+
   it.each([
     ['bez pól o zdjęciach', wpis],
     ['z nazwą bez adresu', { ...wpis, licencja_zdjec: 'CC próbna' }],

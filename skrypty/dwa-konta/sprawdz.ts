@@ -147,15 +147,18 @@ export async function sprawdzDwaKonta({ admin, nowyKlient, klientDrugiego }: Pol
       wynik(`N1 ${tabela}: bez logowania nie ma odczytu`, odmowa(gosc), opis(gosc));
     }
 
+    // Zawsze zwykłe „insert”, nie „upsert”: przy istniejącym wierszu „upsert” sprawdza też regułę
+    // zmiany i dostaje odmowę, choćby reguła dodawania przepuszczała obcych (BR-Z1). Przy takiej
+    // dziurze „insert” kończy się innym błędem (wiersz już istnieje) albo się udaje.
     const dopisania = {
-      profile: b.klient.from('profile').upsert({ id: a.id, imie: 'Obce' }),
+      profile: b.klient.from('profile').insert({ id: a.id, imie: 'Obce' }),
       pozycje_barku: b.klient
         .from('pozycje_barku')
         .insert({ wlasciciel: a.id, produkt_id: drugiProdukt, pojemnosc_ml: 700 }),
-      ustawienia_drinka: b.klient.from('ustawienia_drinka').upsert({ wlasciciel: a.id, przepis_id: przepis, kwasnosc: 2 }),
+      ustawienia_drinka: b.klient.from('ustawienia_drinka').insert({ wlasciciel: a.id, przepis_id: przepis, kwasnosc: 2 }),
       wybory_drinka: b.klient
         .from('wybory_drinka')
-        .upsert({ wlasciciel: a.id, przepis_id: przepis, liczba_osob: 10, wersja_produktow: 'premium' }),
+        .insert({ wlasciciel: a.id, przepis_id: przepis, liczba_osob: 10, wersja_produktow: 'premium' }),
     };
     for (const [tabela, zapytanie] of Object.entries(dopisania)) {
       const o = await zapytanie;

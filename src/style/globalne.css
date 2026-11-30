@@ -1019,6 +1019,12 @@ img.zdjecie-produktu {
   overflow-wrap: anywhere;
 }
 
+.linki-licencji {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .wiecej-zrodel {
   align-self: stretch;
 }

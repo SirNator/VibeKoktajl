@@ -67,13 +67,15 @@ describe('kod wysyłany do przeglądarki', () => {
     if (prawdziwy) expect(plikiZawierajace(prawdziwy).length).toBe(0);
   });
 
-  // F00-Z-05: do przeglądarki trafiają też strony przygotowane z góry i ich dane (.html, .rsc).
-  it('strony przygotowane przy budowaniu też nie zawierają klucza', () => {
+  // F00-Z-05 i BR-Z6: do przeglądarki trafiają też strony przygotowane z góry, ich dane
+  // (.html, .rsc) i gotowe odpowiedzi tras (.body, np. opis aplikacji i ikony).
+  it('strony i odpowiedzi przygotowane przy budowaniu też nie zawierają klucza', () => {
     const strony = wszystkiePliki(join(KATALOG, '.next/server/app'))
-      .filter((sciezka) => /\.(html|rsc)$/.test(sciezka))
+      .filter((sciezka) => /\.(html|rsc|body)$/.test(sciezka))
       .map((sciezka) => ({ sciezka, tresc: readFileSync(sciezka, 'utf8') }));
     expect(strony.some((strona) => strona.sciezka.endsWith('dane.html'))).toBe(true);
     expect(strony.some((strona) => strona.sciezka.endsWith('.rsc'))).toBe(true);
+    expect(strony.some((strona) => strona.sciezka.endsWith('manifest.webmanifest.body'))).toBe(true);
 
     const prawdziwy = prawdziwyKluczZEnv();
     const zKluczem = strony.filter(

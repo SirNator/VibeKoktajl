@@ -39,7 +39,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło zmienia właściciel aplikacji poleceniem na swoim komputerze (sekcja „Zapomniane hasło”).
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
 - Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
-- Licencje zdjęć i użycie nazw marek do sprawdzenia przed publikacją.
+- Licencje zdjęć i użycie nazw marek przejrzane 30.11.2026 bez konsultacji z prawnikiem; ryzyko przyjął właściciel (`docs/plan.md`, sekcja 4).
 - Zdjęcie ma 31 z 87 produktów; pozostałe mają na ekranie produktu i drinka sylwetkę butelki albo słoika według kategorii (słoik dostają też np. limonka i lód). Barek to lista bez zdjęć. Po wymianie zdjęcia produktu przez ok. godzinę może być widać stare. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
 - Sztuki aplikacja liczy tylko wtedy, gdy przepis podaje je w sztukach (limonka, cytryna, pomarańcza): wtedy pokazuje „za mało” i ile dokupić. Przy innych jednostkach (np. cukier w łyżeczkach, kawa w ml, mięta w listkach) sprawdza tylko, czy produkt jest w barku.
@@ -52,13 +52,14 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Liczba butelek na liście zakupów dotyczy jednej polecanej pojemności. Przy składnikach, których ilości aplikacja nie liczy (np. cukier, mięta, lód), nie ma liczby opakowań.
 - Lista zakupów liczy się z aktualnego barku: po dodaniu kupionych produktów skraca się sama; nie można jej odhaczać ani wysłać.
 - Suwaki smaku i mocy zmieniają ekran drinka, listę zakupów i odejmowanie z barku, ale nie karty propozycji: karta może mówić „Masz wszystko”, a ekran drinka „za mało”.
-- Po usunięciu konta dane aplikacji znikają, ale dzienniki usługi Supabase mogą przez pewien czas zawierać nick. Dziennik zdarzeń logowania w bazie deweloperskiej jest pusty (sprawdzone 28.11.2026); na produkcji trzeba to sprawdzić przed prawdziwymi danymi (PA-22 w `docs/plan.md`).
+- Po usunięciu konta dane aplikacji znikają, ale dzienniki usługi Supabase mogą przez pewien czas zawierać nick. Dziennik zdarzeń logowania w bazie jest pusty: w deweloperskiej (sprawdzone 28.11.2026) i w produkcyjnej, gdzie zapis do bazy jest wyłączony (30.11.2026, potwierdzenie właściciela; PA-22 w `docs/plan.md`).
 - Zamiennik bezalkoholowy to opis: jego składników nie ma na liście zakupów, nie są odejmowane z barku, a zmiany, które opis wprowadza w pozostałych składnikach, nie są wliczone w ilości.
 
 ## Bezpieczeństwo i dane
 - Poziom ochrony danych: P1
 - Bramka prawdziwych danych: zaliczona decyzją właściciela 30.11.2026, z dwoma odstępstwami — bez konsultacji z prawnikiem mimo wątpliwości (m.in. zakaz reklamy alkoholu; specyfikacja §7 przewiduje wtedy konsultację) i bez akapitu RODO w „Informacji o danych”; szczegóły w `docs/plan.md`, sekcja 2
 - Weryfikacja całego MVP: 28.11.2026, WARNING — `docs/weryfikacja/MVP.md` (stan z tego dnia); poprawki i ich weryfikacja: `docs/weryfikacja/MVP-poprawki.md`
+- Weryfikacja zmian wokół bramki: 30.11.2026, WARNING — `docs/weryfikacja/Bramka.md` (stan z tego dnia); tego samego dnia poprawione BR-Z1, BR-Z4, BR-Z5 i BR-Z6 (poprawki bez osobnej weryfikacji), BR-Z2 i BR-Z3 na później
 
 ## Jak uruchomić lokalnie
 Polecenia wpisujesz w terminalu (PowerShell), w folderze projektu. Potrzebujesz: Node.js 22.18 lub nowszy (najlepiej wersja LTS 24+), git i deweloperskiego projektu Supabase w regionie UE. Docker nie jest potrzebny.
@@ -381,7 +382,7 @@ npm.cmd run haslo:zmien
 
 1. Polecenie pokazuje adres projektu i pyta o nick konta.
 2. Pyta dwa razy o nowe hasło (8 znaków lub więcej). Przy wpisywaniu nic się nie pojawia — to celowe.
-3. Wpisz `TAK` i naciśnij Enter. Zobaczysz „Hasło zostało zmienione.”. Wcześniejsze logowania tego konta przestaną działać najpóźniej po godzinie: ekrany od razu proszą o logowanie, ale otwarta już strona może jeszcze przez ten czas czytać i zmieniać dane tego konta.
+3. Wpisz `TAK` i naciśnij Enter. Zobaczysz „Hasło zostało zmienione: trzeba zalogować się nowym hasłem. Wcześniejsze logowania tego konta przestaną działać najpóźniej po godzinie.”. Przez ten czas ekrany od razu proszą o logowanie, ale otwarta już strona może jeszcze czytać i zmieniać dane tego konta.
 4. Przekaż hasło użytkownikowi bezpieczną drogą. Aplikacja nie ma dziś zmiany hasła przez użytkownika.
 
 Nicku ani hasła nie dopisuj do polecenia — zostałyby w historii terminala. Przy komunikacie „Nie ma konta o takim nicku” sprawdź pisownię nicku; przy braku połączenia uruchom polecenie jeszcze raz. Ctrl+C przerywa bez zmian. Na produkcji (plik `.env.production`, tylko w osobnej kopii projektu) polecenie wymaga wpisania słowa `PRODUKCJA`:
@@ -416,7 +417,7 @@ Na końcu powinno być „Wynik: wszystkie … sprawdzeń w porządku.”. Przy 
 ## Wdrożenie podglądu
 Od 28.11.2026 aplikacja działa pod adresem `https://vibe-koktajl.vercel.app` (Vercel, darmowy plan Hobby; serwer we Frankfurcie, ustawiony w `vercel.json`). Korzysta z **deweloperskiej** bazy Supabase, więc obowiązują tylko dane fikcyjne. Adres jest publiczny: każdy, kto go zna, może założyć konto, dlatego go nie udostępniaj.
 
-- **Produkcja:** od 30.11.2026 osobny projekt w Vercel, `https://vibekoktajl-produkcja.vercel.app`, z **produkcyjną** bazą Supabase. Bramka prawdziwych danych jeszcze nie przeszła, więc adresu nikomu nie udostępniaj (rejestracja jest otwarta).
+- **Produkcja:** od 30.11.2026 osobny projekt w Vercel, `https://vibekoktajl-produkcja.vercel.app`, z **produkcyjną** bazą Supabase. Bramkę prawdziwych danych właściciel uznał za zaliczoną 30.11.2026 (z odstępstwami — sekcja „Bezpieczeństwo i dane”) i tego dnia zdecydował, że adres wolno udostępniać. Rejestracja jest otwarta: konto może założyć każdy, kto zna adres.
 - **Aktualizacja:** każde wysłanie gałęzi `main` na GitHub wdraża nową wersję w obu projektach, więc także na produkcji.
 - **Zmienne w Vercel** („Environment Variables” w menu projektu, tylko „Production”): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (bez przedrostka `NEXT_PUBLIC_`). Wartości wpisuje właściciel; po zmianie trzeba wdrożyć ponownie.
 - **Ustawienie konta Vercel:** „Data Preferences” → „Improve models with my data” wyłączone.

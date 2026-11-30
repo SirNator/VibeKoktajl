@@ -18,9 +18,14 @@ function Lista({ zrodla }: { zrodla: Zrodlo[] }) {
           <Link adres={adres}>{nazwa}</Link>
           {uzycie && <p className="uwaga">Z tego źródła: {uzycie}.</p>}
           {licencja && <p className="uwaga">Licencja: {licencja.opis}.</p>}
-          {licencja?.adres && <Link adres={licencja.adres}>{`Warunki licencji ${nazwa}`}</Link>}
-          {licencja?.zdjecia && (
-            <Link adres={licencja.zdjecia.adres}>{`Licencja zdjęć: ${licencja.zdjecia.nazwa}`}</Link>
+          {licencja && (
+            // Każdy link w osobnym wierszu; obok siebie na szerszym ekranie zlewały się (BR-Z4).
+            <div className="linki-licencji">
+              {licencja.adres && <Link adres={licencja.adres}>{`Warunki licencji ${nazwa}`}</Link>}
+              {licencja.zdjecia && (
+                <Link adres={licencja.zdjecia.adres}>{`Licencja zdjęć: ${licencja.zdjecia.nazwa}`}</Link>
+              )}
+            </div>
           )}
         </li>
       ))}
