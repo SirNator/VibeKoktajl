@@ -1,4 +1,4 @@
-﻿# Klucze: nigdy w repozytorium (wyjątek: wzór bez wartości)
+# Klucze: nigdy w repozytorium (wyjątek: wzór bez wartości)
 .env
 .env.*
 !.env.example

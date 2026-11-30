@@ -738,7 +738,7 @@
   jednostka: ml
   alkohol: nie
   produkt_premium: monin-orgeat
-  zamiennik_bezalkoholowy: "Syrop cukrowy z kilkoma kroplami ekstraktu migdałowego. Uwaga: ekstrakt migdałowy może zawierać alkohol — wybierz bezalkoholowy i sprawdź etykietę. Smak będzie trochę inny niż w oryginale."
+  zamiennik_bezalkoholowy: "Syrop cukrowy z kilkoma kroplami ekstraktu migdałowego. Uwaga: ekstrakt migdałowy może zawierać alkohol — sprawdź etykietę, a jeśli go zawiera, pomiń ekstrakt. Smak będzie trochę inny niż w oryginale."
   zrodla_zamiennikow:
     - adres: https://www.mixlybeverageco.com/blogs/news/best-orgeat-substitutes-brands-diy-recipes-to-try
       odczyt: "2026-11-26"

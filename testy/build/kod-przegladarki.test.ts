@@ -67,6 +67,22 @@ describe('kod wysyłany do przeglądarki', () => {
     if (prawdziwy) expect(plikiZawierajace(prawdziwy).length).toBe(0);
   });
 
+  // F00-Z-05: do przeglądarki trafiają też strony przygotowane z góry i ich dane (.html, .rsc).
+  it('strony przygotowane przy budowaniu też nie zawierają klucza', () => {
+    const strony = wszystkiePliki(join(KATALOG, '.next/server/app'))
+      .filter((sciezka) => /\.(html|rsc)$/.test(sciezka))
+      .map((sciezka) => ({ sciezka, tresc: readFileSync(sciezka, 'utf8') }));
+    expect(strony.some((strona) => strona.sciezka.endsWith('dane.html'))).toBe(true);
+    expect(strony.some((strona) => strona.sciezka.endsWith('.rsc'))).toBe(true);
+
+    const prawdziwy = prawdziwyKluczZEnv();
+    const zKluczem = strony.filter(
+      ({ tresc }) =>
+        WZOR_KLUCZA.test(tresc) || tresc.includes('SUPABASE_SECRET_KEY') || Boolean(prawdziwy && tresc.includes(prawdziwy)),
+    );
+    expect(zKluczem.map((strona) => strona.sciezka)).toEqual([]);
+  });
+
   // F13-KA1 i KA5, na wyniku tego samego budowania.
   it('strony wskazują opis aplikacji, ikonę iPhone’a i ekran startowy', () => {
     const strona = readFileSync(join(KATALOG, '.next/server/app/dane.html'), 'utf8');

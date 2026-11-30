@@ -64,6 +64,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 ## Komponenty
 - **Przycisk główny:** białe tło, czarny tekst, kształt pigułki, min. 44 px wysokości. Jeden na ekranie.
 - **Przycisk drugorzędny:** przezroczysty, obrys `--border-strong`, tekst `--muted`; po najechaniu biały obrys i tekst.
+- **Przycisk nieodwracalnego działania** (np. „Usuń na zawsze”): jak drugorzędny, ale z obrysem w kolorze błędu (`--err`) i białym tekstem.
 - **Duży przycisk „Dodaj do barku”:** pełna szerokość, min. 64 px, przezroczysty z białym obrysem.
 - **Chip (wybór):** pigułka z obrysem; zaznaczony — białe tło, czarny tekst.
 - **Pola formularza i listy rozwijane:** bez ramki, tylko linia na dole (`--border-strong`); przy fokusie linia biała.
@@ -72,7 +73,7 @@ Bez pogrubień — wszystko w grubości 400. Wyróżnienie daje rozmiar, wersali
 - **Komunikat (banner):** przezroczysty, ramka `--border`, lewa krawędź 2 px w kolorze stanu.
 - **Licznik osób:** okrągłe przyciski „−” / „+” 44 px i wartość w foncie nagłówków 20 px.
 - **Nawigacja:** zakładki-pigułki z obrysem; aktywna ma biały obrys i tekst. Zakładki są ukryte na ekranie powitalnym; przycisk „Konto” w nagłówku jest na każdym ekranie poza logowaniem (specyfikacja, sekcja 5). Po podaniu imienia w nagłówku „CZEŚĆ, {IMIĘ}!”.
-- **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px, jedno zdanie, pole imienia i przycisk główny.
+- **Ekran powitalny:** wyśrodkowana karta (max 520 px): ikona kieliszka (biała linia, zielona kropla), nazwa aplikacji 48 px (przy szerokości do 400 px: 40 px, bo większa nie mieści się na wąskim telefonie), jedno zdanie, pole imienia i przycisk główny.
 - **Logowanie i rejestracja:** karta jak na ekranie powitalnym, dwie zakładki-pigułki, pola z linią na dole, błąd pod polem w kolorze błędu (`--err`), jeden przycisk główny.
 - **„Zdjęcia” drinków:** fotorealistyczne obrazy w jednym stylu — czarne tło, poświata w kolorze drinka, czarny granitowy blat z odbiciem, kryształ szlifowany w romby (kubki metalowe bez wzoru); proporcje 4:3, 0 px zaokrąglenia — jedyny element z kolorem. Opis stylu (wzorzec zaakceptowany 26.11.2026): `docs/wzor-grafik/prompt-gemini.md`; pliki: `tresci/zdjecia/przepisy/`. Cienie i poświata na obrazach nie podlegają zasadzie „bez cieni i gradientów w interfejsie”.
 - **Zdjęcia produktów:** ciemny kwadrat `--surface2` o boku najwyżej 320 px, linia 1 px `--border`, 0 px zaokrąglenia, margines wewnętrzny 16 px. Zdjęcie w całości (bez przycinania), przygaszone do 90% jasności, żeby białe tło nie raziło na czerni. Miniatury przy składnikach drinka (64 px, bez linii i marginesu) są przygaszone tak samo.

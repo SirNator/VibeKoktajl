@@ -15,7 +15,7 @@ export const KOMUNIKATY_ZMIANY = {
   brakKonta: 'Nie ma konta o takim nicku. Nic nie zostało zmienione.',
   bezPotwierdzenia: 'Bez potwierdzenia hasło nie zostało zmienione.',
   zmienione:
-    'Hasło zostało zmienione. Wcześniejsze logowania tego konta przestają działać: trzeba zalogować się nowym hasłem.',
+    'Hasło zostało zmienione: trzeba zalogować się nowym hasłem. Wcześniejsze logowania tego konta przestaną działać najpóźniej po godzinie.',
   niepewne: `${KOMUNIKAT_BRAK_POLACZENIA}. Nie wiadomo, czy hasło się zmieniło — uruchom polecenie jeszcze raz.`,
   odrzucone: `${KOMUNIKATY.odrzuconeHaslo} Hasło nie zostało zmienione.`,
 } as const;

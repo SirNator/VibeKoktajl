@@ -25,7 +25,11 @@ describe('pliki z kluczami', () => {
     const linie = plik('.env.example')
       .split(/\r?\n/)
       .filter((linia) => linia.trim() !== '' && !linia.startsWith('#'));
-    expect(linie.sort()).toEqual(ZMIENNE_DANYCH_STARTOWYCH.map((nazwa) => `${nazwa}=`).sort());
+    // Porównujemy same nazwy i liczymy wpisy z wartością, żeby nieudany test nigdy nie wypisał
+    // klucza wpisanego przez pomyłkę do wzoru (F00-Z-05 i Z-06).
+    const nazwy = linie.map((linia) => /^([A-Z0-9_]+)=/.exec(linia)?.[1] ?? '(linia bez nazwy)');
+    expect(nazwy.sort()).toEqual([...ZMIENNE_DANYCH_STARTOWYCH].sort());
+    expect(linie.filter((linia) => !/^[A-Z0-9_]+=$/.test(linia)).length).toBe(0);
   });
 
   it('Claude Code ma zakaz czytania i zmiany .env, z wyjątkiem wzoru', () => {
