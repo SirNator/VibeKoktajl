@@ -6,7 +6,12 @@ export interface Zrodlo {
   nazwa: string;
   adres: string;
   uzycie: string;
-  licencja?: { opis: string; adres: string | null };
+  licencja?: {
+    opis: string;
+    adres: string | null;
+    /** Sama licencja zdjęć, gdy warunki źródła to osobna strona. */
+    zdjecia?: { nazwa: string; adres: string };
+  };
 }
 
 const tekst = (wartosc: unknown) => (typeof wartosc === 'string' ? wartosc.trim() : '');
@@ -24,12 +29,17 @@ export function zrodlaZPliku(dane: unknown): Zrodlo[] | null {
     const adres = adresStrony(pola.adres);
     if (!klucz || !nazwa || !adres) return null;
     const licencja = tekst(pola.licencja);
+    const nazwaZdjec = tekst(pola.licencja_zdjec);
+    const adresZdjec = adresStrony(pola.adres_licencji_zdjec);
+    const zdjecia = nazwaZdjec && adresZdjec ? { nazwa: nazwaZdjec, adres: adresZdjec } : undefined;
     wynik.push({
       klucz,
       nazwa,
       adres,
       uzycie: tekst(pola.uzycie),
-      ...(licencja && { licencja: { opis: licencja, adres: adresStrony(pola.adres_licencji) } }),
+      ...(licencja && {
+        licencja: { opis: licencja, adres: adresStrony(pola.adres_licencji), ...(zdjecia && { zdjecia }) },
+      }),
     });
   }
   return wynik;

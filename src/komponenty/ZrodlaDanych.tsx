@@ -19,6 +19,9 @@ function Lista({ zrodla }: { zrodla: Zrodlo[] }) {
           {uzycie && <p className="uwaga">Z tego źródła: {uzycie}.</p>}
           {licencja && <p className="uwaga">Licencja: {licencja.opis}.</p>}
           {licencja?.adres && <Link adres={licencja.adres}>{`Warunki licencji ${nazwa}`}</Link>}
+          {licencja?.zdjecia && (
+            <Link adres={licencja.zdjecia.adres}>{`Licencja zdjęć: ${licencja.zdjecia.nazwa}`}</Link>
+          )}
         </li>
       ))}
     </ul>
@@ -33,6 +36,8 @@ export function ZrodlaDanych({ zrodla }: { zrodla: Zrodlo[] | null }) {
   return (
     <>
       <p>Dane i zdjęcia produktów oraz przepisy opracowaliśmy na podstawie tych źródeł. Opisy są napisane własnymi słowami.</p>
+      {/* Informacja o obrazach tylko tutaj, bez podpisów przy samych obrazach (decyzja właściciela 30.11.2026). */}
+      <p>Obrazy drinków wygenerowała sztuczna inteligencja (Google Gemini). To nie są zdjęcia prawdziwych drinków.</p>
       <Lista zrodla={zLicencja} />
       {pozostale.length > 0 && (
         <details className="wiecej-zrodel">

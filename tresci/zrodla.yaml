@@ -7,8 +7,10 @@
   nazwa: Open Food Facts
   adres: https://world.openfoodfacts.org
   uzycie: kody kreskowe i zdjęcia produktów
-  licencja: baza ODbL, wpisy DbCL, zdjęcia CC BY-SA 3.0; wymagane wskazanie źródła
+  licencja: baza ODbL, wpisy DbCL, zdjęcia CC BY-SA 3.0 (pokazujemy je zmniejszone); wymagane wskazanie źródła
   adres_licencji: https://world.openfoodfacts.org/terms-of-use
+  licencja_zdjec: CC BY-SA 3.0
+  adres_licencji_zdjec: https://creativecommons.org/licenses/by-sa/3.0/
 
 - klucz: diffords-guide
   nazwa: Difford's Guide
