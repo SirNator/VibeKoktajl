@@ -59,7 +59,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Poziom ochrony danych: P1
 - Bramka prawdziwych danych: zaliczona decyzją właściciela 30.11.2026, z dwoma odstępstwami — bez konsultacji z prawnikiem mimo wątpliwości (m.in. zakaz reklamy alkoholu; specyfikacja §7 przewiduje wtedy konsultację) i bez akapitu RODO w „Informacji o danych”; szczegóły w `docs/plan.md`, sekcja 2
 - Weryfikacja całego MVP: 28.11.2026, WARNING — `docs/weryfikacja/MVP.md` (stan z tego dnia); poprawki i ich weryfikacja: `docs/weryfikacja/MVP-poprawki.md`
-- Weryfikacja zmian wokół bramki: 30.11.2026, WARNING — `docs/weryfikacja/Bramka.md` (stan z tego dnia); tego samego dnia poprawione BR-Z1, BR-Z4, BR-Z5 i BR-Z6 (poprawki bez osobnej weryfikacji), BR-Z2 i BR-Z3 na później
+- Weryfikacja zmian wokół bramki: 30.11.2026, WARNING — `docs/weryfikacja/Bramka.md` (stan z tego dnia); tego samego dnia poprawione BR-Z1, BR-Z4, BR-Z5 i BR-Z6 (poprawki bez osobnej weryfikacji), BR-Z2 i BR-Z3 na później; po poprawce właściciel powtórzył test dwóch kont na produkcji: wszystkie 76 sprawdzeń w porządku
 
 ## Jak uruchomić lokalnie
 Polecenia wpisujesz w terminalu (PowerShell), w folderze projektu. Potrzebujesz: Node.js 22.18 lub nowszy (najlepiej wersja LTS 24+), git i deweloperskiego projektu Supabase w regionie UE. Docker nie jest potrzebny.

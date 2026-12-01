@@ -29,7 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz (30.11.2026):** (1) po zgodzie właściciela wysłać poprawki po weryfikacji `docs/weryfikacja/Bramka.md` na GitHub (wdraża to także produkcję); (2) właściciel uruchamia jeszcze raz test dwóch kont na produkcji (w osobnej kopii: `git pull`, potem `npm.cmd run test:dwoch-kont -- --produkcja`), bo wynik „76 z 76” z 30.11.2026 pochodzi sprzed poprawki BR-Z1; (3) test aplikacji z 3–5 osobami (R1), przed nim ręczna kopia bazy i sprawdzenie, że projekt Supabase nie jest wstrzymany.
+**Teraz (30.11.2026):** test aplikacji z 3–5 osobami (R1), przed nim ręczna kopia bazy i sprawdzenie, że projekt Supabase nie jest wstrzymany.
+
+30.11.2026 poprawki po weryfikacji `docs/weryfikacja/Bramka.md` wysłano na GitHub za zgodą właściciela (do `049bcf8`); agent sprawdził, że podgląd i produkcja odpowiadają i podają nowy styl linków. Potem właściciel uruchomił test dwóch kont na produkcji i potwierdził wynik: wszystkie 76 sprawdzeń w porządku, czyli także poprawione próby dopisania z BR-Z1 (agent nie widział wyniku).
 
 **Poprawki po weryfikacji zmian wokół bramki (30.11.2026, WARNING), wybrane przez właściciela:**
 - BR-Z1: próby dopisania w cudzym imieniu w teście dwóch kont to zwykłe `insert` (wcześniej `upsert` dostawał odmowę także przy zbyt szerokiej regule dodawania w `profile`, `ustawienia_drinka` i `wybory_drinka`). Nowy test pilnuje rodzaju zapytania (przed poprawką nie przechodził w 3 tabelach). Na prawdziwej bazie z celowo dziurawą regułą nikt tego nie odtworzył (sposób: raport, BR-Z1).
