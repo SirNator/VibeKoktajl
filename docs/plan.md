@@ -29,9 +29,9 @@ Kolejność = kolejność budowy (sekcja 10 specyfikacji, doprecyzowana w sekcji
 Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, że F14 musi być gotowa przed bramką prawdziwych danych, a F07, F11, F13 są kandydatami do „Później”.
 
 ## 2. Następny krok
-**Teraz (30.11.2026):** test aplikacji z 3–5 osobami (R1), przed nim ręczna kopia bazy i sprawdzenie, że projekt Supabase nie jest wstrzymany.
+**Teraz (1.12.2026):** nie ma wybranego następnego kroku.
 
-**Test przygotowany 1.12.2026: `docs/test-r1.md`** (zadania dla osoby testującej, formularz prowadzącego, co powiedzieć przed startem, lista dla właściciela z kopią bazy, progi). Sam test się nie odbył. Właściciel zaczyna od sekcji 4, krok 1, i przed pierwszą osobą wpisuje decyzje o progach (sekcja 5). Poleceń kopii nikt nie uruchomił na bazie, a przywracania nie próbowano; polecenie potrzebuje Docker Desktop, którego 1.12.2026 na komputerze nie było. Do rozstrzygnięcia przez właściciela: ręczna kopia zachowuje dane także po usunięciu konta, a „Informacja o danych” mówi tylko o kopiach usługi — w pliku jest propozycja kopii przed pierwszą osobą i usunięcia jej po teście.
+**Decyzja właściciela 1.12.2026:** testu aplikacji z 3–5 osobami (R1) nie przeprowadzamy; przygotowany plan `docs/test-r1.md` zostaje zapisany. Rozbieżność zgłoszona: specyfikacja (R1) przewiduje ten test przed publikacją, a adres produkcji wolno udostępniać; ścieżki nie sprawdzono z osobami z grupy docelowej; specyfikacja nie została zmieniona. R7 zostaje otwarte niezależnie od testu: ręcznej kopii bazy nie zrobiono (poleceń z `docs/test-r1.md`, sekcja 4, nikt nie uruchomił na bazie; potrzebują Docker Desktop), a darmowy projekt Supabase może zostać wstrzymany po 7 dniach małej aktywności. 1.12.2026 właściciel potwierdził, że projekt w panelu ma status „Healthy”.
 
 30.11.2026 poprawki po weryfikacji `docs/weryfikacja/Bramka.md` wysłano na GitHub za zgodą właściciela (do `049bcf8`); agent sprawdził, że podgląd i produkcja odpowiadają i podają nowy styl linków. Potem właściciel uruchomił test dwóch kont na produkcji i potwierdził wynik: wszystkie 76 sprawdzeń w porządku, czyli także poprawione próby dopisania z BR-Z1 (agent nie widział wyniku).
 

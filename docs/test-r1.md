@@ -1,5 +1,7 @@
 # Test aplikacji VibeKoktajl z 3–5 osobami (R1)
 
+**Stan (1.12.2026): właściciel zdecydował, że tego testu nie przeprowadzamy.** Plan zostaje na wypadek zmiany decyzji; przed użyciem sprawdź, czy opisy i polecenia są nadal aktualne.
+
 Ryzyko R1 ze specyfikacji: ścieżkę sprawdzono tylko na prototypie, bez zapisanych liczb. Ten test ma pokazać, gdzie osoby w wieku 30–50 lat mają kłopot z działającą aplikacją.
 
 - **Kto:** 3–5 osób w wieku 30–50 lat. Przy mniej niż 3 osobach R1 zostaje otwarte.

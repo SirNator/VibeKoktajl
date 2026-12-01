@@ -38,7 +38,7 @@ Użytkownik loguje się nickiem i hasłem → przy pierwszym wejściu podaje imi
 - Zainstalowana aplikacja trzyma się pionu na Androidzie; iPhone według dostępnej wiedzy tego nie wymusza. Czarny ekran startowy mają mieć iPhone’y o rozmiarach z listy w `src/domena/pwa.ts` (bez iPadów). Przy sprawdzeniu na iPhonie (28.11.2026) nie sprawdzano obracania telefonu ani innych rozmiarów ekranu.
 - Brak samodzielnego resetu hasła (logowanie nickiem bez e-maila); zapomniane hasło zmienia właściciel aplikacji poleceniem na swoim komputerze (sekcja „Zapomniane hasło”).
 - Po wielu błędnych próbach logowania nie ma blokady konta, tylko limit usługi logowania na adres internetowy.
-- Liczba testerów prototypu nie została zapisana; ścieżka nie była jeszcze testowana na działającej aplikacji.
+- Liczba testerów prototypu nie została zapisana; działającej aplikacji nie testowano z osobami z grupy docelowej. Z testu z 3–5 osobami (R1) właściciel zrezygnował 1.12.2026; plan testu: `docs/test-r1.md`.
 - Licencje zdjęć i użycie nazw marek przejrzane 30.11.2026 bez konsultacji z prawnikiem; ryzyko przyjął właściciel (`docs/plan.md`, sekcja 4).
 - Zdjęcie ma 31 z 87 produktów; pozostałe mają na ekranie produktu i drinka sylwetkę butelki albo słoika według kategorii (słoik dostają też np. limonka i lód). Barek to lista bez zdjęć. Po wymianie zdjęcia produktu przez ok. godzinę może być widać stare. Właściciel sprawdził zdjęcia z Open Food Facts w panelu Supabase i nie miał uwag (26.11.2026).
 - Do barku dodaje się tylko produkty z katalogu; dziś nie ma w nim piwa. Pojemności są z listy: bez np. litrowego wina i syropu 700 ml.
