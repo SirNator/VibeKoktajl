@@ -31,6 +31,8 @@ Zmiany względem tabeli ze specyfikacji: F14 stoi przed F07 i F13, bo R5 mówi, 
 ## 2. Następny krok
 **Teraz (30.11.2026):** test aplikacji z 3–5 osobami (R1), przed nim ręczna kopia bazy i sprawdzenie, że projekt Supabase nie jest wstrzymany.
 
+**Test przygotowany 1.12.2026: `docs/test-r1.md`** (zadania dla osoby testującej, formularz prowadzącego, co powiedzieć przed startem, lista dla właściciela z kopią bazy, progi). Sam test się nie odbył. Właściciel zaczyna od sekcji 4, krok 1, i przed pierwszą osobą wpisuje decyzje o progach (sekcja 5). Poleceń kopii nikt nie uruchomił na bazie, a przywracania nie próbowano; polecenie potrzebuje Docker Desktop, którego 1.12.2026 na komputerze nie było. Do rozstrzygnięcia przez właściciela: ręczna kopia zachowuje dane także po usunięciu konta, a „Informacja o danych” mówi tylko o kopiach usługi — w pliku jest propozycja kopii przed pierwszą osobą i usunięcia jej po teście.
+
 30.11.2026 poprawki po weryfikacji `docs/weryfikacja/Bramka.md` wysłano na GitHub za zgodą właściciela (do `049bcf8`); agent sprawdził, że podgląd i produkcja odpowiadają i podają nowy styl linków. Potem właściciel uruchomił test dwóch kont na produkcji i potwierdził wynik: wszystkie 76 sprawdzeń w porządku, czyli także poprawione próby dopisania z BR-Z1 (agent nie widział wyniku).
 
 **Poprawki po weryfikacji zmian wokół bramki (30.11.2026, WARNING), wybrane przez właściciela:**
