@@ -16,6 +16,8 @@
     "test": "npm run typy && npm run lint && vitest run",
     "dane:startowe": "node skrypty/dane-startowe.ts",
     "haslo:zmien": "node skrypty/zmien-haslo.ts",
+    "demo:konto": "node skrypty/konto-demo.ts",
+    "konta:recenzentow": "node skrypty/konta-recenzentow.ts",
     "test:dwoch-kont": "node skrypty/test-dwoch-kont.ts",
     "tresci:sprawdz": "node skrypty/sprawdz-tresci.ts",
     "import:proba": "node skrypty/import.ts proba",

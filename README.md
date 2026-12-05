@@ -146,6 +146,10 @@ npm run dev
 
 Aplikacja działa pod adresem http://localhost:3000 (zatrzymanie: Ctrl+C). Po zmianie `.env` uruchom ją ponownie. Dane startowe to konta fikcyjne `tester_a` i `tester_b` z hasłami z Twojego `.env` i kilkoma produktami z katalogu w barku (dlatego najpierw import); można je ładować wielokrotnie.
 
+**Konto do nagrywania filmu (`demo_film`):** fikcyjne konto „Ola” z barkiem 20 produktów (rumy, gin, tequila, bourbon, aperol, campari, prosecco, toniki, cytrusy, mięta, lód), osobne od `tester_a` i `tester_b`. Dopisz w swoim `.env` linię `DEMO_HASLO=` z wymyślonym hasłem (min. 8 znaków), uruchom `npm.cmd run demo:konto` i zaloguj się nickiem `demo_film`. Polecenie można powtarzać: za każdym razem przywraca barek, kasuje wybrany drink i ustawienia suwaków tego jednego konta. Działa tylko na bazie deweloperskiej.
+
+**Konta dla recenzentów (podgląd):** dwa konta z tym samym barkiem 20 produktów co `demo_film`, logowanie pod `https://vibe-koktajl.vercel.app`. Nicki i hasła są tylko w Twoim `.env` (`RECENZENT_1_NICK`, `RECENZENT_1_HASLO`, `RECENZENT_2_NICK`, `RECENZENT_2_HASLO`, wzór w `.env.example`), więc nie trafiają do repozytorium. Uruchom `npm.cmd run konta:recenzentow`. Imienia polecenie nie ustawia: aplikacja zapyta o nie przy pierwszym logowaniu. Ponowne uruchomienie przywraca barek i kasuje imię, wybrany drink i ustawienia suwaków obu kont, a hasła ustawia na te z `.env`; nie uruchamiaj go w trakcie recenzji. Polecenie odmawia nicków `tester_a`, `tester_b`, `demo_film` i nie zmienia konta o tym samym nicku, którego samo nie założyło. Działa tylko na bazie deweloperskiej. Po recenzji konta usuwa „Usuń konto” w aplikacji.
+
 **Sprawdzenie ręczne katalogu (F03):**
 
 1. Uruchom `npm run import:proba`. Po wykonanym imporcie raport pokazuje 0 dodanych i 0 zmienionych, a zdjęć do pobrania 0.
